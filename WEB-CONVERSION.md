@@ -85,6 +85,5 @@ regular build work and Asana requests, cancellable monthly, decided after phase 
 
 ## Known repo gap
 
-OB went live on 2026-11-24, but the repo (last commit 2026-11-07 on both machines) still describes the shop as
-pre-live and password-protected (CLAUDE.md, MIGRATION-PLAN.md). Bring that up to date before or alongside
-phase 1.
+OB went live on 2026-11-24. CLAUDE.md was updated on 2026-12-05; MIGRATION-PLAN.md, MIGRATION-TO-LIVE.md and
+other docs still describe the launch as upcoming. Bring them up to date before or alongside phase 1.
