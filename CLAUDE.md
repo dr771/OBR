@@ -6,7 +6,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 Shopify theme rebuild for Original Brands (originalbrands.nl) — multi-brand apparel + footwear retailer, migrating from a custom Drupal-ish CMS.
 
-- **Working shop (pre-live):** `original-brands-live.myshopify.com`, shop ID `109574717777`, permanent domain `original-brands-mtr6tuym.myshopify.com` (the one the CLI needs). Owned by the client (Nick) since 2026-10-30, Basic plan; Dr770.com works in it as collaborator. Storefront password-protected until launch. All theme and shop-data work happens here.
+- **Live shop (called "pre-live" in older docs and scripts):** `original-brands-live.myshopify.com`, shop ID `109574717777`, permanent domain `original-brands-mtr6tuym.myshopify.com` (the one the CLI needs). Owned by the client (Nick) since 2026-10-30, Basic plan; Dr770.com works in it as collaborator. **Live since 2026-11-24** on `www.originalbrands.nl` (apex redirects to www; storefront open, no password; verified 2026-12-05). Real customers and orders: all theme and shop-data work happens here.
 - **Test shop (DEV):** `original-brands-dev.myshopify.com` (storefront password: `original`). Kept for experiments, Akeneo-dev comparisons and as the reference for how things looked before the migration. Reached through the CLI, not the connector.
 - **Theme base:** Dawn (cloned fresh 2026-08-10, no upstream git history)
 - **OB team requests** come in through the Asana project "Original Brands" (`app.asana.com/1/1119997236281324/project/1216851099755483`); Cindy Joris (OB team) files most of them. Read a task through the owner's open Asana tab in Chrome (the Asana MCP needs auth).
@@ -22,7 +22,7 @@ Read these before any major decision:
 - [MIGRATION-TO-LIVE.md](MIGRATION-TO-LIVE.md) — launch checklist for the dev→live **store-to-store** migration (two separate shops, per Nick's Akeneo setup).
 - [MIGRATION-PLAN.md](MIGRATION-PLAN.md) — resumable execution order, current progress and next action for the DEV→pre-live→launch migration; read this when continuing migration work after an interruption.
 - [SEO-REDIRECTS.md](SEO-REDIRECTS.md) — redirect map from the old Drupal site: state, decisions, tooling (`scripts/build-redirects.js`), and the to-do lists for now, at launch and after launch. [BLOG.md](BLOG.md) holds the blog URL structure and the posts to recreate.
-- [WEB-CONVERSION.md](WEB-CONVERSION.md) — the web & conversion initiative (measurement, consent, GA4, funnel, tests, roadmap): phases, role split, technical starting points, open questions, and the link to the proposal doc for Carita. Read it before any tracking/analytics/CRO work. No prices in the repo.
+- [WEB-CONVERSION.md](WEB-CONVERSION.md) — the web & conversion initiative (measurement, consent, GA4, funnel, tests, roadmap): phases, role split, technical starting points, open questions, pricing/effort, and the link to the proposal doc for Carita (which has no prices or hours). Read it before any tracking/analytics/CRO work.
 - [NICK.md](NICK.md) — open Akeneo/sync data issues to raise with Nick. Don't re-report these as if new.
 - [NICK-PRELIVE.md](NICK-PRELIVE.md) — checklist for Nick about the pre-live shop: Akeneo schema, entity/payments/VAT, shipping, email, apps and texts to review. Tick items off as Nick answers. Older sections are Dutch; new ones are English (see below).
 - **Everything written for Nick is in English** (owner decision 2026-11-06): Asana messages, new NICK.md / NICK-PRELIVE.md entries, paste-ready texts. Messages for the OB team are not affected.
@@ -37,28 +37,27 @@ Read these before any major decision:
 
 ## Shopify CLI
 
-**Direct-active-theme workflow — hard rule.** The pre-live shop's active Dawn theme
+**Direct-active-theme workflow — hard rule.** The live shop's active Dawn theme
 `209721262417` is the working surface agents must edit, push to, and verify against.
 In this project, “live” means that active theme on `original-brands-live.myshopify.com`,
-even though its storefront is still password-protected and `originalbrands.nl` still points
-at the old site. Push each requested theme-code change directly to that theme with an
+served on `www.originalbrands.nl` since 2026-11-24. Push each requested theme-code change directly to that theme with an
 explicit `--only` list, then verify the real storefront URL in Chrome. Horizon
 `209707532625` is a draft kept as rollback; never push to it.
 
 ```
-scripts/theme-push.sh <file> [<file> ...]          # pre-live theme 209721262417
+scripts/theme-push.sh <file> [<file> ...]          # live theme 209721262417
 scripts/theme-push.sh --dev <file> [<file> ...]    # DEV theme 148245381229
 ```
 
 **Deploy route for theme code: DEV first, then live (owner decision 2026-10-30).** DEV (`--store=original-brands-dev.myshopify.com --theme=148245381229`, or `scripts/theme-push.sh --dev`) is the staging shop for features and bug fixes:
 1. Reproduce on DEV, edit, push the changed files to DEV, verify on DEV's storefront (mobile and desktop as relevant).
 2. Commit and push to git: the commit is what goes live, so DEV and live always receive the same files.
-3. Push exactly those files to pre-live theme `209721262417`, then verify there: on the storefront where the page can show it, otherwise by pulling the file back and comparing it with the commit.
+3. Push exactly those files to live theme `209721262417`, then verify there: on the storefront where the page can show it, otherwise by pulling the file back and comparing it with the commit.
 
-Only code travels this way. `config/settings_data.json`, theme-editor edits in `templates/*.json`, apps, products and menus are per shop and are never synced from DEV. Bugs that depend on live data are reproduced on pre-live directly. DEV's catalog is Akeneo **dev**, so it is not proof for data-dependent behavior.
+Only code travels this way. `config/settings_data.json`, theme-editor edits in `templates/*.json`, apps, products and menus are per shop and are never synced from DEV. Bugs that depend on live data are reproduced on the live shop directly. DEV's catalog is Akeneo **dev**, so it is not proof for data-dependent behavior.
 
 **Every theme push goes through `scripts/theme-push.sh`, for every file type.** The OB team edits the frontend in the Admin since 2026-11 (theme editor → `templates/*.json` and `sections/*.json`, "Edit default theme content" → `locales/*.json`, code editor → any file). A raw push of a stale local copy silently reverts those edits with a clean `git status` (happened 2026-09-03, commit `cdc6c7c`, and was caught on 2026-11-05 for the Merken subheading and the header group). A Claude hook (`.claude/settings.json` → `scripts/hooks/guard-theme-push.js`) blocks the raw `shopify theme push`; Codex has no hook and must follow this rule by hand. What the wrapper does:
-- Pre-live only takes committed files.
+- The live shop only takes committed files.
 - It pulls every named file fresh in one call; a failed pull aborts.
 - `scripts/check-theme-drift.py` compares each file with the shop's ledger `assets/ob-theme-push-ledger.json`, which holds a hash of every file as the wrapper last pushed it. Each shop has its own ledger, and both machines read the same one. An unchanged hash means no Admin edit.
 - An Admin edit to a JSON file is merged three-way into the local file. The script stops with exit 3: review `git diff`, commit, re-run. The same setting changed on both sides, or an edited Liquid/CSS/JS file, aborts with a diff.
@@ -71,13 +70,13 @@ out of sync with the active theme and therefore give false results. Only use one
 owner explicitly requests a separate preview; stop it afterward, never report it as live
 verification, and still make the approved change on theme `209721262417`.
 
-**Storefront testing on pre-live is unrestricted (owner decision 2026-11-07).** Click through real flows on the pre-live storefront in the owner's Chrome: add to cart, fill and empty the wishlist, change options. The owner's carts, wishlists and other browser state there are throwaway test data; no need to back them up, restore them, or avoid them. This covers storefront clicks only, not Admin writes or orders.
+**Storefront testing on the live shop is unrestricted (owner decision 2026-11-07, still valid after go-live).** Click through real flows on the live storefront in the owner's Chrome: add to cart, fill and empty the wishlist, change options. The owner's carts, wishlists and other browser state there are throwaway test data; no need to back them up, restore them, or avoid them. This covers storefront clicks only, not Admin writes or orders. Open the shop once with `?ob_notrack=1` in that browser so test clicks stay out of analytics.
 
 **Store-identity gate for admin writes.** Before every Shopify Admin API mutation, read the shop and proceed only when it is **Original Brands** with the exact domain `original-brands-live.myshopify.com` and shop ID `109574717777`. The claude.ai Shopify connector is pointed at this shop (owner decision 2026-10-30). The CLI (`shopify store execute --store original-brands-mtr6tuym.myshopify.com`) works too, and must use the permanent domain because the CLI rejects the primary one.
 
 **DEV writes are the exception.** Admin writes to DEV (`original-brands-dev.myshopify.com`, shop ID `72440086637`) only happen when the owner asks for an experiment there, and only through the CLI with `--store original-brands-dev.myshopify.com`, so the shop is explicit in the command. Never switch the shared connector to DEV for that. A write that lands on the other shop than the task intends is a stop condition.
 
-**Limits on pre-live writes.** No product/catalog deletion, no theme publishing and nothing on the production domain without the owner's explicit go-ahead. Akeneo-managed schema (product/variant metafield definitions, `filtercolors`/`activities` metaobjects) is created by Nick's Akeneo connector, not by us. Owner-only settings (business entity, payments, billing, plan) are Nick's.
+**Limits on live-shop writes.** No product/catalog deletion, no theme publishing and no domain/DNS change without the owner's explicit go-ahead. Akeneo-managed schema (product/variant metafield definitions, `filtercolors`/`activities` metaobjects) is created by Nick's Akeneo connector, not by us. Owner-only settings (business entity, payments, billing, plan) are Nick's.
 
 **Page-body writes via API — the agent clears the editor cache, not the owner.** The Admin page editor initialises from its IndexedDB `apollo-caches`, not from the server, so after a `pageUpdate` it can show the *old* body even after a hard reload — and the owner's next Save silently reverts the API change (happened 2026-09-30 on the FAQ). So, as part of every task that writes a page body via API, before reporting done: (1) re-read the body via API right before writing, in case the owner edited it in Admin; (2) after writing, on an `admin.shopify.com` tab in the owner's Chrome run `indexedDB.deleteDatabase('apollo-caches')`, reload the page's editor, and confirm it shows the new content; (3) tell the owner in one line that any *other* browser/machine where that page's editor was opened (e.g. the other machine) still needs a reload after clearing the same cache — the agent can only clear the Chrome it controls. Never ask the owner to remember this unprompted.
 
@@ -122,7 +121,7 @@ Size choice lives in `assets/ob-size-memory.js` (every page, loaded before `ob-w
 - **One shared knowledge base.** Nothing about this project goes into a tool's private memory; AGENTS.md lists where each kind of fact goes. Claude's auto-memory is off for this repo (`.claude/settings.json`), and this overrides the global Auto-Memory rule in `~/.claude/CLAUDE.md`.
 - **Theme check after Liquid edits.** Run `shopify theme check` before commit/push whenever a snippet, section or template changed, and grep the output for the touched files (background it for a full-theme run). Skip it for CSS/JS-only changes.
 - **"Autopilot" workflow:** once intent is confirmed (via `/opsx:explore` + discussion), "autopilot" means running `/opsx:propose`/`/opsx:ff` → `/opsx:apply` unattended, then **stopping before `/opsx:archive`** to let the user review/correct the actual code — the archived spec should reflect the final corrected code, not a pre-review draft. Only archive after explicit approval. Only skip the pre-archive stop if the user explicitly says the autopilot run should include archive.
-- **Shop-side dependencies go in the migration checklist, immediately.** This project ships by migrating to a *separate* live shop, so anything a feature depends on that lives in the shop rather than in this repo — an app config, a metafield/metaobject definition, a storefront-access setting, an admin toggle — must be appended to [MIGRATION-TO-LIVE.md](MIGRATION-TO-LIVE.md) *when you discover it*, not at launch. If a feature only works because of something you clicked in the admin, that's a checklist line.
+- **Shop-side dependencies go in the migration checklist, immediately.** This project shipped by migrating to a *separate* shop (live since 2026-11-24), and the checklist stays the record of shop-side config, so anything a feature depends on that lives in the shop rather than in this repo — an app config, a metafield/metaobject definition, a storefront-access setting, an admin toggle — must be appended to [MIGRATION-TO-LIVE.md](MIGRATION-TO-LIVE.md) *when you discover it*, not at launch. If a feature only works because of something you clicked in the admin, that's a checklist line.
 - **"Update the docs" (end of a task):** check whether the task changed behavior for anything in `openspec/specs/` — if so, sync that spec too (a quick `/opsx:propose` → apply → archive cycle for a real requirement change, a direct edit for wording-only fixes). Also check whether MIXED-SHOPS-PLAYBOOK.md needs a new decision recorded (architecture/scoping calls go there, not into any tool's private memory — see AGENTS.md).
 
 ## Current Status
@@ -138,7 +137,7 @@ See "Next up" in MIXED-SHOPS-PLAYBOOK.md for what's still open.
 
 **Theme workflow.** Shopify CLI is authenticated on this machine for both shops:
 ```
-scripts/theme-push.sh <changed files>   # pre-live Dawn (working surface); --dev first for DEV
+scripts/theme-push.sh <changed files>   # live Dawn (working surface); --dev first for DEV
 ```
 Always name the changed files. `.shopifyignore` independently blocks `config/settings_data.json`, including when it is accidentally named; do not remove that protection for a normal deploy. The wrapper protects Admin edits for every file type (see the Shopify CLI section above).
 

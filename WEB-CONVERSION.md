@@ -2,17 +2,32 @@
 
 Owner initiative, started 2026-12-05: Dimitri widens his role for Original Brands from building the theme to
 **web & conversion lead**. That means measurement, consent, conversion work and setting the order of web work
-from data. This file is the working context for that, readable from either machine. Prices, rates and effort
-are deliberately **not** in this repo.
+from data. This file is the working context for that, readable from either machine. Prices and hours live only here,
+not in the proposal doc (owner decision 2026-12-05: the doc for Carita shows scope, no prices or hours).
 
 ## Proposal to Carita
 
 - **Doc:** [Original Brands – Web & Conversion: proposal](https://claude.ai/artifact/EwwuMqGAGeZjEH3DZ3FdwX)
-  (Claude Doc, English, written for Carita; contains the prices). Read it with the Claude Docs tools
+  (Claude Doc, English, written for Carita; scope only, no prices or hours). Read it with the Claude Docs tools
   (`read` on project `70f2cd1a-04a0-4f86-90ce-ec634a085bba`), never by web fetch.
 - **Status (2026-12-05):** drafted, not yet sent to Carita. Update this line when it is sent, agreed or changed.
 - Origin: the owner compared OB's needs with a job ad for a "web lead" role: roadmap, customer journeys and conversion
   through data and A/B tests, technical SEO, performance, GA4/GTM tracking, consent. For OB nobody owns these yet.
+
+## Pricing and effort (internal)
+
+Rate: €60/h, as on the monthly Carita/R.A.S.E. invoices. Monthly conversion budget: 10 h = €600, separate from
+regular build work and Asana requests, cancellable monthly, decided after phase 1.
+
+| Phase 1 deliverable | Hours |
+| --- | --- |
+| Consent check (Consent Mode v2) | 2 |
+| GA4 e-commerce tracking | 5 |
+| Wishlist events into GA4 | 2 |
+| Search Console + 404 watch | 3 |
+| Dashboard | 3 |
+| Core Web Vitals baseline | 1 |
+| **Total, fixed price** | **16 h = €960** |
 
 ## Role split
 
