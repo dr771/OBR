@@ -210,11 +210,15 @@ The owner's preferred working approach is to test the destination against the DE
 ## E. Final launch — separate from ownership handover
 
 - [ ] Complete every applicable item in `MIGRATION-TO-LIVE.md`, including final shipping/tax/payment/market configuration, policies, consent, analytics and app configuration.
-- [ ] Re-export and import legacy customers only at the agreed launch stage, following the checklist's CSV and automation controls. No customer campaigns or automations on DEV; no unrequested production mail.
+- [ ] Before launch, review whether any customer exports have changed since the 2026-11-08 pre-live import; add only agreed new contacts and preserve existing marketing consent and tags. No customer campaigns or automations on DEV; no unrequested production mail.
 - [ ] Build redirects against the **final live catalog IDs** using the documented `scripts/build-redirects.js live` workflow. Confirm pages/collections/blog targets exist before import.
 - [ ] Verify final domain/canonical settings and complete desktop/mobile user journeys. Preserve theme/settings backups and record the rollback target.
 - [ ] Obtain the owner's explicit launch go-ahead before the DNS switch/password removal. Ownership transfer and plan selection do not authorize public launch by themselves.
 - [ ] Switch the production domain, remove the destination password when appropriate, verify the real public site and monitor errors/orders. Any relaunch email follows its separately approved scope and timing.
+
+## Customer import (2026-11-08)
+
+Pre-live shop `109574717777`: imported 34,470 new marketing-list contacts as email subscribers, tagged `marketing` (owner decision; the source export contains no individual consent status), and tagged its one already-existing matching contact without overwriting it. Imported 3,300 additional DEV contacts with `Klanten` and their DEV tags; the 5,621 DEV/marketing overlaps received `Klanten` and their original DEV tags additively, and missing names were filled from DEV. Both CSV imports reported zero failures and duplicates; all 5,621 overlap tags, original DEV tags and names were re-read, five new DEV profiles were sampled, and the unfiltered customer count was exactly 37,771. One DEV overlap was not subscribed in DEV but was included as subscribed in the marketing-list import; do not treat the export as proof of consent. Saved segments `Marketing` (`1194933289297`) and `Klanten` (`1194933322065`) filter by their matching customer tags; `Klanten zonder Marketing` (`1194934796625`) excludes the `marketing` tag so separate sends to it and `Marketing` do not overlap. The team can open these groups in Customers ? Segments; the standard customer list has no Tags column in its display options. Shopify Messaging and Flow showed no configured workflows at import time. The source contains real personal data; local files live under ignored `.migration/` or the user Downloads folder and must never be committed. The original marketing workbook is excluded locally in `.git/info/exclude`.
 
 ## Durable progress and handoff record
 
