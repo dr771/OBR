@@ -1,12 +1,16 @@
 # Original Brands — migration execution plan
 
-Updated: **2026-10-29 (Europe/Berlin)**.
+Updated: **2026-12-05 (Europe/Berlin)**.
 
 Purpose: resume the DEV → pre-live → public launch migration after an interrupted session, quota limit, or machine change. This file tracks execution order and current progress. [MIGRATION-TO-LIVE.md](MIGRATION-TO-LIVE.md) remains the detailed dependency checklist; use both.
 
 ## Resume here
 
-**Current phase: A3 shop data partly migrated (2026-10-29). Everything that does not depend on Akeneo-managed schema is now in pre-live and verified: 7 collection definitions, 9 pages, blog `inspiratie` (14 articles, 52 body images), 22 collections and the 3 footer menus. Nick plans to accept tomorrow morning.**
+**Launched 2026-11-24.** The former pre-live shop `109574717777` is the public shop: primary domain `www.originalbrands.nl` (apex redirects to www), storefront open, Basic plan, active theme `209721262417`, 2,054 products, 3,182 URL redirects, 28 orders between 2026-11-24 and 2026-12-05 (all verified 2026-12-05 via Admin API and HTTP). The migration is done; what is still open is listed in section E and in MIGRATION-TO-LIVE.md (post-launch items). Analytics, consent and conversion work continue in [WEB-CONVERSION.md](WEB-CONVERSION.md).
+
+Everything below up to section E is the pre-launch record, kept for reference.
+
+**Current phase (historical, 2026-10-29): A3 shop data partly migrated (2026-10-29). Everything that does not depend on Akeneo-managed schema is now in pre-live and verified: 7 collection definitions, 9 pages, blog `inspiratie` (14 articles, 52 body images), 22 collections and the 3 footer menus. Nick plans to accept tomorrow morning.**
 
 **Settings/apps/discounts/forms sweep done 2026-10-29: see A4.** Open owner UI items are listed there. Everything Nick must decide or do is in [NICK-PRELIVE.md](NICK-PRELIVE.md).
 
@@ -31,12 +35,12 @@ Before continuing:
 | Shop ID | `72440086637` | `109574717777` |
 | Admin | https://admin.shopify.com/store/original-brands-dev | https://admin.shopify.com/store/original-brands-live |
 | Theme last observed | Active Dawn `148245381229` | Active migrated Dawn `209721262417`; Horizon `209707532625` retained as draft rollback |
-| Current role | Existing development shop; keep operational | Client transfer store; not handed over yet |
+| Current role | Existing development shop; keep operational | Live public shop since 2026-11-24; owned by Nick since 2026-10-30 (Basic) |
 
 - **One repository for both environments:** `https://github.com/dr771/OBR.git`, branch `main`. Code changes use the same Git history; deployment chooses the store and theme explicitly. Store data, app configuration and merchant settings remain shop-specific.
 - Destination was created under **Dr770.com**, Partner organization `188200709`, country **Belgium**, Shopify Plus off. The intended starting paid plan is **Basic**, selected by Nick during acceptance; it is not active yet.
 - Original destination identifier: `original-brands-mtr6tuym.myshopify.com`. Keep it for technical identification; it is the same shop, not a duplicate to delete.
-- Destination primary domain and clean admin URL were verified working. Storefront remains password-protected; production `originalbrands.nl` still belongs to the existing site.
+- Destination primary domain and clean admin URL were verified working. Storefront password removed and `www.originalbrands.nl` pointed at this shop at launch on 2026-11-24 (verified 2026-12-05).
 - Destination foundations verified on 2026-10-29: Dutch primary/published language, Brussels time zone, EUR, Belgium, metric units and kilograms. These prevent locale/filter and schedule mismatches before imports. Its business entity currently belongs to Dr770.com: do not overwrite that shared entity with client details; the client supplies their entity after handover.
 - DEV has **Akeneo PIM App** and the separate **custom app `OB_AX-SFY_TEST`**. The latter shows customer/product/order activity and protected customer-field access. Nick must confirm each app's production role; do not assume they are interchangeable.
 - DEV's local `config/settings_data.json` had an August timestamp at inspection. It is not an acceptable current migration source without a fresh pull and review.
@@ -211,10 +215,10 @@ The owner's preferred working approach is to test the destination against the DE
 
 - [ ] Complete every applicable item in `MIGRATION-TO-LIVE.md`, including final shipping/tax/payment/market configuration, policies, consent, analytics and app configuration.
 - [ ] Before launch, review whether any customer exports have changed since the 2026-11-08 pre-live import; add only agreed new contacts and preserve existing marketing consent and tags. No customer campaigns or automations on DEV; no unrequested production mail.
-- [ ] Build redirects against the **final live catalog IDs** using the documented `scripts/build-redirects.js live` workflow. Confirm pages/collections/blog targets exist before import.
+- [x] Build redirects against the **final live catalog IDs** (done: 3,182 redirects on the live shop; spot checks answer 301 to live product/variant IDs, verified 2026-12-05. The live run's files `redirects-live.csv`/`review-live.csv` are not in the repo.) using the documented `scripts/build-redirects.js live` workflow. Confirm pages/collections/blog targets exist before import.
 - [ ] Verify final domain/canonical settings and complete desktop/mobile user journeys. Preserve theme/settings backups and record the rollback target.
-- [ ] Obtain the owner's explicit launch go-ahead before the DNS switch/password removal. Ownership transfer and plan selection do not authorize public launch by themselves.
-- [ ] Switch the production domain, remove the destination password when appropriate, verify the real public site and monitor errors/orders. Any relaunch email follows its separately approved scope and timing.
+- [x] Obtain the owner's explicit launch go-ahead before the DNS switch/password removal. Ownership transfer and plan selection do not authorize public launch by themselves.
+- [x] Switch the production domain, remove the destination password when appropriate, verify the real public site and monitor errors/orders (launched 2026-11-24; domain and open storefront verified 2026-12-05). Any relaunch email follows its separately approved scope and timing.
 
 ## Customer import (2026-11-08)
 

@@ -1,5 +1,7 @@
 # Migration to the live shop — checklist
 
+**Status 2026-12-05: launched on 2026-11-24.** The shop `109574717777` serves `www.originalbrands.nl` with an open storefront. Unticked items below are now post-launch to-dos or need a check on the live shop; nothing here blocks the launch any more. The ownership/transfer paragraphs right below are the pre-launch record (handover completed 2026-10-30).
+
 **Execution and resumption:** [MIGRATION-PLAN.md](MIGRATION-PLAN.md) tracks phase order, current progress and the next action; this file holds the detailed shop-side requirements and ownership/access snapshot.
 
 **Context.** Per Nick's Akeneo setup there are **two separate Shopify shops**: this dev shop (`original-brands-dev.myshopify.com`, never public under the real domain) and a live shop stood up at launch. Launch is therefore a **store-to-store migration**, not a theme publish.
@@ -163,10 +165,10 @@ These do **not** travel with a theme export, and bare auto-created metafields ar
 
 ## 6. Go-live
 
-- [ ] **Remove the "Shopify CLI Connector App" from the live shop** once agent-driven data migration is finished (installed on pre-live 2026-10-29 by `shopify store auth`; it holds write scopes for products, content, navigation, metaobjects, files). Settings → Apps.
-- [ ] Remove the storefront password on the live shop.
-- [ ] Domain pointed at the live shop.
-- [ ] Analytics / consent banner / newsletter wired up.
+- [ ] **Remove the "Shopify CLI Connector App" from the live shop** (still installed, verified 2026-12-05) once agent-driven data migration is finished (installed on pre-live 2026-10-29 by `shopify store auth`; it holds write scopes for products, content, navigation, metaobjects, files). Settings → Apps.
+- [x] Remove the storefront password on the live shop (2026-11-24; verified 2026-12-05).
+- [x] Domain pointed at the live shop (2026-11-24; primary domain `www.originalbrands.nl`, verified 2026-12-05).
+- [ ] Analytics / consent banner / newsletter wired up. 2026-12-05: Shopify cookie banner (BE/NL) and the newsletter app are on; no Google & YouTube app installed, GA4 not connected. Continued in [WEB-CONVERSION.md](WEB-CONVERSION.md).
 - [ ] **Send the relaunch greeting email to the imported customers** (owner request 2026-10-01). From the live shop only, after the customer import (section 3), to the segment `customer_tags CONTAINS 'drupal-import'`. Use a neutral salutation instead of the first name: that field holds a username for 305 accounts and initials, all-caps text or a company name for many others. The list is old and was never verified, so expect bounces and unsubscribes on the first send. Afterwards the owner decides whether these customers stay subscribed for regular newsletters.
 
 ---

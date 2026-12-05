@@ -5,6 +5,14 @@ working document: state, decisions and what is still to do. Related: [BLOG.md](B
 structure), [COLLECTIONS.md](COLLECTIONS.md) (the collections the redirects point at),
 [MIGRATION-TO-LIVE.md](MIGRATION-TO-LIVE.md) §5 (launch checklist line).
 
+## After launch (2026-12-05)
+
+The shop went live on 2026-11-24 and the live shop holds **3,182 URL redirects**. Spot checks on
+`www.originalbrands.nl` answer 301 with live targets, e.g. `/article/4994` → a FitFlop product with a
+live variant ID, `/nl/sidi-outlet` → `/collections/solden`. The live run's files
+(`catalog-live.json`, `redirects-live.csv`, `review-live.csv`) are not in the repo; commit them if they
+still exist. The after-launch checks below are still open.
+
 ## Where we stand (2026-10-01)
 
 The preparation that does not need the live catalog is done: inputs received, redirect behaviour
@@ -120,10 +128,10 @@ Dry run on dev: **3,180 redirect rows**. By old page type, with 16-month search 
   Hi-Tec sub-collections by their old-page clicks (none exist on dev).
 - [ ] Dump the live catalog to `redirects/catalog-live.json` and run
   `node scripts/build-redirects.js live`. Product rows must come from this run.
-- [ ] Review `review-live.csv`, then import `redirects-live.csv` (Admin → Navigation → URL
+- [x] Review `review-live.csv`, then import `redirects-live.csv` (Admin → Navigation → URL
   redirects → Import, or `urlRedirectImportCreate`).
 - [ ] On the live shop, re-test one `/nl/…` redirect before the DNS switch (locale prefix).
-- [ ] Do the DNS switch only after the import. The old pages are gone from that moment.
+- [x] Do the DNS switch only after the import. The old pages are gone from that moment.
 
 ## To do after launch
 

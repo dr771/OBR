@@ -77,13 +77,15 @@ regular build work and Asana requests, cancellable monthly, decided after phase 
 
 ## Open questions
 
-- [ ] Is GA4 or any other analytics connected on the live shop today? The repo's last check was 2026-11-06
-      ("no GA4, only Shopify's built-in pixels"); check Settings → Customer events and the Google app first.
+- [ ] Any custom pixel on the live shop? The Google app is not installed (2026-12-05); check Settings →
+      Customer events before building.
 - [ ] Who at OB is the marketing contact for monthly priorities and the report?
 - [ ] Search Console access for the live domain: already shared with Dimitri?
 - [ ] Is traffic high enough for real A/B tests? Decide after the baseline phase.
 
-## Known repo gap
+## Live-shop facts (2026-12-05)
 
-OB went live on 2026-11-24. CLAUDE.md was updated on 2026-12-05; MIGRATION-PLAN.md, MIGRATION-TO-LIVE.md and
-other docs still describe the launch as upcoming. Bring them up to date before or alongside phase 1.
+Live since 2026-11-24 on `www.originalbrands.nl`; 28 orders 2026-11-24 to 2026-12-05. Installed apps include
+Flow, Forms, Search & Discovery, Messaging, Channable, Trusted Shops, Akeneo PIM App; **no Google & YouTube
+app**, so GA4 is not connected through Google's app. Custom pixels (Settings → Customer events) not yet checked.
+Repo docs were brought up to the launch state on 2026-12-05.
