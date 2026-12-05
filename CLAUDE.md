@@ -22,6 +22,7 @@ Read these before any major decision:
 - [MIGRATION-TO-LIVE.md](MIGRATION-TO-LIVE.md) — launch checklist for the dev→live **store-to-store** migration (two separate shops, per Nick's Akeneo setup).
 - [MIGRATION-PLAN.md](MIGRATION-PLAN.md) — resumable execution order, current progress and next action for the DEV→pre-live→launch migration; read this when continuing migration work after an interruption.
 - [SEO-REDIRECTS.md](SEO-REDIRECTS.md) — redirect map from the old Drupal site: state, decisions, tooling (`scripts/build-redirects.js`), and the to-do lists for now, at launch and after launch. [BLOG.md](BLOG.md) holds the blog URL structure and the posts to recreate.
+- [WEB-CONVERSION.md](WEB-CONVERSION.md) — the web & conversion initiative (measurement, consent, GA4, funnel, tests, roadmap): phases, role split, technical starting points, open questions, and the link to the proposal doc for Carita. Read it before any tracking/analytics/CRO work. No prices in the repo.
 - [NICK.md](NICK.md) — open Akeneo/sync data issues to raise with Nick. Don't re-report these as if new.
 - [NICK-PRELIVE.md](NICK-PRELIVE.md) — checklist for Nick about the pre-live shop: Akeneo schema, entity/payments/VAT, shipping, email, apps and texts to review. Tick items off as Nick answers. Older sections are Dutch; new ones are English (see below).
 - **Everything written for Nick is in English** (owner decision 2026-11-06): Asana messages, new NICK.md / NICK-PRELIVE.md entries, paste-ready texts. Messages for the OB team are not affected.
