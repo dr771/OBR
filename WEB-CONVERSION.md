@@ -116,7 +116,7 @@ Numbers are since launch (24.11).
         so Shopify does not seem to drop non-consenting visitors from sessions (weakens the consent theory for
         the missing orders, see Open questions).
       - Sitemap `https://www.originalbrands.nl/sitemap.xml` submitted 24.11, read 5.12, Success, 2,141 URLs. An
-        old `http://originalbrands.nl/sitemap/sitemap.xml` (2015, "Couldn't fetch") is still listed: remove it.
+        old `http://originalbrands.nl/sitemap/sitemap.xml` (2015, "Couldn't fetch") was removed on 2026-12-06.
       - Indexing report (last update 30.11) still shows the old Drupal site: 135k indexed, 5.65M not indexed
         (4.6M "crawled, not indexed", 873k canonical alternates, 129k 404). The 5.94k "Server error (5xx)" are
         old Drupal facet URLs (`/nl/matt/...`, `/valentijn-2025-alle-merken/...`) last crawled 18–20.11, before
