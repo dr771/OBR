@@ -94,8 +94,8 @@ Data traps found:
   (6,608 "briko" searches, 0 clicks). Shopify's funnel conversion rate (0.04%) is meaningless until these are
   excluded; desktop is mostly bots too.
 - **Only about half the orders appear in the session funnel:** 29 orders since 24.11, 14 sessions with a
-  completed checkout. Likely visitors who declined the cookie banner (not verified). Report orders, revenue and
-  AOV, not session conversion.
+  completed checkout. Cause unclear (cookie consent looked likely, but the GSC check below argues against it).
+  Report orders, revenue and AOV, not session conversion.
 
 ## Next tasks (from Shopify data, 2026-12-06)
 
@@ -110,9 +110,23 @@ Numbers are since launch (24.11).
       mobile funnel: 1,141 sessions → 45 add to cart → 28 reached checkout → 8 paid.
 - [ ] **Weekly KPI snapshot via ShopifyQL** (orders, revenue, AOV, by brand, Welcome27 share, abandoned
       checkouts, search terms): first draft of the monthly report, no GA4 needed.
-- [ ] **Search Console:** organic Google brought only 257 Shopify sessions in 12 days (5 orders), possibly
-      undercounted by consent. Check sitemap, indexing and crawl errors for old URLs; GSC clicks don't depend on
-      consent.
+- [x] **Search Console quick check (2026-12-06).** Access works (domain property `sc-domain:originalbrands.nl`).
+      - Organic is **up**, not down: 24.11–05.12 had 241 clicks / 16.5k impressions / avg. position 13.8, vs
+        154 / 13.5k / 15.8 in the 12 days before launch. GSC's 241 clicks match Shopify's 257 Google sessions,
+        so Shopify does not seem to drop non-consenting visitors from sessions (weakens the consent theory for
+        the missing orders, see Open questions).
+      - Sitemap `https://www.originalbrands.nl/sitemap.xml` submitted 24.11, read 5.12, Success, 2,141 URLs. An
+        old `http://originalbrands.nl/sitemap/sitemap.xml` (2015, "Couldn't fetch") is still listed: remove it.
+      - Indexing report (last update 30.11) still shows the old Drupal site: 135k indexed, 5.65M not indexed
+        (4.6M "crawled, not indexed", 873k canonical alternates, 129k 404). The 5.94k "Server error (5xx)" are
+        old Drupal facet URLs (`/nl/matt/...`, `/valentijn-2025-alle-merken/...`) last crawled 18–20.11, before
+        launch: not a Shopify problem, no action. Will shrink as Google recrawls.
+      - Old URLs still ranking redirect to the right places (`/nl/mechanix`, `/nl/sweaty-betty-all`,
+        `/nl/merken/fitflop`, `/nl/klantenservice`, the hielspoor blog post); `/nl/cr7` (369 impressions) goes
+        to `/pages/merken`. Google is swapping in the new URLs (`/collections/fitflop` +762% impressions).
+      - Top queries: "original brands" (54 clicks), "original brands fitflop", "mechanix handschoenen"
+        (347 impressions, 6 clicks: an opportunity for the Mechanix collection's title/description).
+      - Follow-up: full GSC review once the indexing report reflects the new site (2–4 weeks).
 - [ ] **Briko + catch-all redirects:** make a Briko collection and point the `/briko*` redirects there instead
       of the search page; review the 354 redirects to `/pages/merken` (likely soft 404s for Google). See
       SEO-REDIRECTS.md.
@@ -132,7 +146,8 @@ Numbers are since launch (24.11).
 - [ ] Search Console access for the live domain: already shared with Dimitri?
 - [ ] Is traffic high enough for real A/B tests? Decide after the baseline phase.
 - [ ] Does Shopify Analytics drop sessions of visitors who decline the cookie banner? Half the orders are
-      missing from the session funnel (see above).
+      missing from the session funnel (see above). GSC clicks matching Shopify's Google sessions suggest no;
+      then the gap has another cause (checkout sessions not linked to the storefront session?).
 
 ## Live-shop facts (2026-12-05)
 
