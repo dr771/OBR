@@ -126,6 +126,13 @@ Numbers are since launch (24.11).
         to `/pages/merken`. Google is swapping in the new URLs (`/collections/fitflop` +762% impressions).
       - Top queries: "original brands" (54 clicks), "original brands fitflop", "mechanix handschoenen"
         (347 impressions, 6 clicks: an opportunity for the Mechanix collection's title/description).
+      - [x] **Mechanix SEO done (2026-12-06).** 28 days of mechanix pages: ~2k impressions, avg. position 7.1,
+        CTR 1%. Collection SEO fields were empty (title "Mechanix – Original Brands"); set via API to
+        title "Mechanix handschoenen | M-Pact & FastFit" and a description naming Original/M-Pact/FastFit/
+        ColdWork; verified on the storefront. GSC URL inspection: `/collections/mechanix` was "unknown to
+        Google" (listed in `sitemap_collections_1.xml`, just not crawled yet; the old `/nl/mechanix` still
+        ranks). Indexing requested. Other new collections may be in the same state: check the main brand
+        collections and request indexing (daily quota ~10).
       - Follow-up: full GSC review once the indexing report reflects the new site (2–4 weeks).
 - [ ] **Briko + catch-all redirects:** make a Briko collection and point the `/briko*` redirects there instead
       of the search page; review the 354 redirects to `/pages/merken` (likely soft 404s for Google). See
