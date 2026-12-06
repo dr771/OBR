@@ -82,6 +82,16 @@
   {%- endcase -%}
 {%- else -%}
 {%- case ob_lt_handle -%}
+  {%- when 'briko' -%}
+    <img
+      src="{{ 'ob-logo-briko.png' | asset_url }}"
+      alt="Briko"
+      width="416"
+      height="87"
+      loading="lazy"
+      class="ob-brand-logo"
+      style="--ob-logo-scale: 0.76;"
+    >
   {%- when 'fitflop' -%}
     <img
       src="{{ 'ob-logo-fitflop.svg' | asset_url }}"

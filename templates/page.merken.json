@@ -3,6 +3,14 @@
     "brands": {
       "type": "merken-brands",
       "blocks": {
+        "briko": {
+          "type": "brand",
+          "settings": {
+            "collection": "briko",
+            "eyebrow": "Sportbrillen & helmen",
+            "description": "Italiaanse brillen en helmen voor fiets en ski."
+          }
+        },
         "fitflop": {
           "type": "brand",
           "settings": {
@@ -85,6 +93,7 @@
         }
       },
       "block_order": [
+        "briko",
         "fitflop",
         "holster",
         "irasuto_studios",
@@ -105,5 +114,7 @@
       }
     }
   },
-  "order": ["brands"]
+  "order": [
+    "brands"
+  ]
 }

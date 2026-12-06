@@ -92,6 +92,13 @@
     "brand_marquee": {
       "type": "ob-home-brand-marquee",
       "blocks": {
+        "briko": {
+          "type": "brand",
+          "settings": {
+            "collection": "briko",
+            "brand_handle": ""
+          }
+        },
         "fitflop": {
           "type": "brand",
           "settings": {
@@ -171,6 +178,7 @@
         }
       },
       "block_order": [
+        "briko",
         "fitflop",
         "holster",
         "irasuto_studios",
@@ -351,6 +359,14 @@
             "brand_handle": "",
             "description": "Sneakerverzorging"
           }
+        },
+        "briko": {
+          "type": "brand",
+          "settings": {
+            "collection": "briko",
+            "brand_handle": "",
+            "description": "Sportbrillen & helmen"
+          }
         }
       },
       "block_order": [
@@ -363,7 +379,8 @@
         "irasuto_studios",
         "nike_swim",
         "pas_de_monaco",
-        "sneaker_lab"
+        "sneaker_lab",
+        "briko"
       ],
       "settings": {
         "eyebrow": "Uitgelichte merken",
