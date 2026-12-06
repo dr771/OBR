@@ -11,6 +11,9 @@ not in the proposal doc (owner decision 2026-12-05: the doc for Carita shows sco
   (Claude Doc, English, written for Carita; scope only, no prices or hours). Read it with the Claude Docs tools
   (`read` on project `70f2cd1a-04a0-4f86-90ce-ec634a085bba`), never by web fetch.
 - **Status (2026-12-05):** drafted, not yet sent to Carita. Update this line when it is sent, agreed or changed.
+- **Go-live report for Carita:** [Original Brands – Two weeks live](https://claude.ai/artifact/TTKugJ6HRRaJJtifRCjup8)
+  (Claude Doc, English, 2026-12-06): results, work done, the two OB actions (iDEAL, abandoned-checkout email),
+  next steps. Not yet sent. The proposal itself waits (owner, 2026-12-06: much later, if at all).
 - Origin: the owner compared OB's needs with a job ad for a "web lead" role: roadmap, customer journeys and conversion
   through data and A/B tests, technical SEO, performance, GA4/GTM tracking, consent. For OB nobody owns these yet.
 
