@@ -114,7 +114,8 @@ Numbers are since launch (24.11).
       now matches common synonyms on its own"; only product boosts remain). Tested on the storefront: fiflop
       266, fitflops 283, fit flop 273, laarsjes 27, fitflop pantoffel 276 (slippers first), sloffen 38 results.
       Side find for Nick: a product titled "IQ-Comff Tassel Leather enkellaarzen – elegante leren
-      enkellaarsjes met kwastdetail, …" (description text in the title field).
+      enkellaarsjes met kwastdetail, …" (description text in the title field). Title comes from Akeneo, so a
+      Shopify edit would be overwritten by the next sync; asked in the unsent Briko draft task for Nick.
 - [ ] **Clean report view:** saved exploration excluding landing pages `/search` and `/pages/merken`. Real-ish
       mobile funnel: 1,141 sessions → 45 add to cart → 28 reached checkout → 8 paid.
 - [ ] **Weekly KPI snapshot via ShopifyQL** (orders, revenue, AOV, by brand, Welcome27 share, abandoned
@@ -151,7 +152,8 @@ Numbers are since launch (24.11).
         requested for the 9 with most impressions (fitflop, juicy-couture, fitflop-slippers, -sandalen,
         -outlet, odlo, sweaty-betty, fitflop-pantoffels, -sneakers); quota used for the day.
         Not sold (0 products) but searched: Hi-Tec 1.5k, Magnum 829, Sidi 711 impressions. The "Outdoor &
-        Werk" collection description still names Hi-Tec and Magnum. Briko: 40 products, no collection yet.
+        Werk" collection named Hi-Tec and Magnum and linked `/collections/hi-tec`: rewritten 2026-12-06 for
+        what it holds (58 Mechanix gloves), description + `bottom_description` + SEO. Briko: done, see below.
       - Check in ~2 weeks: CTR of the 18 collections in GSC (baseline: Mechanix 1% at position 7.1).
       - Follow-up: full GSC review once the indexing report reflects the new site (2–4 weeks).
 - [x] **Briko collection (2026-12-06).** Smart collection `briko` (`701265248593`): vendor Briko + in stock,
@@ -179,8 +181,9 @@ Numbers are since launch (24.11).
       Apple Pay, Bancontact, Google Pay, Maestro. Matches the data: NL 22 sessions reached checkout → 6 paid
       (27%), BE 16 → 7 (44%). Nick enables iDEAL (payments are his; NICK-PRELIVE.md §2). Nick asked Cindy
       on 24.11 in the Asana GO LIVE task what's left for iDEAL, no reply; a data-based comment is drafted
-      there (2026-12-06, not sent, the owner sends it). Side find: on the
-      mobile cart page a large empty block sits between the wishlist rows and the footer (theme, to check).
+      there (2026-12-06, not sent, the owner sends it). The "large empty
+      block" on the mobile cart page was a false alarm: a full-page screenshot without scrolling leaves the
+      footer's `scroll-trigger` content invisible (GOTCHAS.md, Browser). Rechecked scrolled: footer renders.
 - [x] **FitFlop top PDP reviewed (2026-12-06).** `fitflop-platfforms-wedge-toe-post-sandals` works (opens on
       an in-stock variant, sold-out colours marked). Likely reasons for 0 orders: summer sandal in December;
       3 of 8 colours fully sold out; sale price €64 sits €6 under the €70 free-shipping line (+€5.95
