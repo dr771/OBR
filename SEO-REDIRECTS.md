@@ -107,6 +107,8 @@ Dry run on dev: **3,180 redirect rows**. By old page type, with 16-month search 
 - [ ] **Owner: decide the 184 fallback pages with traffic.** Largest: `sidi-spare-parts` (531),
   `mechanix` (131), `rh-fietshelmen` (127), `sanita` (104). RH+, Magnum and Mechanix are expected to
   sync later and then get real targets; Sidi, Sanita, Briko, UYN are gone.
+  Update 2026-12-06: Briko is back (vendor Briko, in stock); the 26 live `/briko*` redirects now go to
+  `/collections/briko` (changed in the shop via API, not via `build-redirects.js`).
 - [ ] **Owner: fill the manual `fitflop-pantoffels` collection** (3,739 clicks land there).
 - [ ] **Owner: decide whether to resume the crawl** (ask the old site's admin for a whitelist or an
   export, or crawl slowly at night). Without it, non-FitFlop product URLs go to the brand collection

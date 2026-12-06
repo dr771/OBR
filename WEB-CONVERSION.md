@@ -104,9 +104,12 @@ Data traps found:
 
 Numbers are since launch (24.11).
 
-- [ ] **Abandoned-checkout email.** 30 abandoned checkouts vs 29 orders, and Shopify Messaging has no
+- [ ] **Abandoned-checkout email.** 30 abandoned checkouts vs 29 orders, and Shopify Messaging had no
       "Recover abandoned checkout" automation (only abandoned cart: 13 sent, 0 orders; thank-you email
-      inactive). Also check Settings → Notifications → Abandoned checkout. Admin toggle for OB marketing/Nick.
+      inactive). **Prepared 2026-12-06, inactive:** Messaging → Automations → "Afgebroken checkout herstellen"
+      (flow `84026655057`), email "Rond je bestelling af", Dutch, branded, 10 h after the abandoned checkout.
+      Marketing only reviews the text and clicks "Turn on automation". Asana task for Cindy + Melissa
+      (2026-12-06): `app.asana.com/1/1119997236281324/project/1216851099755483/task/1221223690660949`.
 - [x] **Search synonyms: not needed (2026-12-06).** Search & Discovery has retired synonyms ("Shopify Search
       now matches common synonyms on its own"; only product boosts remain). Tested on the storefront: fiflop
       266, fitflops 283, fit flop 273, laarsjes 27, fitflop pantoffel 276 (slippers first), sloffen 38 results.
@@ -151,14 +154,28 @@ Numbers are since launch (24.11).
         Werk" collection description still names Hi-Tec and Magnum. Briko: 40 products, no collection yet.
       - Check in ~2 weeks: CTR of the 18 collections in GSC (baseline: Mechanix 1% at position 7.1).
       - Follow-up: full GSC review once the indexing report reflects the new site (2–4 weeks).
-- [ ] **Briko + catch-all redirects:** make a Briko collection and point the `/briko*` redirects there instead
-      of the search page; review the 354 redirects to `/pages/merken` (likely soft 404s for Google). See
+- [x] **Briko collection (2026-12-06).** Smart collection `briko` (`701265248593`): vendor Briko + in stock,
+      29 products, SEO title/description, `breadcrumb_rank` 40, tagline "Sportbrillen & helmen", published to
+      the Online Store. The 26 `/briko*` redirects (`/briko`, `/briko-fietshelmen`, `/merken/briko`,
+      `/over-briko`, … each also under `/nl/`) now go to `/collections/briko` instead of `/search?q=briko`.
+      Open: request indexing in GSC (quota used today); menu under Merken, the Merken page and the homepage
+      brand strip need the Briko logo from Cindy (asked 24.11, no answer yet) and theme work (DEV first).
+      Side find for Nick: "Odlo Stardust 2 Lenses" has vendor Briko.
+- [ ] **Catch-all redirects:** review the 354 redirects to `/pages/merken` (likely soft 404s for Google). See
       SEO-REDIRECTS.md.
+- [ ] **Search Console API for reporting.** Not now: with the dashboard in phase 1. Create a service account
+      and add it as a user on the property `sc-domain:originalbrands.nl`. Then fetch performance data (pages,
+      queries, position) via `searchanalytics.query`, and read Sitemaps and URL Inspection read-only. This
+      becomes the GSC source for the dashboard and the monthly report, as ShopifyQL is for Shopify. "Request
+      indexing" stays manual in the GSC UI (~10 a day): the Google Indexing API is only allowed for job
+      postings and livestreams, not for collection pages.
 - [x] **Mobile checkout test (2026-12-06).** Cart on mobile is fine (free-shipping progress "Nog €6,00",
       Shop Pay / PayPal / Google Pay express buttons). **iDEAL is missing:** checkout for Nederland offers
       only Creditcard and PayPal; Belgium shows Bancontact, Creditcard, PayPal. Shopify Payments has cards +
       Apple Pay, Bancontact, Google Pay, Maestro. Matches the data: NL 22 sessions reached checkout → 6 paid
-      (27%), BE 16 → 7 (44%). Nick enables iDEAL (payments are his; NICK-PRELIVE.md §2). Side find: on the
+      (27%), BE 16 → 7 (44%). Nick enables iDEAL (payments are his; NICK-PRELIVE.md §2). Nick asked Cindy
+      on 24.11 in the Asana GO LIVE task what's left for iDEAL, no reply; a data-based comment is drafted
+      there (2026-12-06, not sent, the owner sends it). Side find: on the
       mobile cart page a large empty block sits between the wishlist rows and the footer (theme, to check).
 - [x] **FitFlop top PDP reviewed (2026-12-06).** `fitflop-platfforms-wedge-toe-post-sandals` works (opens on
       an in-stock variant, sold-out colours marked). Likely reasons for 0 orders: summer sandal in December;
