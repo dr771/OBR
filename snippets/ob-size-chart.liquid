@@ -6,35 +6,17 @@
   live outside the fieldset, so the caller renders this twice with `surface`
   and both computes the same derived id.
 
-  Measurement tables are NOT built yet. The trigger ships anyway — placement and
-  styling are final — and opens a dialog that says the guide is coming, rather
-  than a blank panel. Replace the placeholder body with the real per-family
-  table when the data arrives; nothing else here needs to change.
-
   Accepts:
+  - product: {Object} product being rendered (dialog only)
   - option: {Object} the size product_option (kind-detected by the caller)
   - surface: {String} 'trigger' | 'dialog'
 
   Usage (size options only, from product-variant-picker.liquid):
   {% render 'ob-size-chart', option: option, surface: 'trigger' %}
-  {% render 'ob-size-chart', option: option, surface: 'dialog' %}
+  {% render 'ob-size-chart', product: product, option: option, surface: 'dialog' %}
 {% endcomment %}
 
-{%- liquid
-  capture ob_size_kind
-    render 'ob-option-meta', option_name: option.name, field: 'size_kind'
-  endcapture
-  assign ob_size_kind = ob_size_kind | strip
-
-  assign ob_dialog_id = 'ob-size-chart-' | append: section.id | append: '-' | append: option.position
-
-  comment
-    No size family has a measurement table yet, so every family currently falls
-    through to the placeholder body below. Add per-family tables as the data
-    lands; `ob_size_kind` already routes them.
-  endcomment
-  assign ob_size_chart_has_table = false
--%}
+{%- assign ob_dialog_id = 'ob-size-chart-' | append: section.id | append: '-' | append: option.position -%}
 
 {%- unless surface == 'dialog' -%}
   <button
@@ -48,9 +30,14 @@
 {%- endunless -%}
 
 {%- unless surface == 'trigger' -%}
+  {%- capture size_chart_content -%}
+    {%- if product.vendor == 'Nike Swim' -%}
+      {%- render 'ob-size-chart-nike-swim', product: product, option: option, dialog_id: ob_dialog_id -%}
+    {%- endif -%}
+  {%- endcapture -%}
   <dialog
     id="{{ ob_dialog_id }}"
-    class="ob-size-chart"
+    class="ob-size-chart{% if size_chart_content != blank %} ob-size-chart--with-table{% endif %}"
     closedby="any"
     aria-labelledby="{{ ob_dialog_id }}-title"
   >
@@ -68,8 +55,8 @@
       </button>
     </div>
 
-    {%- if ob_size_chart_has_table -%}
-      {%- comment -%} Per-family table markup lands here, routed by ob_size_kind. {%- endcomment -%}
+    {%- if size_chart_content != blank -%}
+      {{- size_chart_content -}}
     {%- else -%}
       <p class="ob-size-chart__placeholder">
         {{ 'products.product.size_guide_pending' | t }}

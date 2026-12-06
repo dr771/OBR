@@ -1125,6 +1125,75 @@ product-info.ob-pdp {
   color: var(--ob-pdp-ink-muted);
 }
 
+.ob-size-chart--with-table {
+  width: min(64rem, calc(100% - 2.4rem));
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  overscroll-behavior: contain;
+  line-height: 1.5;
+}
+
+.ob-size-chart--with-table::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.ob-size-chart__intro,
+.ob-size-chart__tip,
+.ob-size-chart__note {
+  font-size: 1.4rem;
+}
+
+.ob-size-chart__intro {
+  margin: 0 0 1.6rem;
+}
+
+.ob-size-chart__tip {
+  margin: 1.6rem 0 0;
+}
+
+.ob-size-chart__note {
+  margin: 0.8rem 0 0;
+  color: var(--ob-pdp-ink-light);
+}
+
+.ob-size-chart__table-scroll {
+  overflow-x: auto;
+  border: 0.1rem solid var(--ob-pdp-line);
+  border-radius: 0.8rem;
+}
+
+.ob-size-chart__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1.3rem;
+  white-space: nowrap;
+}
+
+.ob-size-chart__table caption {
+  padding: 1rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+.ob-size-chart__table th,
+.ob-size-chart__table td {
+  padding: 0.7rem 0.9rem;
+  border-block-start: 0.1rem solid var(--ob-pdp-line);
+  text-align: start;
+}
+
+.ob-size-chart__table thead,
+.ob-size-chart__table tbody th {
+  background: var(--ob-pdp-photo-surface);
+}
+
+.ob-size-chart__table th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--ob-pdp-photo-surface);
+}
+
 /*
   Campaign note under the PDP price (ob-campaign-badge placement 'note'): a
   Shopify automatic discount only shows up in the cart, so this says so next

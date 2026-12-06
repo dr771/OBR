@@ -216,7 +216,24 @@
       "colors_next": "Show more colors",
       "sizes_previous": "Show previous sizes",
       "sizes_next": "Show more sizes",
-      "size_guide_pending": "The size guide for this product group is coming soon."
+      "size_guide_pending": "The size guide for this product group is coming soon.",
+      "nike_swim_size_chart": {
+        "intro": "Swimwear should fit snugly, even when wet. A loose fit can shift and create drag. A tight fit can restrict movement and feel uncomfortable.",
+        "men": "Men · Body measurements in cm",
+        "women": "Women · Body measurements in cm",
+        "boys": "Boys · Body measurements in cm",
+        "girls": "Girls · Body measurements in cm",
+        "size": "Size",
+        "chest": "Chest",
+        "waist": "Waist",
+        "hips": "Hips",
+        "torso": "Torso",
+        "height": "Height",
+        "age": "Age (years)",
+        "decimal_separator": ".",
+        "fastback_note": "The Nike Swim chart gives no body measurements for size 20 or 22.",
+        "tip": "Take your body measurements and compare them with the chart. Between sizes? Choose the smaller size for a closer performance fit or the larger size for more comfort. If your waist and hips fall into different sizes, go by your hip measurement."
+      }
     },
     "modal": {
       "label": "Media gallery"

@@ -2,6 +2,10 @@
 
 Non-obvious traps and working techniques for this repo, shared by Claude Code and Codex. Read the relevant section before debugging. When you find a new one, add it here (the rule first, then a short why), never to a tool's private memory — see AGENTS.md. Hard rules live in CLAUDE.md, decisions in MIXED-SHOPS-PLAYBOOK.md, dated build history in STATUS-LOG.md.
 
+## Nike Swim fit guides
+
+- Match size charts to the Akeneo model code before relying on the gender facet. OB lists `NESSB711` (Racerback One Piece) under Women, but [Nike identifies that exact model as girls' swimwear](https://www.nike.com/t/swim-effortless-essential-big-kids-girls-racerback-one-piece-JCCsn6/NESSB711-001); it uses the girls' chart. The live Nike Swim collection also gives clothing and accessories the same `Sport` product type.
+
 ## Dawn CSS overrides
 
 - **Know the value you override.** Before overriding a property on a selector you didn't create, grep its current value. Dawn's `.card__media` is already `position: absolute`; forcing `relative` made it a flex item of `.card__inner` and split every product-card image in half sitewide. If the property affects layout (`position`, `display`, `width`/`height`, `flex*`, `grid*`, `margin`, `float`, `overflow`) on a selector you don't own, measure `getBoundingClientRect()` on two or three untouched neighbours after pushing. Colour, font or radius changes, or anything on a fresh `.ob-*` selector, need nothing extra. On a regression report, first `git stash` + re-push + re-measure to prove or disprove your own diff. Selector reach, not diff size, decides the blast radius.
@@ -32,6 +36,8 @@ Non-obvious traps and working techniques for this repo, shared by Claude Code an
 - To preview CSS on the live storefront through DevTools, append the `<style>` to `document.body`: section inline styles later in `<body>` beat the same specificity injected into `<head>`.
 
 ## Liquid
+
+- Assign a dynamic locale key to a variable before calling `t`. With `'prefix.' | append: suffix | t`, Theme Check flags the literal prefix as a missing translation.
 
 - **A captured snippet carries the file's trailing newline.** `{% capture x %}{% render 'flag-snippet' %}{% endcapture %}` yields `"true\n"`, not `"true"`, even when the snippet's body is a whitespace-trimmed `{%- liquid -%}` block: the newline after the closing `-%}` at the end of the file is output. So `x == 'true'` is never true and the feature silently stays off (2026-11-06, `ob-in-stock-only`; looked like an unsaved theme setting until an HTML-comment probe printed `out=["\n"]`). Test with `contains 'true'` or `| strip` the capture. New theme settings missing from `settings_data.json` do resolve to their schema default in Liquid.
 - Never name a `render` parameter `handle`: the global `handle` (the current page's) leaks in when the caller omits it, so `| default:` never falls back. Use `brand_handle`, `item_handle`. The same applies to `collection` (hence `trail_collection`).

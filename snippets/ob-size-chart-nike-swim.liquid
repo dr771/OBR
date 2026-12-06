@@ -1,0 +1,117 @@
+{% doc %}
+  Renders the Nike Swim body-measurement chart for a verified Akeneo model and
+  size option. The model is the first component of the SKU (model__color__size).
+  Measurements come from Cindy Joris's adult PDF and kids PNG in Asana task
+  1220111369994907. NESSB711 uses the girls' chart, confirmed by Nike's own SKU.
+
+  @param {product} product - Nike Swim product.
+  @param {product_option} option - Size option whose values match the table.
+  @param {string} dialog_id - Unique prefix for the caption ID.
+{% enddoc %}
+
+{%- assign model = product.variants.first.sku | split: '__' | first -%}
+{%- case model -%}
+  {%- when 'NESS8111', 'NESSA006', 'NESSA002' -%}
+    {%- assign chart = 'men' -%}
+    {%- assign size_option = '[bottoms_size]' -%}
+    {%- assign columns = 'waist|hips' -%}
+    {%- capture measurements -%}
+24|63.5–68.5|78.5–84
+26|68.5–73.5|84–89
+28|73.5–78.5|89–94
+30|78.5–84|94–99
+32|84–89|99–104
+34|89–94|104–109
+36|94–99|109–114.5
+38|99–104|114.5–119.5
+40|104–109|119.5–124.5
+    {%- endcapture -%}
+  {%- when 'NESSA001' -%}
+    {%- assign chart = 'women' -%}
+    {%- assign size_option = '[tops_size]' -%}
+    {%- assign columns = 'chest|waist|hips|torso' -%}
+    {%- capture measurements -%}
+24|72.5–77.5|58–61|80–84.5|140.5–145
+26|77.5–82.5|61–65|84.5–89|145–149
+28|82.5–87.5|65–68.5|89–93.5|149–153.5
+30|87.5–92.5|68.5–72.5|93.5–98|153.5–158
+32|92.5–98|72.5–76|98–101.5|158–162.5
+34|98–103|76–80|101.5–105.5|162.5–167
+36|103–108|80–84|105.5–109|167–171.5
+38|108–113|84–87.5|109–113|171.5–176
+40|113–118|87.5–91.5|113–117|176–180.5
+42|118–123|91.5–95.5|117–120.5|180.5–185
+    {%- endcapture -%}
+  {%- when 'NESS9743', 'NESS9742' -%}
+    {%- assign chart = 'boys' -%}
+    {%- assign size_option = '[bottoms_size]' -%}
+    {%- assign columns = 'waist|hips|height|chest|age' -%}
+    {%- capture measurements -%}
+XS|59.5–61|68.5–71|120–130|64.5–66|6–8
+S|61–65|71–75|130–140|66–68.5|8–10
+M|65–68.5|75–79|140–150|68.5–75|10–12
+L|68.5–72.5|79–85|150–160|75–81.5|12–13
+XL|72.5–75|85–89|160–170|81.5–89|13–15
+    {%- endcapture -%}
+  {%- when 'NESSB711' -%}
+    {%- assign chart = 'girls' -%}
+    {%- assign size_option = '[tops_size]' -%}
+    {%- assign columns = 'chest|waist|hips|torso|height|age' -%}
+    {%- capture measurements -%}
+XS|65–68.5|59.5–61|68.5–73.5|110–117.5|120–130|6–8
+S|68.5–73.5|61–63.5|73.5–78.5|117.5–125|130–140|8–10
+M|73.5–78.5|63.5–68.5|78.5–84|125–134|140–150|10–12
+L|78.5–85|68.5–71|84–89|134–144|150–160|12–13
+XL|85–92.5|71–75|89–94|144–154|160–170|13–15
+    {%- endcapture -%}
+{%- endcase -%}
+
+{%- if chart != blank and option.name == size_option -%}
+  {%- assign offered_sizes = option.values | map: 'name' -%}
+  {%- assign measurement_rows = measurements | newline_to_br | split: '<br />' -%}
+  {%- assign decimal_separator = 'products.product.nike_swim_size_chart.decimal_separator' | t -%}
+  {%- capture chart_rows -%}
+    {%- for row in measurement_rows -%}
+      {%- assign cells = row | strip | split: '|' -%}
+      {%- if offered_sizes contains cells.first -%}
+        <tr>
+          <th scope="row">{{ cells.first }}</th>
+          {%- for cell in cells offset: 1 -%}
+            <td>{{ cell | replace: '.', decimal_separator }}</td>
+          {%- endfor -%}
+        </tr>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if chart_rows != blank -%}
+    {%- assign caption_key = 'products.product.nike_swim_size_chart.' | append: chart -%}
+    <p class="ob-size-chart__intro">{{ 'products.product.nike_swim_size_chart.intro' | t }}</p>
+    <div class="ob-size-chart__table-scroll" role="region" aria-labelledby="{{ dialog_id }}-caption" tabindex="0">
+      <table class="ob-size-chart__table">
+        <caption id="{{ dialog_id }}-caption">
+          {{ caption_key | t }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'products.product.nike_swim_size_chart.size' | t }}</th>
+            {%- assign headings = columns | split: '|' -%}
+            {%- for heading in headings -%}
+              {%- assign heading_key = 'products.product.nike_swim_size_chart.' | append: heading -%}
+              <th scope="col">{{ heading_key | t }}</th>
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {{- chart_rows -}}
+        </tbody>
+      </table>
+    </div>
+    {%- if chart == 'women' -%}
+      {%- if offered_sizes contains '20' or offered_sizes contains '22' -%}
+        <p class="ob-size-chart__note">{{ 'products.product.nike_swim_size_chart.fastback_note' | t }}</p>
+      {%- endif -%}
+    {%- endif -%}
+    <p class="ob-size-chart__tip">{{ 'products.product.nike_swim_size_chart.tip' | t }}</p>
+  {%- endif -%}
+{%- endif -%}

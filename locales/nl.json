@@ -216,7 +216,24 @@
       "colors_next": "Meer kleuren tonen",
       "sizes_previous": "Vorige maten tonen",
       "sizes_next": "Meer maten tonen",
-      "size_guide_pending": "De maattabel voor deze productgroep wordt binnenkort toegevoegd."
+      "size_guide_pending": "De maattabel voor deze productgroep wordt binnenkort toegevoegd.",
+      "nike_swim_size_chart": {
+        "intro": "Zwemkleding moet ook nat goed aansluiten. Een te losse maat kan verschuiven en geeft meer weerstand. Een te strakke maat kan je bewegingsvrijheid en comfort beperken.",
+        "men": "Heren · Lichaamsmaten in cm",
+        "women": "Dames · Lichaamsmaten in cm",
+        "boys": "Jongens · Lichaamsmaten in cm",
+        "girls": "Meisjes · Lichaamsmaten in cm",
+        "size": "Maat",
+        "chest": "Borst",
+        "waist": "Taille",
+        "hips": "Heupen",
+        "torso": "Romp",
+        "height": "Lengte",
+        "age": "Leeftijd (jaar)",
+        "decimal_separator": ",",
+        "fastback_note": "De Nike Swim-maattabel bevat geen lichaamsmaten voor maat 20 of 22.",
+        "tip": "Meet je lichaam en vergelijk je maten met de tabel. Zit je tussen twee maten? Kies de kleinere voor een strakkere sportpasvorm of de grotere voor meer comfort. Vallen je taille en heupen in verschillende maten? Ga dan uit van je heupomtrek."
+      }
     },
     "modal": {
       "label": "Mediagalerij"
