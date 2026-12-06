@@ -6,4 +6,4 @@
 ## 2. Verification
 
 - [x] 2.1 Validate Liquid and locale changes.
-- [ ] 2.2 Verify the four charts and out-of-scope fallback on the active Original Brands storefront, including mobile.
+- [x] 2.2 Verify the four charts and out-of-scope fallback on the active Original Brands storefront, including mobile.
