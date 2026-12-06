@@ -158,9 +158,13 @@ Numbers are since launch (24.11).
       29 products, SEO title/description, `breadcrumb_rank` 40, tagline "Sportbrillen & helmen", published to
       the Online Store. The 26 `/briko*` redirects (`/briko`, `/briko-fietshelmen`, `/merken/briko`,
       `/over-briko`, … each also under `/nl/`) now go to `/collections/briko` instead of `/search?q=briko`.
-      Open: request indexing in GSC (quota used today); menu under Merken, the Merken page and the homepage
-      brand strip need the Briko logo from Cindy (asked 24.11, no answer yet) and theme work (DEV first).
-      Side find for Nick: "Odlo Stardust 2 Lenses" has vendor Briko.
+      Also added everywhere the other brands are listed: main menu under Merken (before FitFlop), Merken page
+      (chip + tile; tile photo = collection image, a Ventus helmet packshot, until OB sends a campaign photo),
+      homepage marquee and "Uitgelichte merken" (12 cards, two full rows). Logo `assets/ob-logo-briko.png`
+      from briko.com (source in the 2026-09-11 logo-sources.json), scale 0.76 by the snippet's formula. The
+      live `index.json`/`page.merken.json` had team edits (Mechanix, RH+ blocks, order): taken over first.
+      Open: request indexing in GSC (quota used today). Side find for Nick: "Odlo Stardust 2 Lenses" has
+      vendor Briko. Side find: the FAQ (`veelgestelde-vragen`, Betalen) lists iDEAL, which checkout lacks.
 - [ ] **Catch-all redirects:** review the 354 redirects to `/pages/merken` (likely soft 404s for Google). See
       SEO-REDIRECTS.md.
 - [ ] **Search Console API for reporting.** Not now: with the dashboard in phase 1. Create a service account
