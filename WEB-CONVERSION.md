@@ -75,6 +75,55 @@ regular build work and Asana requests, cancellable monthly, decided after phase 
 - The event plan is a data contract that can break silently, so it gets an OpenSpec spec when phase 1 starts
   (altitude rule in CLAUDE.md). Dashboards and report layout are not specced.
 
+## Shopify reporting vs GA4 (checked 2026-12-06)
+
+Shopify's own reports (195 under Analytics → Reports, plus ShopifyQL, readable through the Admin API with
+`shopifyqlQuery`) already cover most of phase 1: the session funnel (by device, landing page, referrer), search
+(queries, no clicks, no results), Core Web Vitals from real visitors (LCP/INP/CLS by page type and URL),
+UTM/channel attribution, and sales by product/variant/vendor, cohorts, returns. Orders and revenue are complete
+there; no consent or ad-blocker loss. **GA4 only adds** behaviour inside pages (list → product click → PDP →
+add to cart per product, filter use), our own events (wishlist, size guide, popup, sold-out sizes), path
+analysis, and Google Ads conversions/audiences. So: Shopify is the source of truth and the base for the
+dashboard and monthly report; GA4 scope narrows to per-product behaviour and custom events (plus Ads if OB runs
+them). The "Core Web Vitals baseline" line in phase 1 is covered by Shopify's Performance reports.
+
+Data traps found:
+- **Session counts are inflated by bots.** 52,472 "human" sessions in 30 days (plus 747,536 flagged as bot),
+  mostly direct visits landing on `/search` (29,796) and `/pages/merken` (13,331) with no orders. Cause: crawlers
+  following old Drupal URLs: 354 redirects target `/pages/merken`, all `/briko*` URLs target `/search?q=briko`
+  (6,608 "briko" searches, 0 clicks). Shopify's funnel conversion rate (0.04%) is meaningless until these are
+  excluded; desktop is mostly bots too.
+- **Only about half the orders appear in the session funnel:** 29 orders since 24.11, 14 sessions with a
+  completed checkout. Likely visitors who declined the cookie banner (not verified). Report orders, revenue and
+  AOV, not session conversion.
+
+## Next tasks (from Shopify data, 2026-12-06)
+
+Numbers are since launch (24.11).
+
+- [ ] **Abandoned-checkout email.** 30 abandoned checkouts vs 29 orders, and Shopify Messaging has no
+      "Recover abandoned checkout" automation (only abandoned cart: 13 sent, 0 orders; thank-you email
+      inactive). Also check Settings → Notifications → Abandoned checkout. Admin toggle for OB marketing/Nick.
+- [ ] **Search synonyms** in Search & Discovery: fiflop / fitflops / fit flop → fitflop, laarsjes → boots,
+      pantoffel → sloffen. These queries had searches but no clicks.
+- [ ] **Clean report view:** saved exploration excluding landing pages `/search` and `/pages/merken`. Real-ish
+      mobile funnel: 1,141 sessions → 45 add to cart → 28 reached checkout → 8 paid.
+- [ ] **Weekly KPI snapshot via ShopifyQL** (orders, revenue, AOV, by brand, Welcome27 share, abandoned
+      checkouts, search terms): first draft of the monthly report, no GA4 needed.
+- [ ] **Search Console:** organic Google brought only 257 Shopify sessions in 12 days (5 orders), possibly
+      undercounted by consent. Check sitemap, indexing and crawl errors for old URLs; GSC clicks don't depend on
+      consent.
+- [ ] **Briko + catch-all redirects:** make a Briko collection and point the `/briko*` redirects there instead
+      of the search page; review the 354 redirects to `/pages/merken` (likely soft 404s for Google). See
+      SEO-REDIRECTS.md.
+- [ ] **Mobile checkout test:** 28 mobile sessions reached checkout, 8 paid. Walk it on a phone: iDEAL/Bancontact,
+      when shipping cost first shows, free-shipping threshold in the cart.
+- [ ] **FitFlop focus:** 25 of 29 orders are FitFlop, and Google lands on FitFlop PDPs. Top one
+      (`fitflop-platfforms-wedge-toe-post-sandals`: 32 sessions, 4 carts, 0 orders) is worth a look.
+- Leave the newsletter popup alone for now: Welcome27 is on 13 of 29 orders (45%). Change it only with a test.
+- Core Web Vitals numbers: read the Performance reports in Admin; the `web_performance` ShopifyQL metric
+  names were not found on two tries.
+
 ## Open questions
 
 - [ ] Any custom pixel on the live shop? The Google app is not installed (2026-12-05); check Settings →
@@ -82,6 +131,8 @@ regular build work and Asana requests, cancellable monthly, decided after phase 
 - [ ] Who at OB is the marketing contact for monthly priorities and the report?
 - [ ] Search Console access for the live domain: already shared with Dimitri?
 - [ ] Is traffic high enough for real A/B tests? Decide after the baseline phase.
+- [ ] Does Shopify Analytics drop sessions of visitors who decline the cookie banner? Half the orders are
+      missing from the session funnel (see above).
 
 ## Live-shop facts (2026-12-05)
 
