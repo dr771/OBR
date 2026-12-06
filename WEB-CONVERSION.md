@@ -104,8 +104,11 @@ Numbers are since launch (24.11).
 - [ ] **Abandoned-checkout email.** 30 abandoned checkouts vs 29 orders, and Shopify Messaging has no
       "Recover abandoned checkout" automation (only abandoned cart: 13 sent, 0 orders; thank-you email
       inactive). Also check Settings → Notifications → Abandoned checkout. Admin toggle for OB marketing/Nick.
-- [ ] **Search synonyms** in Search & Discovery: fiflop / fitflops / fit flop → fitflop, laarsjes → boots,
-      pantoffel → sloffen. These queries had searches but no clicks.
+- [x] **Search synonyms: not needed (2026-12-06).** Search & Discovery has retired synonyms ("Shopify Search
+      now matches common synonyms on its own"; only product boosts remain). Tested on the storefront: fiflop
+      266, fitflops 283, fit flop 273, laarsjes 27, fitflop pantoffel 276 (slippers first), sloffen 38 results.
+      Side find for Nick: a product titled "IQ-Comff Tassel Leather enkellaarzen – elegante leren
+      enkellaarsjes met kwastdetail, …" (description text in the title field).
 - [ ] **Clean report view:** saved exploration excluding landing pages `/search` and `/pages/merken`. Real-ish
       mobile funnel: 1,141 sessions → 45 add to cart → 28 reached checkout → 8 paid.
 - [ ] **Weekly KPI snapshot via ShopifyQL** (orders, revenue, AOV, by brand, Welcome27 share, abandoned
@@ -133,14 +136,31 @@ Numbers are since launch (24.11).
         Google" (listed in `sitemap_collections_1.xml`, just not crawled yet; the old `/nl/mechanix` still
         ranks). Indexing requested. Other new collections may be in the same state: check the main brand
         collections and request indexing (daily quota ~10).
+      - [x] **Brand collections SEO done (2026-12-06).** All collections had empty SEO fields (titles were just
+        "<Name> – Original Brands"). Brand demand in GSC, 28 days, old + new URLs: FitFlop 11.5k impressions,
+        Juicy Couture 3.8k, Odlo 2.6k, Sweaty Betty 2.0k, Mechanix 2.0k, RH+ 626, Holster 492. Set SEO
+        title + description (Dutch, built from the top queries) on 17 collections: fitflop, fitflop-slippers,
+        -sandalen, -outlet, -pantoffels, -sneakers, -heren, -dames, -enkellaarzen, juicy-couture, odlo,
+        sweaty-betty, rh, holster, loewenweiss, nike-swim, pas-de-monaco (+ mechanix earlier). Reindexing
+        requested for the 9 with most impressions (fitflop, juicy-couture, fitflop-slippers, -sandalen,
+        -outlet, odlo, sweaty-betty, fitflop-pantoffels, -sneakers); quota used for the day.
+        Not sold (0 products) but searched: Hi-Tec 1.5k, Magnum 829, Sidi 711 impressions. The "Outdoor &
+        Werk" collection description still names Hi-Tec and Magnum. Briko: 40 products, no collection yet.
+      - Check in ~2 weeks: CTR of the 18 collections in GSC (baseline: Mechanix 1% at position 7.1).
       - Follow-up: full GSC review once the indexing report reflects the new site (2–4 weeks).
 - [ ] **Briko + catch-all redirects:** make a Briko collection and point the `/briko*` redirects there instead
       of the search page; review the 354 redirects to `/pages/merken` (likely soft 404s for Google). See
       SEO-REDIRECTS.md.
-- [ ] **Mobile checkout test:** 28 mobile sessions reached checkout, 8 paid. Walk it on a phone: iDEAL/Bancontact,
-      when shipping cost first shows, free-shipping threshold in the cart.
-- [ ] **FitFlop focus:** 25 of 29 orders are FitFlop, and Google lands on FitFlop PDPs. Top one
-      (`fitflop-platfforms-wedge-toe-post-sandals`: 32 sessions, 4 carts, 0 orders) is worth a look.
+- [x] **Mobile checkout test (2026-12-06).** Cart on mobile is fine (free-shipping progress "Nog €6,00",
+      Shop Pay / PayPal / Google Pay express buttons). **iDEAL is missing:** checkout for Nederland offers
+      only Creditcard and PayPal; Belgium shows Bancontact, Creditcard, PayPal. Shopify Payments has cards +
+      Apple Pay, Bancontact, Google Pay, Maestro. Matches the data: NL 22 sessions reached checkout → 6 paid
+      (27%), BE 16 → 7 (44%). Nick enables iDEAL (payments are his; NICK-PRELIVE.md §2). Side find: on the
+      mobile cart page a large empty block sits between the wishlist rows and the footer (theme, to check).
+- [x] **FitFlop top PDP reviewed (2026-12-06).** `fitflop-platfforms-wedge-toe-post-sandals` works (opens on
+      an in-stock variant, sold-out colours marked). Likely reasons for 0 orders: summer sandal in December;
+      3 of 8 colours fully sold out; sale price €64 sits €6 under the €70 free-shipping line (+€5.95
+      shipping); Welcome27 only applies to full-price items (`volle-prijs`). No theme fix needed.
 - Leave the newsletter popup alone for now: Welcome27 is on 13 of 29 orders (45%). Change it only with a test.
 - Core Web Vitals numbers: read the Performance reports in Admin; the `web_performance` ShopifyQL metric
   names were not found on two tries.
@@ -150,7 +170,7 @@ Numbers are since launch (24.11).
 - [ ] Any custom pixel on the live shop? The Google app is not installed (2026-12-05); check Settings →
       Customer events before building.
 - [ ] Who at OB is the marketing contact for monthly priorities and the report?
-- [ ] Search Console access for the live domain: already shared with Dimitri?
+- [x] Search Console access for the live domain: yes, domain property `sc-domain:originalbrands.nl` (2026-12-06).
 - [ ] Is traffic high enough for real A/B tests? Decide after the baseline phase.
 - [ ] Does Shopify Analytics drop sessions of visitors who decline the cookie banner? Half the orders are
       missing from the session funnel (see above). GSC clicks matching Shopify's Google sessions suggest no;

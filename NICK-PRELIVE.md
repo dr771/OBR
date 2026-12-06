@@ -53,6 +53,10 @@ Since 2026-11-06 all collections exist and the main menu is complete. The catego
 
 - [ ] **Bedrijfsentiteit:** vervang de tijdelijke entiteit Dr770.com door Original Brands B.V. Bevestig de juiste juridische naam: de oude AV noemen "Original Brands", de contactpagina "Original Brands B.V.". Ondernemingsnummer 0839.961.404.
 - [ ] **Betaalmethoden:** Shopify Payments of een andere provider? Welke methoden: Bancontact, iDEAL, kaart, PayPal?
+  - **Update 2026-12-06 (live, urgent):** Shopify Payments has cards, Apple Pay, Bancontact, Google Pay and
+    Maestro, plus PayPal. **iDEAL is not enabled**: a Dutch customer sees only credit card and PayPal at
+    checkout. Since launch only 6 of 22 Dutch checkouts were paid, against 7 of 16 Belgian ones. Please add
+    iDEAL under Settings → Payments → Shopify Payments → Payment methods.
 - [ ] **Btw:** registratie BE 0839 961 404 invoeren onder Belastingen. Is er een OSS-registratie voor verkoop naar NL?
 - [ ] **Uitbetalingen:** IBAN. Op de oude site staat BE59 3630 9403 0426; graag bevestigen.
 
