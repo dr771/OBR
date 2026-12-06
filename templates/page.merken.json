@@ -107,18 +107,9 @@
             "eyebrow": "Activewear voor haar",
             "description": "Britse sportkleding, ontworpen voor vrouwen."
           }
-        },
-        "briko": {
-          "type": "brand",
-          "settings": {
-            "collection": "briko",
-            "eyebrow": "",
-            "description": "Italiaanse brillen en helmen voor fiets en ski."
-          }
         }
       },
       "block_order": [
-        "briko",
         "fitflop",
         "holster",
         "irasuto_studios",
