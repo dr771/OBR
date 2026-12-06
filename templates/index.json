@@ -11,6 +11,7 @@
   "sections": {
     "bf_hero": {
       "type": "ob-bf-hero",
+      "disabled": true,
       "settings": {
         "eyebrow": "Slim gekozen. Extra scherp.",
         "word_1": "Black",
@@ -19,12 +20,12 @@
         "button_label": "Shop de deals",
         "button_link": "shopify://collections/solden",
         "burst_top": "tot",
-        "burst_value": "-50%",
-        "starts_at": "2026-11-27T00:00:00+01:00",
+        "burst_value": "-70%",
+        "starts_at": "2026-11-21T00:00:00+01:00",
         "ends_at": "2026-11-30T23:59:59+01:00",
         "label_before": "Start over",
         "label_during": "Nog maar",
-        "ticker_text": "Black Friday|Tot -50%|Op = op|Topmerken",
+        "ticker_text": "Black Friday|Tot -70%|Op = op|Topmerken",
         "ticker_text_2": "Slim gekozen|Extra scherp geprijsd|Wees er snel bij|Shop de deals",
         "accent_color": "#38b6ff",
         "hot_color": "#f7391e"
@@ -65,7 +66,6 @@
     },
     "hero": {
       "type": "ob-home-hero",
-      "disabled": true,
       "settings": {
         "eyebrow_badge": "Topmerken · slim gekozen",
         "heading_prefix": "Het juiste",
@@ -76,13 +76,13 @@
         "button_1_link": "#shop-per-behoefte",
         "button_2_label": "",
         "button_2_link": "shopify://collections/solden",
-        "rating_value": "4.50 - Uitstekend",
+        "rating_value": "4.52 - Uitstekend",
         "rating_text": "meer dan 2k geverifieerde beoordelingen",
         "rating_score": 4.5,
         "image": "shopify://shop_images/JUICY_10_1_2_1.jpg",
         "image_position": 20,
-        "badge_1_title": "Vandaag besteld",
-        "badge_1_text": "morgen in huis",
+        "badge_1_title": "Besteld voor 12u",
+        "badge_1_text": "Dezelfde dag verzonden",
         "badge_2_title": "Nu in de outlet",
         "badge_2_text": "tot -40%",
         "padding_top": 48,
@@ -92,13 +92,6 @@
     "brand_marquee": {
       "type": "ob-home-brand-marquee",
       "blocks": {
-        "briko": {
-          "type": "brand",
-          "settings": {
-            "collection": "briko",
-            "brand_handle": ""
-          }
-        },
         "fitflop": {
           "type": "brand",
           "settings": {
@@ -134,6 +127,13 @@
             "brand_handle": ""
           }
         },
+        "brand_jcKkLj": {
+          "type": "brand",
+          "settings": {
+            "collection": "mechanix",
+            "brand_handle": ""
+          }
+        },
         "nike_swim": {
           "type": "brand",
           "settings": {
@@ -158,21 +158,21 @@
         "rh_plus": {
           "type": "brand",
           "settings": {
-            "collection": "",
+            "collection": "rh",
             "brand_handle": "rh-plus"
-          }
-        },
-        "sneaker_lab": {
-          "type": "brand",
-          "settings": {
-            "collection": "sneaker-lab",
-            "brand_handle": ""
           }
         },
         "sweaty_betty": {
           "type": "brand",
           "settings": {
             "collection": "sweaty-betty",
+            "brand_handle": ""
+          }
+        },
+        "briko": {
+          "type": "brand",
+          "settings": {
+            "collection": "briko",
             "brand_handle": ""
           }
         }
@@ -184,11 +184,11 @@
         "irasuto_studios",
         "juicy_couture",
         "loewenweiss",
+        "brand_jcKkLj",
         "nike_swim",
         "odlo",
         "pas_de_monaco",
         "rh_plus",
-        "sneaker_lab",
         "sweaty_betty"
       ],
       "settings": {}
@@ -251,7 +251,7 @@
     "bestsellers": {
       "type": "featured-collection",
       "settings": {
-        "collection": "all",
+        "collection": "bestsellers",
         "products_to_show": 8,
         "eyebrow": "Populair nu",
         "title": "Onze bestsellers",
@@ -280,6 +280,14 @@
     "brand_logos": {
       "type": "ob-home-brand-logos",
       "blocks": {
+        "fitflop": {
+          "type": "brand",
+          "settings": {
+            "collection": "fitflop",
+            "brand_handle": "",
+            "description": "Comforttechnologie"
+          }
+        },
         "odlo": {
           "type": "brand",
           "settings": {
@@ -294,14 +302,6 @@
             "collection": "sweaty-betty",
             "brand_handle": "",
             "description": "Activewear voor haar"
-          }
-        },
-        "fitflop": {
-          "type": "brand",
-          "settings": {
-            "collection": "fitflop",
-            "brand_handle": "",
-            "description": "Comforttechnologie"
           }
         },
         "juicy_couture": {
@@ -320,6 +320,14 @@
             "description": "Australische sandalen"
           }
         },
+        "irasuto_studios": {
+          "type": "brand",
+          "settings": {
+            "collection": "irasuto-studios",
+            "brand_handle": "",
+            "description": "Japanse streetwear"
+          }
+        },
         "loewenweiss": {
           "type": "brand",
           "settings": {
@@ -328,12 +336,12 @@
             "description": "Alpine pantoffels"
           }
         },
-        "irasuto_studios": {
+        "brand_fmEEi7": {
           "type": "brand",
           "settings": {
-            "collection": "irasuto-studios",
+            "collection": "mechanix",
             "brand_handle": "",
-            "description": "Japanse streetwear"
+            "description": ""
           }
         },
         "nike_swim": {
@@ -352,12 +360,12 @@
             "description": "Racing culture"
           }
         },
-        "sneaker_lab": {
+        "brand_L8NajA": {
           "type": "brand",
           "settings": {
-            "collection": "sneaker-lab",
+            "collection": "rh",
             "brand_handle": "",
-            "description": "Sneakerverzorging"
+            "description": ""
           }
         },
         "briko": {
@@ -365,21 +373,22 @@
           "settings": {
             "collection": "briko",
             "brand_handle": "",
-            "description": "Sportbrillen & helmen"
+            "description": ""
           }
         }
       },
       "block_order": [
+        "fitflop",
         "odlo",
         "sweaty_betty",
-        "fitflop",
         "juicy_couture",
         "holster",
-        "loewenweiss",
         "irasuto_studios",
+        "loewenweiss",
+        "brand_fmEEi7",
         "nike_swim",
         "pas_de_monaco",
-        "sneaker_lab",
+        "brand_L8NajA",
         "briko"
       ],
       "settings": {
