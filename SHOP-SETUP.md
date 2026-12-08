@@ -47,7 +47,9 @@ Changed in the theme editor only; `config/settings_data.json` is protected (CLAU
 - `main-menu` must keep its handle and nesting: it is breadcrumb data and drives the collection hero pills. Each parent's first child is its "Alle …" self-link. Structure in COLLECTIONS.md.
 - Footer menus `footer-klantenservice`, `footer-over-ons`, `footer-handige-links` are wired by handle in `sections/footer-group.json`.
 - Pages `merken` (template `page.merken`) and `favorieten` (template `page.favorieten`); redirect `/apps/wishlist` → `/pages/favorieten`. Content pages use the `ob-content` classes (CI-STYLE-TOKENS.md).
-- Blog `inspiratie` and the 3,180 legacy redirects: SEO-REDIRECTS.md.
+- Blog `inspiratie` and legacy redirects: SEO-REDIRECTS.md.
+- The OB team discontinued Sneaker Lab, Hi-Tec and Magnum (2026-12-08). The live catalog has zero products from those vendors. Their legacy brand URLs go to Merken. The Sneaker Lab article is hidden and its URLs go to the blog index.
+- Briko has its own published collection at `/collections/briko` and appears on the homepage, in the Merken directory and in the main menu.
 
 ## Shipping, checkout, accounts
 
@@ -69,7 +71,6 @@ Changed in the theme editor only; `config/settings_data.json` is protected (CLAU
 
 - [ ] **Trusted Shops app:** install, connect the existing account (TSID `XEF6A9A6375D0B95B950D0A48C758ABA3`), set its shop URL to `www.originalbrands.nl`, then remove `{% render 'ob-trustbadge' %}` from `layout/theme.liquid`. Keep the placement `floating-trust-and-scroll-top` specifies.
 - [ ] **Search Console 404 report** (`sc-domain:originalbrands.nl`): check around 2026-12-08 and 2026-12-22, add a redirect for every old URL with traffic.
-- [ ] **Brand pages** (asked the OB team 2026-11-24): Briko has products but no collection (old URLs → `/search?q=briko`); Sneaker Lab is linked from home, Merken and the menu with 0 products; Hi-Tec and Magnum have none (old URLs → `/pages/merken`). On their answer: create the collection, update `BRANDS` in `scripts/build-redirects.js`, edit the existing redirects in Admin.
 - [ ] **Remove connector apps** no longer needed (Shopify CLI Connector App, ChatGPT MCP App); keep the Claude connector while agents work on the shop.
 - [ ] **Only on request:** GA4 property + custom pixel for the wishlist events; the relaunch greeting mail to customers tagged `drupal-import` (neutral salutation, expect bounces).
 
@@ -84,5 +85,5 @@ Shop-owner and Akeneo items, state 2026-11-24.
 - [ ] **Five Odlo socks typed `Shoe`**: `schoenen` keeps them out with *title does not contain Socks*.
 - [x] **Connector sets `inventoryItem.tracked: true` at variant creation:** Nick implemented it 2026-11-13; 0 untracked variants on active products on 2026-11-24. Keep the POST-SYNC-CHECK.md §5 count anyway.
 - [x] **Connector `productUpdate` after metafield writes:** Nick said on 2026-10-26 the connector has no option for it and suggested Shopify Flow. Not to be asked again; ours to solve (Flow or the re-save in POST-SYNC-CHECK.md §1).
-- [ ] **Photos whose colour code differs from the SKU's** (the PDP falls back to Dawn's gallery): `holster-solace` (NATM, SAM), `holster-coastal` (SI), `lowenweiss-trama-bicolor-slipper` (552-41, 903-988, 955-903), `hi-tec-fuse-trail-mid-wp-womens` (042), `sweaty-betty-power-6-inch-biker-shorts` (1001).
+- [ ] **Photos whose colour code differs from the SKU's** (the PDP falls back to Dawn's gallery): `holster-solace` (NATM, SAM), `holster-coastal` (SI), `lowenweiss-trama-bicolor-slipper` (552-41, 903-988, 955-903), `sweaty-betty-power-6-inch-biker-shorts` (1001).
 - [ ] Activity `work` has `label_nl` = `work` (should be `Werk`).

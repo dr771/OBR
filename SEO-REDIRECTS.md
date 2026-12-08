@@ -1,6 +1,6 @@
 # SEO redirects and blog
 
-Redirect map from the old `originalbrands.nl` (Drupal) to Shopify. **Live since 2026-11-24:** 3,180 redirects in the live shop (577 product-colour rows), DNS switched the same day. Full check after launch (2026-11-24): every row answers 301 with its target as `Location`, and all 637 distinct targets answer 200. Two fixes came out of it: `/nl` (the old homepage, 2,571 clicks, listed as `/` in `gsc-clicks.json` so the generator made no row) → `/`, added by hand; `/blog/slippers` pointed at an empty tag page (below). Check slowly: the storefront answers 429 beyond about one request per second. The open follow-ups (Search Console 404 report, brand pages) are in SHOP-SETUP.md, Open after launch.
+Redirect map from the old `originalbrands.nl` (Drupal) to Shopify. **Live since 2026-11-24:** 3,180 redirects in the live shop (577 product-colour rows), DNS switched the same day. Full check after launch (2026-11-24): every row answers 301 with its target as `Location`, and all 637 distinct targets answer 200. Two fixes came out of it: `/nl` (the old homepage, 2,571 clicks, listed as `/` in `gsc-clicks.json` so the generator made no row) → `/`, added by hand; `/blog/slippers` pointed at an empty tag page (below). Check slowly: the storefront answers 429 beyond about one request per second. The Search Console 404 follow-up is in SHOP-SETUP.md under Open after launch.
 
 ## How Shopify redirects behave
 
@@ -19,8 +19,8 @@ Measured, still true:
 |---|---|
 | FitFlop brand × type (`/nl/fitflop-sandalen`, …) | the collection with the same slug (COLLECTIONS.md) |
 | other brand pages and their sub-pages | the brand collection |
-| dropped brands, and brands without products (Hi-Tec, Sneaker Lab, Magnum) | `/pages/merken`, never the homepage (Google reads a blanket homepage redirect as a soft 404) |
-| Briko (products, no collection) | `/search?q=briko` |
+| retired brands (including Hi-Tec, Sneaker Lab and Magnum) | `/pages/merken`, never the homepage (Google reads a blanket homepage redirect as a soft 404) |
+| Briko | `/collections/briko` |
 | sale pages | `/collections/solden`; brand outlets → `/collections/fitflop-outlet` |
 | blog posts / categories | `/blogs/inspiratie/<post>` / `/blogs/inspiratie/tagged/<category>` |
 | FitFlop product colour pages | `/products/<handle>?variant=<id>`, matched on item/colour code, never on slug text |
@@ -40,5 +40,6 @@ The primary domain stays `www.originalbrands.nl`, so no Search Console change of
 - **One blog, handle `inspiratie`** (`/blogs/inspiratie`), linked from the footer's "Over ons". 14 of the old 22 posts were recreated; posts about brands no longer sold were not, and redirect to the blog via `overrides.csv`.
 - **Post handle = the old last slug segment, unchanged**, so `/nl/blog/hielspoor/<post>` → `/blogs/inspiratie/<post>`.
 - **Tags are the old category labels.** Shopify handleizes a tag for its URL, which gives the old slug (`/tagged/hielspoor`). Renaming a tag breaks its redirect.
-- Four posts are unpublished on the live shop (3 clicks together); their old URLs go to `/blogs/inspiratie`. If the team republishes one, point its redirect at the post in Admin and drop its row from `overrides.csv`. A tag whose only posts are unpublished has no tag page (404): `slippers` is one, so `/blog/slippers` goes to `/blogs/inspiratie` too.
+- Four FitFlop posts are unpublished on the live shop (3 clicks together); their old URLs go to `/blogs/inspiratie`. If the team republishes one, point its redirect at the post in Admin and drop its row from `overrides.csv`. A tag whose only posts are unpublished has no tag page (404): `slippers` is one, so `/blog/slippers` goes to `/blogs/inspiratie` too.
+- The Sneaker Lab post was unpublished on 2026-12-08. Its Drupal aliases and former Shopify article URL go directly to `/blogs/inspiratie`. The former `/collections/sneaker-lab` URL goes to `/pages/merken`. The Shopify-era paths are Admin redirects.
 - Theme: `sections/main-blog.liquid` (tinted hero, tags as pills, card grid), `sections/main-article.liquid`, `assets/component-ob-blog.css`. Dates are hidden. Payloads of the posts: `blog/articles.json`.

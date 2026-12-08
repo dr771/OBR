@@ -71,7 +71,7 @@
   matching the text item's own darken-on-hover. `brightness`/`contrast`
   stack after `grayscale` to pull the lighter source files (Holster's cool
   gray ~55% luminance, Pas de Monaco's olive ~37%) down toward the near-
-  black logos (FitFlop, Hi-Tec, Irasuto, ...) instead of reading pale next
+  black logos (FitFlop, Irasuto, ...) instead of reading pale next
   to them - a plain grayscale alone preserves each source file's original
   lightness, which is exactly what looked too faint.
 */

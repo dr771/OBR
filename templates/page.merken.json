@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "brands": {
@@ -43,6 +52,14 @@
             "description": "Tiroolse gekookte wol, handgemaakt in Italië."
           }
         },
+        "brand_bwFA4E": {
+          "type": "brand",
+          "settings": {
+            "collection": "mechanix",
+            "eyebrow": "Werkhandschoenen",
+            "description": "Handschoenen voor optimale grip, bescherming en comfort"
+          }
+        },
         "nike_swim": {
           "type": "brand",
           "settings": {
@@ -67,12 +84,12 @@
             "description": "Brits label met motorsport in het DNA."
           }
         },
-        "sneaker_lab": {
+        "brand_q9cewb": {
           "type": "brand",
           "settings": {
-            "collection": "sneaker-lab",
-            "eyebrow": "Sneakerverzorging",
-            "description": "Afbreekbare reinigers uit Kaapstad."
+            "collection": "rh",
+            "eyebrow": "",
+            "description": "Hoogwaardige sportkleding en accessoires"
           }
         },
         "sweaty_betty": {
@@ -82,18 +99,28 @@
             "eyebrow": "Activewear voor haar",
             "description": "Britse sportkleding, ontworpen voor vrouwen."
           }
+        },
+        "briko": {
+          "type": "brand",
+          "settings": {
+            "collection": "briko",
+            "eyebrow": "",
+            "description": "Italiaanse brillen en helmen voor fiets en ski."
+          }
         }
       },
       "block_order": [
+        "briko",
         "fitflop",
         "holster",
         "irasuto_studios",
         "juicy_couture",
         "loewenweiss",
+        "brand_bwFA4E",
         "nike_swim",
         "odlo",
         "pas_de_monaco",
-        "sneaker_lab",
+        "brand_q9cewb",
         "sweaty_betty"
       ],
       "settings": {
@@ -105,5 +132,7 @@
       }
     }
   },
-  "order": ["brands"]
+  "order": [
+    "brands"
+  ]
 }

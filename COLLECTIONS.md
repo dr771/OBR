@@ -1,6 +1,6 @@
 # Collections
 
-Rules, ranks and menu of the live shop, read from it on 2026-11-24. Counts are in-stock products on that day. Collections are shop data: change them in the Admin or through the Admin API (`sources`, GOTCHAS.md), then update this file.
+Rules, ranks and menu of the live shop. Counts are in-stock products from 2026-11-24 unless a section specifies a newer scan. Collections are shop data: change them in the Admin or through the Admin API (`sources`, GOTCHAS.md), then update this file.
 
 **Every automated collection also has `Variant inventory > 0`** as an extra AND condition, added by the OB team in the Admin (found 2026-11-24). Side effect: a sold-out product drops out of all its collections, so its PDP loses the breadcrumb (also in the JSON-LD) and the related-products rail (GOTCHAS.md). The team was asked why it was added and whether it can go. Keep the theme's own mechanism (`plp-hide-sold-out`) either way: it also works on manual collections, and its availability filter combines with the variant-level colour filter (Odlo, one colour: 62 products without it, 22 with). Even `all` is automated for this reason: *title is not `§§§ob-no-such-product-title§§§`* AND inventory > 0.
 
@@ -16,21 +16,21 @@ Within one condition, the listed values are OR (the `sources` API takes a value 
 
 ## Needs collections and their product groups
 
-Vendor-based (`ob-collection-maintenance` skill when the brand roster changes). Activity/category rules made Sport & Training and Outdoor & Werk overlap, which is why vendor replaced them (archived change `2026-09-03-restructure-needs-collections`).
+Vendor-based (`ob-collection-maintenance` skill when the brand roster changes). Counts checked 2026-12-08. Activity/category rules made Sport & Training and Outdoor & Werk overlap, which is why vendor replaced them (archived change `2026-09-03-restructure-needs-collections`).
 
 | Collection | Handle | Vendor is one of | Rank | Products |
 |---|---|---|---:|---:|
-| Sport & Training | `sport-training` | Odlo, RH+, Nike Swim, Sweaty Betty | 20 | 504 |
+| Sport & Training | `sport-training` | Odlo, RH+, Nike Swim, Sweaty Betty | 20 | 480 |
 | Outdoor & Werk | `outdoor-werk` | Mechanix | 20 | 58 |
-| Fashion & Lifestyle | `fashion-lifestyle` | Juicy Couture, Pas dé Monacó, Irasuto Studios, FitFlop, Holster | 20 | 352 |
+| Fashion & Lifestyle | `fashion-lifestyle` | Juicy Couture, Pas dé Monacó, Irasuto Studios, FitFlop, Holster | 20 | 348 |
 | → Werkkleding | `werkkleding` | Mechanix | 5 | 58 |
 | → Streetwear | `streetwear` | Pas dé Monacó, Irasuto Studios | 5 | 18 |
-| → Loungewear | `loungewear` | Juicy Couture | 5 | 55 |
+| → Loungewear | `loungewear` | Juicy Couture | 5 | 51 |
 | → Comfort Footwear | `comfort-footwear` | FitFlop | 15 | 266 |
 
 `comfort-footwear` is rank 15, not 5: it holds all of FitFlop, so at 5 it would tie with the more precise `sandalen`/`sneakers`/… and a FitFlop sandal's breadcrumb could flip to "Comfort Footwear".
 
-Deliberately in no needs collection: Loewenweiss, Sneaker Lab. Briko (products, no collection) is undecided (SHOP-SETUP.md, Open after launch).
+Loewenweiss and Briko have brand collections and no assigned needs collection.
 
 ## Product type and category collections
 
@@ -62,7 +62,7 @@ Deliberately in no needs collection: Loewenweiss, Sneaker Lab. Briko (products, 
 
 Ranks: parents 10, children 5. `kleding` also lists accessory values (Kousen, Mutsen & petten, Handsschoenen) on purpose: ski socks, hats and gloves belong under ski clothing (owner, 2026-11-24). `Handschoenen` was added the same day so gloves stay when Nick fixes the typo, the duplicate `Pyjama's` was removed and `Mutsen & Petten` became `Mutsen & petten` to match the real value (Admin edits, the CLI can't write this collection, see GOTCHAS.md). No collection of its own, deliberately: Badmode (all Nike Swim, already in `zwemmen`), Pyjama's, One-piece, Badjassen, Skibroeken. Odlo base-layer tops and sports bras sit partly under Bovenkleding and partly under Ondergoed in Akeneo, so they show in either collection.
 
-**Activity collections** (under Sport & Training, rank 5): `hardlopen` (running, vendor not Hi-Tec, 242), `training` (441), `wandelen` (hiking, vendor not Hi-Tec, 247), `fietsen` (cycling, 138), `skien-snowboard` (78), `zwemmen` (swimming, 13).
+**Activity collections** (under Sport & Training, rank 5, counts checked 2026-12-08): `hardlopen` (running, 233), `training` (419), `wandelen` (hiking, 238), `fietsen` (cycling, 134), `skien-snowboard` (74), `zwemmen` (swimming, 13).
 
 ## Gender collections
 
@@ -78,7 +78,7 @@ Drop `Women`, `Mannen`, `Men` once Nick's Dutch re-sync has landed (SHOP-SETUP.m
 
 ## Brand collections
 
-One per vendor (`fitflop`, `holster`, `irasuto-studios`, `juicy-couture`, `loewenweiss`, `mechanix`, `nike-swim`, `odlo`, `pas-de-monaco`, `rh`, `sneaker-lab`, `sweaty-betty`), rank 40.
+One per vendor (`briko`, `fitflop`, `holster`, `irasuto-studios`, `juicy-couture`, `loewenweiss`, `mechanix`, `nike-swim`, `odlo`, `pas-de-monaco`, `rh`, `sweaty-betty`), rank 40.
 
 **FitFlop sub-collections** (the only brand with a third menu level, because its old Drupal pages carried ~19,600 search clicks). **The handle is the old Drupal slug**, so `/nl/fitflop-sandalen` redirects 1:1; don't rename them. Vendor FitFlop AND:
 
@@ -142,20 +142,19 @@ Every top-level label links to the same target as its first "Alle …" child, wh
 
 ## Current scan baseline
 
-Vendors on the live storefront, 2026-11-24 (in-stock products from the brand collections). The `ob-collection-maintenance` skill compares against this.
+Vendors on the live storefront, 2026-12-08 (in-stock products from the brand collections). The `ob-collection-maintenance` skill compares against this. Sneaker Lab, Hi-Tec and Magnum are discontinued and should have zero products after every Akeneo sync.
 
 | Vendor | Products | Needs collection |
 |---|---:|---|
-| Odlo | 278 | Sport & Training |
+| Odlo | 270 | Sport & Training |
 | FitFlop | 266 | Fashion & Lifestyle (+ Comfort Footwear) |
-| Sweaty Betty | 182 | Sport & Training |
+| Sweaty Betty | 167 | Sport & Training |
 | Mechanix | 58 | Outdoor & Werk (+ Werkkleding) |
-| Juicy Couture | 55 | Fashion & Lifestyle (+ Loungewear) |
-| RH+ | 32 | Sport & Training |
+| Juicy Couture | 51 | Fashion & Lifestyle (+ Loungewear) |
+| RH+ | 31 | Sport & Training |
+| Briko | 29 | none |
 | Irasuto Studios | 17 | Fashion & Lifestyle (+ Streetwear) |
 | Holster | 13 | Fashion & Lifestyle |
 | Nike Swim | 12 | Sport & Training |
-| Loewenweiss | 7 | none |
+| Loewenweiss | 8 | none |
 | Pas dé Monacó | 1 | Fashion & Lifestyle (+ Streetwear) |
-| Briko | ? | none yet, no brand collection |
-| Sneaker Lab | 0 | none |

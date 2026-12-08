@@ -62,7 +62,7 @@
 
 /*
   Real brand logos (see ob-brand-logotype.liquid) share the chip with the
-  hand-styled Sneaker Lab wordmark fallback (.ob-logotype / .ob-lt-*), so
+  text fallback (.ob-logotype), so
   they get the same grayscale-at-rest / color-on-hover treatment as the
   homepage marquee's copy of this snippet (component-ob-home-marquee.css) -
   keeps the chip row visually even instead of the colored logos (Pas de
@@ -119,7 +119,6 @@
 }
 
 .ob-lt-fitflop { font-weight: 700; font-size: 1.7rem; text-transform: lowercase; letter-spacing: -0.02em; }
-.ob-lt-hitec { font-weight: 700; font-style: italic; font-size: 1.5rem; letter-spacing: -0.01em; }
 .ob-lt-holster { font-weight: 700; font-size: 1.3rem; text-transform: lowercase; }
 .ob-lt-holster small { font-size: 0.5em; }
 .ob-lt-juicy { font-family: var(--font-heading-family); font-style: italic; font-size: 1.3rem; }
@@ -127,8 +126,6 @@
 .ob-lt-odlo { font-weight: 700; font-size: 1.6rem; letter-spacing: normal; }
 .ob-lt-pasdemonaco { flex-direction: column; align-items: flex-start; gap: 0; font-family: var(--font-heading-family); font-size: 1.3rem; letter-spacing: normal; line-height: 1.05; }
 .ob-lt-pasdemonaco small { font-size: 0.5em; letter-spacing: normal; margin-top: 0.15rem; }
-.ob-lt-sneakerlab { font-weight: 700; font-size: 1.4rem; letter-spacing: -0.01em; text-transform: lowercase; }
-.ob-lt-sneakerlab b { font-weight: 400; }
 .ob-lt-irasuto { font-weight: 600; font-size: 1rem; letter-spacing: normal; text-transform: uppercase; }
 .ob-lt-irasuto small { font-size: 0.85em; letter-spacing: normal; text-transform: none; margin-left: 0.3rem; }
 .ob-lt-nikeswim { font-weight: 700; font-size: 1.3rem; letter-spacing: normal; text-transform: uppercase; }
@@ -259,13 +256,11 @@
   }
 
   .ob-lt-fitflop { font-size: 2.6rem; }
-  .ob-lt-hitec { font-size: 2.3rem; }
   .ob-lt-holster { font-size: 1.9rem; }
   .ob-lt-juicy { font-size: 2rem; }
   .ob-lt-loewenweiss { font-size: 2rem; }
   .ob-lt-odlo { font-size: 2.2rem; }
   .ob-lt-pasdemonaco { font-size: 1.9rem; }
-  .ob-lt-sneakerlab { font-size: 1.95rem; }
   .ob-lt-irasuto { font-size: 1.55rem; }
   .ob-lt-nikeswim { font-size: 1.9rem; }
   .ob-lt-sweatybetty { font-size: 1.9rem; }

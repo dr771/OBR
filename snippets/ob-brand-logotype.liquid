@@ -3,16 +3,9 @@
   Merken hero chip grid). Cases on the collection handle so an
   Akeneo/Shopify rename falls back to the plain title rather than breaking.
 
-  Renders the brand's real logo file (assets/ob-logo-<handle>.*, sourced from
-  each brand's own site - see openspec/changes/refine-homepage-hero-brand-
-  logos/logo-sources.json) for every brand one was sourced for. The one
-  brand without a usable source logo (Sneaker Lab) falls back to the
-  hand-styled wordmark this snippet used before (.ob-logotype / .ob-lt-*,
-  ported from mockup/index.html's "Uitgelichte merken" chip treatment, recut
-  in Fraunces) so the row never shows a raw collection title. Swap it to a
-  real logo by sourcing an asset and moving its handle into the image list
-  (.ob-lt-fitflop and friends in component-ob-merken.css stay defined for
-  every brand even after its image ships, so this stays a one-line swap).
+  Renders the sourced logo file (assets/ob-logo-<handle>.*), with the
+  collection title as the fallback. The optional text mode uses the
+  wordmark styles in component-ob-merken.css.
 
   Renders an <img> (real logo) or a <span> (fallback) depending on the
   brand - callers must not assume one tag. Size/tint logos via `img`
@@ -57,8 +50,6 @@
   {%- case ob_lt_handle -%}
     {%- when 'fitflop' -%}
       <span class="ob-logotype ob-lt-fitflop">fitflop</span>
-    {%- when 'hi-tec' -%}
-      <span class="ob-logotype ob-lt-hitec">HI-TEC</span>
     {%- when 'holster' -%}
       <span class="ob-logotype ob-lt-holster">holster<small>australia</small></span>
     {%- when 'irasuto-studios' -%}
@@ -73,8 +64,6 @@
       <span class="ob-logotype ob-lt-odlo">ODLO</span>
     {%- when 'pas-de-monaco' -%}
       <span class="ob-logotype ob-lt-pasdemonaco">Pas de<small>Monaco</small></span>
-    {%- when 'sneaker-lab' -%}
-      <span class="ob-logotype ob-lt-sneakerlab">sneaker<b>lab</b></span>
     {%- when 'sweaty-betty' -%}
       <span class="ob-logotype ob-lt-sweatybetty">Sweaty Betty</span>
     {%- else -%}
@@ -82,6 +71,16 @@
   {%- endcase -%}
 {%- else -%}
 {%- case ob_lt_handle -%}
+  {%- when 'briko' -%}
+    <img
+      src="{{ 'ob-logo-briko.png' | asset_url }}"
+      alt="Briko"
+      width="416"
+      height="87"
+      loading="lazy"
+      class="ob-brand-logo"
+      style="--ob-logo-scale: 0.76;"
+    >
   {%- when 'fitflop' -%}
     <img
       src="{{ 'ob-logo-fitflop.svg' | asset_url }}"
@@ -91,16 +90,6 @@
       loading="lazy"
       class="ob-brand-logo"
       style="--ob-logo-scale: 1.25;"
-    >
-  {%- when 'hi-tec' -%}
-    <img
-      src="{{ 'ob-logo-hi-tec.png' | asset_url }}"
-      alt="Hi-Tec"
-      width="290"
-      height="54"
-      loading="lazy"
-      class="ob-brand-logo"
-      style="--ob-logo-scale: 0.74;"
     >
   {%- when 'holster' -%}
     <img
@@ -209,8 +198,6 @@
       class="ob-brand-logo ob-brand-logo--invert"
       style="--ob-logo-scale: 1.03;"
     >
-  {%- when 'sneaker-lab' -%}
-    <span class="ob-logotype ob-lt-sneakerlab">sneaker<b>lab</b></span>
   {%- when 'sweaty-betty' -%}
     <img
       src="{{ 'ob-logo-sweaty-betty.svg' | asset_url }}"

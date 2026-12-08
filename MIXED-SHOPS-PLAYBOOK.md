@@ -32,6 +32,7 @@ The architecture and scoping calls that still hold, each with its reason. Read b
 - **Needs collections are vendor-based (2026-09-03),** mutually exclusive by construction. Activity/category rules overlapped: one Odlo base layer carried five activities across two pillars. Brands without a needs home stay reachable through Schoenen/Kleding/Accessoires and Merken.
 - **Two-level menu, no mega menu (2026-09-18).** Only Schoenen has depth, and only along the type axis, so mega columns would be mostly empty. No Dames/Heren/Kinderen top level: at ~80% women it gives three near-identical trees; gender is the first filter. Every brand is reachable under Merken. Reconsider a mega menu only when a real second dimension appears (e.g. men's work boots in volume).
 - **FitFlop sub-collections carry the old Drupal slugs** (~19,600 search clicks), because a filtered URL is canonicalised to its parent and loses its ranking. Other brands' old sub-pages had too few clicks and redirect to the brand.
+- **Sneaker Lab, Hi-Tec and Magnum are discontinued (2026-12-08).** They stay off the active assortment. Retired brand URLs go to the Merken directory so old links still lead to the current roster.
 - **Breadcrumb by rank** (`custom.breadcrumb_rank`), since Liquid's `product.collections` order is undocumented (COLLECTIONS.md).
 - **Collection copy:** the native description is the short hero intro; buying guidance lives in the separate `custom.bottom_description` below the grid.
 
