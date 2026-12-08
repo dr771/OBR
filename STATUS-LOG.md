@@ -2,6 +2,7 @@
 
 Chronik der gebauten Capabilities und der gefundenen Fallen, ausgelagert aus CLAUDE.md. Die Hard Rules stehen in CLAUDE.md.
 
+- **Christmas homepage hero (2026-12-08, OB live):** migrated the DEV Christmas layout and gift photo in `2719bd0`. The active live theme uses the new `OB Hero: kerstgifting` section, with the general hero hidden and the CTA linked to `/collections/kerstcollectie`. The link carries no campaign tags to preserve traffic attribution. Homepage section settings are managed in Shopify Admin.
 - **Nike Swim Maatadvies (2026-12-06, OB live):** Cindy's four centimetre charts and fit advice cover seven clothing models. The chart follows the Akeneo model and the product's actual size labels. The Fastback source has no measurements for 20 or 22, and Nike confirms the Racerback `NESSB711` uses girls' sizing. Verified all seven clothing pages, all five Nike Swim accessory fallbacks and a FitFlop fallback on active Dawn `209721262417`. The table stays inside the dialog on mobile and the size column stays visible during horizontal scrolling.
 
 - **Go-live (2026-11-24, recorded 2026-12-05):** Original Brands is public on `www.originalbrands.nl` from shop `109574717777` (the former pre-live shop), theme `209721262417`, Basic plan, storefront open, 3,182 URL redirects from the old Drupal site. 28 orders from 2026-11-24 to 2026-12-05. Still open after launch: GA4/analytics (no Google app installed), removing the Shopify CLI Connector App, the after-launch SEO checks (SEO-REDIRECTS.md). Repo docs had kept the pre-live wording until 2026-12-05.
