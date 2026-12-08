@@ -41,6 +41,7 @@ Changed in the theme editor only; `config/settings_data.json` is protected (CLAU
 - *Hide sold-out products* on; *Color filter selection* `Multiple colors`; *PLP color control style* as approved; footer `brand_image` = the logo.
 - Merchant-editable templates: *Show vendor* on in every product grid (`collection`, `search`, `index`, `product` JSON), otherwise cards have no brand line. `show_secondary_image` is set per grid template. PDP USP blocks: never "30 dagen gratis retour" (returns cost €5.95).
 - Header: desktop menu type *Dropdown*. Promo bar `announcement_bar_WRGrTQ` is hidden and still holds the three expired demo messages; replace them before showing it (PROMOBAR.md).
+- Christmas gifting (DEV): the homepage uses the *OB Hero: kerstgifting* preset of the full-width spotlight section, with the other heroes hidden and the shared brand marquee directly below it. The CTA falls back to Fashion & Lifestyle. The prototype's 22 December order cutoff is draft copy and needs fulfillment confirmation before the campaign goes live.
 
 ## Navigation, pages, redirects
 
