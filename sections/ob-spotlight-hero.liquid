@@ -6,7 +6,18 @@
 {% endcomment %}
 {{ 'component-ob-spotlight-hero.css' | asset_url | stylesheet_tag }}
 
-<div class="ob-spotlight-hero">
+{%- liquid
+  assign christmas = false
+  assign button_link = section.settings.button_link
+  if section.settings.layout == 'christmas'
+    assign christmas = true
+    if button_link == blank
+      assign button_link = routes.collections_url | append: '/fashion-lifestyle'
+    endif
+  endif
+-%}
+
+<div class="ob-spotlight-hero{% if christmas %} ob-spotlight-hero--christmas{% endif %}">
   <div class="ob-spotlight-hero__banner" style="--ob-spotlight-hero-panel: {{ section.settings.panel_color }};">
     {%- if section.settings.image != blank -%}
       <img
@@ -26,6 +37,17 @@
         class="ob-spotlight-hero__image"
         style="object-position: {{ section.settings.image_position_x }}% {{ section.settings.image_position_y }}%;"
       >
+    {%- elsif christmas -%}
+      {% comment %}Default photo from the Bolt reference, Pexels photo 6334663.{% endcomment %}
+      <img
+        src="{{ 'ob-christmas-gifts.webp' | asset_url }}"
+        alt="Ingepakte cadeaus onder een versierde kerstboom"
+        width="2400"
+        height="1200"
+        fetchpriority="high"
+        class="ob-spotlight-hero__image"
+        style="object-position: {{ section.settings.image_position_x }}% {{ section.settings.image_position_y }}%;"
+      >
     {%- endif -%}
     <div
       class="ob-spotlight-hero__overlay"
@@ -34,26 +56,30 @@
     ></div>
 
     <div class="ob-spotlight-hero__content page-width">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="ob-spotlight-hero__eyebrow">{{ section.settings.eyebrow }}</p>
-      {%- endif -%}
-      <h1 class="ob-spotlight-hero__heading">
-        {{ section.settings.heading }}
-        {% if section.settings.heading_accent != blank -%}
-          <span class="ob-spotlight-hero__heading-accent">{{ section.settings.heading_accent }}</span>
-        {%- endif %}
-      </h1>
-      {%- if section.settings.text != blank -%}
-        <p class="ob-spotlight-hero__text">{{ section.settings.text }}</p>
-      {%- endif -%}
-      {%- if section.settings.button_label != blank -%}
-        <a href="{{ section.settings.button_link }}" class="ob-spotlight-hero__button">
-          {{ section.settings.button_label }}
-          <span class="ob-spotlight-hero__button-icon">
-            {%- render 'ob-icon', icon: 'arrow-right' -%}
-          </span>
-        </a>
-      {%- endif -%}
+      <div class="ob-spotlight-hero__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="ob-spotlight-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h1 class="ob-spotlight-hero__heading">
+          {{ section.settings.heading }}
+          {% if section.settings.heading_accent != blank -%}
+            <span class="ob-spotlight-hero__heading-accent">{{ section.settings.heading_accent }}</span>
+          {%- endif %}
+        </h1>
+        {%- if section.settings.text != blank -%}
+          <p class="ob-spotlight-hero__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <div class="ob-spotlight-hero__actions">
+            <a href="{{ button_link }}" class="ob-spotlight-hero__button">
+              {{ section.settings.button_label }}
+              <span class="ob-spotlight-hero__button-icon">
+                {%- render 'ob-icon', icon: 'arrow-right' -%}
+              </span>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 
@@ -67,6 +93,16 @@
     {
       "type": "paragraph",
       "content": "Voor elk merk of elke actie, met elke liggende foto: een donker verloop draagt de tekst links, dus de foto hoeft niet op maat te zijn. Toon steeds maar één hero en verberg de andere; de merkenband staat in een eigen sectie eronder."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Indeling",
+      "options": [
+        { "value": "spotlight", "label": "Merk in de spotlight" },
+        { "value": "christmas", "label": "Kerstgifting" }
+      ],
+      "default": "spotlight"
     },
     {
       "type": "text",
@@ -153,6 +189,17 @@
   "presets": [
     {
       "name": "OB Hero: fullscreen"
+    },
+    {
+      "name": "OB Hero: kerstgifting",
+      "settings": {
+        "layout": "christmas",
+        "eyebrow": "Kerstgifting",
+        "heading": "Cadeaus die elke dag",
+        "heading_accent": "goed doen.",
+        "text": "Comfort om te geven: van warme slippers tot stone-washed essentialisten. Besteld vóór 22 december, lekker onder de boom.",
+        "button_label": "Shop kerstcadeaus"
+      }
     }
   ]
 }

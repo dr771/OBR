@@ -17,6 +17,11 @@
   padding-block: 2.4rem 2.8rem;
 }
 
+.ob-spotlight-hero__copy,
+.ob-spotlight-hero__actions {
+  display: contents;
+}
+
 .ob-spotlight-hero__eyebrow {
   display: flex;
   align-items: center;
@@ -174,5 +179,163 @@
     max-width: 52rem;
     font-size: 1.8rem;
     line-height: 1.55;
+  }
+}
+
+/* Bolt's Christmas banner keeps the photo behind the copy at every width. */
+.ob-spotlight-hero--christmas {
+  --ob-christmas-ink: #0f172a;
+  --ob-christmas-light-blue: #def2ff;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--ob-christmas-ink);
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__banner {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--ob-christmas-ink);
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__image,
+.ob-spotlight-hero--christmas .ob-spotlight-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__image {
+  aspect-ratio: auto;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__overlay {
+  display: block;
+  background: linear-gradient(to right, rgb(15 23 42 / 90%), rgb(15 23 42 / 60%), rgb(15 23 42 / 10%));
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__content {
+  display: flex;
+  align-items: center;
+  min-height: 52rem;
+  max-width: 128rem;
+  padding: 8rem 1.6rem;
+  background: none;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__copy {
+  display: block;
+  width: 100%;
+  max-width: 57.6rem;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__eyebrow {
+  display: inline-flex;
+  gap: 0.8rem;
+  line-height: 1.6rem;
+  letter-spacing: 0.24em;
+  color: #5cbef0;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__heading {
+  max-width: none;
+  margin-top: 2.4rem;
+  font-size: 4.8rem;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__heading-accent {
+  color: var(--ob-christmas-light-blue);
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__text {
+  max-width: 51.2rem;
+  margin-top: 2.4rem;
+  line-height: 2.6rem;
+  color: rgb(255 255 255 / 85%);
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__actions {
+  display: block;
+  margin-top: 4rem;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__button {
+  margin-top: 0;
+  padding: 1.6rem 3.2rem;
+  line-height: 2rem;
+  color: var(--ob-christmas-ink);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 12px 32px -12px rgb(15 23 42 / 18%);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__button svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.ob-spotlight-hero--christmas .ob-spotlight-hero__button:is(:hover, :focus-visible) {
+  background: var(--ob-christmas-light-blue);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+}
+
+@media screen and (min-width: 640px) {
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__content {
+    min-height: 60rem;
+    padding-inline: 2.4rem;
+  }
+
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__heading {
+    font-size: 6rem;
+    line-height: 1;
+  }
+
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__text {
+    font-size: 1.8rem;
+    line-height: 2.8rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__content {
+    min-height: 68rem;
+    padding-block: 11.2rem;
+  }
+
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__heading {
+    font-size: 7.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__copy {
+    animation: ob-christmas-hero-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__button-icon {
+    transition: none;
+  }
+
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__button:is(:hover, :focus-visible) .ob-spotlight-hero__button-icon {
+    transform: none;
+  }
+}
+
+@keyframes ob-christmas-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
