@@ -5,10 +5,8 @@
   informal "outlet" marketing language the footer already established for it
   rather than the literal Dutch collection title.
 
-  Background photo ships with a real default (assets/ob-brand-hi-tec.jpg,
-  already curated for the homepage occasion grid) via the same hardcoded-
-  asset-with-picker-override pattern as ob-home-hero.liquid, so the card
-  never renders flat-color-only before a merchant uploads their own shot.
+  The FitFlop campaign photo is the default background. The image picker
+  lets the merchant supply a different photo.
 {% endcomment %}
 {{ 'component-ob-home-promo.css' | asset_url | stylesheet_tag }}
 
@@ -29,7 +27,7 @@
 <div class="page-width section-{{ section.id }}-padding">
   <div class="ob-home-promo">
     {%- liquid
-      assign ob_promo_image_url = 'ob-brand-hi-tec.jpg' | asset_url
+      assign ob_promo_image_url = 'ob-brand-fitflop.jpg' | asset_url
       if section.settings.background_image != blank
         assign ob_promo_image_url = section.settings.background_image | image_url: width: 1600
       endif
@@ -40,7 +38,7 @@
       alt=""
       aria-hidden="true"
       loading="lazy"
-      width="750"
+      width="1000"
       height="1000"
       class="ob-home-promo__bg-image"
     >

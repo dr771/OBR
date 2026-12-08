@@ -56,10 +56,11 @@ const BRANDS = [
   ['odlo', 'odlo'],
   ['rh', 'rh'],
   ['mechanix', 'mechanix'],
+  ...(SHOP === 'live' ? [['briko', 'briko']] : []),
 ];
-// Hi-Tec, Sneaker Lab and Magnum have no products on the live shop (2026-11-24): their pages fall
-// back to /pages/merken. Briko has products but no collection, so its pages go to a search.
-const SEARCH_BRANDS = ['briko'];
+// Retired brands (Sneaker Lab, Hi-Tec and Magnum) fall back to /pages/merken.
+// Briko has a live collection. DEV retains the original search fallback.
+const SEARCH_BRANDS = SHOP === 'live' ? [] : ['briko'];
 // Brand x type pages that got a real collection under the old slug. See COLLECTIONS.md.
 const SUB_COLLECTIONS = new Set([
   'fitflop-slippers',

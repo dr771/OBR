@@ -20,7 +20,7 @@ re-reading that change's design.md.
 3. Query distinct `vendor` values across the live product catalog.
 4. Compare live vendor values with `COLLECTIONS.md`'s "Current scan baseline" table. Report vendors that are new, missing (in the table but with zero live products), or whose exact vendor string doesn't match what's actually stored. Include the current product count for each collection.
 
-The audit is read-only. Do not guess a merchandising destination for a new vendor, and do not edit a collection or `COLLECTIONS.md` until the user approves the proposed assignment. Not every vendor belongs in a needs-collection — Loewenweiss and Sneaker Lab are deliberately excluded (see `COLLECTIONS.md`); don't add a vendor just because it's new.
+The audit is read-only. Do not guess a merchandising destination for a new vendor, and do not edit a collection or `COLLECTIONS.md` until the user approves the proposed assignment. Loewenweiss and Briko currently have no needs collection. Check the retirement list in `COLLECTIONS.md` before assigning a vendor. Retired vendors receive no dedicated brand merchandising. Any remaining products can sell through.
 
 ## Applying an approved change
 

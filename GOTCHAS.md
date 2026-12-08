@@ -57,6 +57,8 @@ Non-obvious traps and working techniques for this repo, shared by Claude Code an
 
 ## Shopify admin and data
 
+- **An orphaned Shopify collection block can still count toward the Merken total.** The directory skips the chip and tile when Shopify cannot resolve the collection, but its hero count uses the configured blocks. Check the theme JSON as well as rendered links when a brand collection is removed.
+
 - **A compare-at of `0.00` counts as "price reduced is set" in smart-collection rules.** The Akeneo sync wrote `0.00` on non-reduced variants until 2026-11-06; a *price reduced is not set* collection then caught 17 of 566 products. That is why `solden` / `fitflop-outlet` add *compare-at > 0*, as a guard against a relapse. Rules match per variant (*is set* = any variant has one, *is not set* = any variant has none; checked member-for-member on pre-live 2026-11-06), so a product with mixed reduced/full-price sizes lands in both collections (246 products on 2026-11-06).
 - **Shipping rate conditions don't stop at a free rate.** A free rate "from EUR 70" alone leaves the paid rate offered above 70 too; the paid rate needs its own *≤ 69.99* price condition. `deliveryProfileUpdate` can delete a zone and create replacements with the same countries in one call (`zonesToDelete` + `locationGroupsToUpdate[].zonesToCreate`).
 - **A `collection` block setting stays empty when only its name is typed elsewhere.** The first promo-bar test had "Actie test" as message text but an unset *Actiecollectie* picker (then labelled *Looptijd actie*), so the message ran open-ended with no window attributes — looks fine, is wrong. Check `data-ob-window-*` on `[data-ob-message]` or pull `sections/header-group.json` (`"campaign": ""`).
