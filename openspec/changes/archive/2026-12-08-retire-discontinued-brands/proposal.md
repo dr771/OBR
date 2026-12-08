@@ -1,6 +1,6 @@
 ## Why
 
-Original Brands has discontinued Sneaker Lab, Hi-Tec and Magnum. Retired brands should disappear from active merchandising and the homepage brand grid should follow the configured roster.
+Original Brands has discontinued Sneaker Lab, Hi-Tec and Magnum. Retired brands should disappear from dedicated merchandising and the homepage brand grid should follow the configured roster. Remaining products can sell through the regular storefront.
 
 ## What Changes
 

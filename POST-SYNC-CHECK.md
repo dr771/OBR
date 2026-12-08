@@ -71,7 +71,7 @@ Every type must show `enabled: false`, and that includes any *new* type. Fix for
 
 **Why:** the three needs collections (Sport & Training, Outdoor & Werk, Fashion & Lifestyle) are built from vendor rules. A new brand lands in none of them and nothing tells you.
 
-**Check:** compare the script's `vendor` list against the baseline table in [COLLECTIONS.md](COLLECTIONS.md). For any difference, follow `.agents/skills/ob-collection-maintenance/SKILL.md`. If Sneaker Lab, Hi-Tec or Magnum returns, flag it as a retired vendor resurfacing and check the Akeneo feed with Nick.
+**Check:** compare the script's `vendor` list against the baseline table in [COLLECTIONS.md](COLLECTIONS.md). For any difference, follow `.agents/skills/ob-collection-maintenance/SKILL.md`. If Sneaker Lab, Hi-Tec or Magnum appears, keep it out of dedicated brand merchandising. Existing sellable stock can run out through regular product listings.
 
 ---
 

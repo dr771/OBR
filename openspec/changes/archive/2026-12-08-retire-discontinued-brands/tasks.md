@@ -7,4 +7,4 @@
 ## 2. Verify
 
 - [x] 2.1 Validate the theme and specs, and verify shared theme changes on DEV.
-- [ ] 2.2 Verify the live storefront after deployment.
+- [x] 2.2 Verify the live storefront after deployment.

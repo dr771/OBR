@@ -1,6 +1,6 @@
 ## Context
 
-The live catalog has no products from the three retired brands. The live homepage already uses Briko in place of Sneaker Lab.
+The live catalog had no products from the three retired brands at the audit. Product availability stays under normal inventory and publishing controls. The live homepage already uses Briko in place of Sneaker Lab.
 
 ## Decisions
 

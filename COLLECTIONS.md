@@ -142,7 +142,7 @@ Every top-level label links to the same target as its first "Alle …" child, wh
 
 ## Current scan baseline
 
-Vendors on the live storefront, 2026-12-08 (in-stock products from the brand collections). The `ob-collection-maintenance` skill compares against this. Sneaker Lab, Hi-Tec and Magnum are discontinued and should have zero products after every Akeneo sync.
+Vendors on the live storefront, 2026-12-08 (in-stock products from the brand collections). The `ob-collection-maintenance` skill compares against this. Sneaker Lab, Hi-Tec and Magnum are discontinued. None had products on 2026-12-08. Any remaining sellable stock can run out through regular product listings, without dedicated brand collections or promotion.
 
 | Vendor | Products | Needs collection |
 |---|---:|---|

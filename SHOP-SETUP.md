@@ -48,7 +48,7 @@ Changed in the theme editor only; `config/settings_data.json` is protected (CLAU
 - Footer menus `footer-klantenservice`, `footer-over-ons`, `footer-handige-links` are wired by handle in `sections/footer-group.json`.
 - Pages `merken` (template `page.merken`) and `favorieten` (template `page.favorieten`); redirect `/apps/wishlist` → `/pages/favorieten`. Content pages use the `ob-content` classes (CI-STYLE-TOKENS.md).
 - Blog `inspiratie` and legacy redirects: SEO-REDIRECTS.md.
-- The OB team discontinued Sneaker Lab, Hi-Tec and Magnum (2026-12-08). The live catalog has zero products from those vendors. Their legacy brand URLs go to Merken. The Sneaker Lab article is hidden and its URLs go to the blog index.
+- The OB team discontinued Sneaker Lab, Hi-Tec and Magnum (2026-12-08). The live catalog had zero products from those vendors at the audit. Leave any remaining products available to sell through. Their legacy brand URLs go to Merken. The Sneaker Lab article is hidden and its URLs go to the blog index.
 - Briko has its own published collection at `/collections/briko` and appears on the homepage, in the Merken directory and in the main menu.
 
 ## Shipping, checkout, accounts
