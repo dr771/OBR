@@ -2,6 +2,8 @@
 
 Chronik der gebauten Capabilities und der gefundenen Fallen, ausgelagert aus CLAUDE.md. Die Hard Rules stehen in CLAUDE.md.
 
+- **Christmas collection hero (2026-12-08):** `/collections/kerstcollectie` reuses the homepage gift photo as a decorative layer in the shared collection hero. The existing title, description, breadcrumb, and product filters remain the way to browse the collection.
+
 - **Christmas homepage hero (2026-12-08, OB live):** migrated the DEV Christmas layout and gift photo in `2719bd0`. The active live theme uses the new `OB Hero: kerstgifting` section, with the general hero hidden and the CTA linked to `/collections/kerstcollectie`. The link carries no campaign tags to preserve traffic attribution. Homepage section settings are managed in Shopify Admin.
 - **Nike Swim Maatadvies (2026-12-06, OB live):** Cindy's four centimetre charts and fit advice cover seven clothing models. The chart follows the Akeneo model and the product's actual size labels. The Fastback source has no measurements for 20 or 22, and Nike confirms the Racerback `NESSB711` uses girls' sizing. Verified all seven clothing pages, all five Nike Swim accessory fallbacks and a FitFlop fallback on active Dawn `209721262417`. The table stays inside the dialog on mobile and the size column stays visible during horizontal scrolling.
 

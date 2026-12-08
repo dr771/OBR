@@ -11,6 +11,10 @@
   if section.settings.show_collection_description
     assign ob_subheading = collection.description
   endif
+
+  if collection.handle == 'kerstcollectie'
+    assign ob_decorative_image = 'ob-christmas-gifts.webp' | asset_url
+  endif
 -%}
 
 {%- capture ob_quick_links -%}
@@ -26,7 +30,8 @@
   title: collection.title,
   subheading: ob_subheading,
   trail_collection: collection,
-  links_content: ob_quick_links
+  links_content: ob_quick_links,
+  decorative_image: ob_decorative_image
 -%}
 
 {% schema %}

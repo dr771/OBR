@@ -68,6 +68,8 @@ provenance rule — same caveat applies to this file).
 - Global page foreground: `rgb(18, 18, 18)` (`--color-foreground`, measured
   live) — near-black, not pure black.
 
+**Christmas collection hero (2026-12-08).** The `kerstcollectie` hero uses the homepage gift photo as a decorative background layer faded into the standard `#f1f5f9` tint. At 990px and above it fills the right side. At narrower widths it fades into the top-right corner and keeps the filters close to the description.
+
 ## Buttons
 
 `assets/component-ob-buttons.css` — two layers, apply both together:

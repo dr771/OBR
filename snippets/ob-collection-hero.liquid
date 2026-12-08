@@ -19,6 +19,7 @@
   - links_content: {String} optional pre-rendered <li> pills (ob-menu-trail
     format 'links'), shown as a quick-link nav on the right of the title row
     at desktop and as one scrolling row below it on mobile
+  - decorative_image: {String} optional theme asset URL for a background accent
   - trail_collection: {Object} optional; the collection this hero heads.
     When given, the breadcrumb shows its main-menu ancestors (ob-menu-trail)
     between Home and the title. Deliberately not named `collection`, because
@@ -29,7 +30,12 @@
 {% endcomment %}
 {{ 'component-ob-collection-hero.css' | asset_url | stylesheet_tag }}
 
-<div class="ob-collection-hero">
+<div
+  class="ob-collection-hero{% if decorative_image != blank %} ob-collection-hero--with-art{% endif %}"
+  {% if decorative_image != blank %}
+    style="--ob-collection-hero-image: url('{{ decorative_image | escape }}');"
+  {% endif %}
+>
   <div class="page-width">
     <nav class="ob-collection-hero__breadcrumb" aria-label="{{ 'general.breadcrumb.label' | t }}">
       <a class="ob-collection-hero__breadcrumb-link" href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>

@@ -199,3 +199,36 @@
     overflow: visible;
   }
 }
+
+/* Seasonal photography fades into the shared hero tint. */
+.ob-collection-hero--with-art {
+  position: relative;
+  isolation: isolate;
+}
+
+.ob-collection-hero--with-art::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto 18%;
+  height: 11rem;
+  background: var(--ob-collection-hero-image) 75% 55% / cover no-repeat;
+  mask-image: radial-gradient(ellipse 96% 152% at 100% 0%, #000 23%, transparent 69%);
+}
+
+.ob-collection-hero--with-art .page-width {
+  padding-top: 5.6rem;
+}
+
+@media screen and (min-width: 990px) {
+  .ob-collection-hero--with-art::before {
+    inset: 0 0 0 42%;
+    height: auto;
+    background-position: 70% 51%;
+    mask-image: linear-gradient(to right, transparent 17%, #000 58%);
+  }
+
+  .ob-collection-hero--with-art .ob-collection-hero__text {
+    max-width: min(64rem, 50vw);
+  }
+}
