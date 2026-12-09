@@ -17,6 +17,23 @@
   endif
 -%}
 
+{%- capture gift_links -%}
+  {%- if christmas -%}
+    {%- assign gift_handles = 'cadeaus-onder-50,cadeaus-van-50-tot-100,cadeaus-van-100-tot-150' | split: ',' -%}
+    {%- for gift_handle in gift_handles -%}
+      {%- assign gift_collection = collections[gift_handle] -%}
+      {%- if gift_collection != blank -%}
+        <a href="{{ gift_collection.url | escape }}" class="ob-spotlight-hero__button">
+          {{ gift_collection.title | escape }}
+          <span class="ob-spotlight-hero__button-icon" aria-hidden="true">
+            {%- render 'ob-icon', icon: 'arrow-right' -%}
+          </span>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
 <div class="ob-spotlight-hero{% if christmas %} ob-spotlight-hero--christmas{% endif %}">
   <div class="ob-spotlight-hero__banner" style="--ob-spotlight-hero-panel: {{ section.settings.panel_color }};">
     {%- if section.settings.image != blank -%}
@@ -69,7 +86,11 @@
         {%- if section.settings.text != blank -%}
           <p class="ob-spotlight-hero__text">{{ section.settings.text }}</p>
         {%- endif -%}
-        {%- if section.settings.button_label != blank -%}
+        {%- if gift_links != blank -%}
+          <div class="ob-spotlight-hero__actions ob-spotlight-hero__actions--gifts">
+            {{ gift_links }}
+          </div>
+        {%- elsif section.settings.button_label != blank -%}
           <div class="ob-spotlight-hero__actions">
             <a href="{{ button_link }}" class="ob-spotlight-hero__button">
               {{ section.settings.button_label }}

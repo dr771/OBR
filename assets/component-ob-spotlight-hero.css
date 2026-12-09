@@ -284,6 +284,23 @@
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
 }
 
+.ob-spotlight-hero--christmas .ob-spotlight-hero__actions--gifts {
+  display: grid;
+  gap: 0.8rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 3.2rem;
+}
+
+.ob-spotlight-hero__actions--gifts .ob-spotlight-hero__button {
+  justify-content: space-between;
+  padding: 1.2rem 1.6rem;
+}
+
+.ob-spotlight-hero__actions--gifts .ob-spotlight-hero__button-icon {
+  flex: none;
+}
+
 @media screen and (min-width: 640px) {
   .ob-spotlight-hero--christmas .ob-spotlight-hero__content {
     min-height: 60rem;
@@ -298,6 +315,12 @@
   .ob-spotlight-hero--christmas .ob-spotlight-hero__text {
     font-size: 1.8rem;
     line-height: 2.8rem;
+  }
+
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__actions--gifts {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 4rem;
   }
 }
 
