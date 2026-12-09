@@ -68,9 +68,7 @@ provenance rule — same caveat applies to this file).
 - Global page foreground: `rgb(18, 18, 18)` (`--color-foreground`, measured
   live) — near-black, not pure black.
 
-**Christmas collection hero (2026-12-08).** The `kerstcollectie` hero uses the homepage gift photo as a decorative background layer faded into the standard `#f1f5f9` tint. At 990px and above it fills the right side. At narrower widths it fades into the top-right corner and keeps the filters close to the description.
-
-**Cadeaus onder €50 (2026-12-09).** A still from Cindy’s mailing GIF uses the same tint and fade, with a tighter crop on desktop and a smaller corner accent on mobile. The shorter hero brings the product filters closer to the heading.
+**Christmas collection heroes (2026-12-09).** `kerstcollectie` and the three gift collections share the homepage gift photo faded into the standard `#f1f5f9` tint. At 990px and above it fills the right side. At narrower widths it fades into the top-right corner. The gift collection introductions use the same bold paragraph styling as `kerstcollectie`.
 
 ## Buttons
 

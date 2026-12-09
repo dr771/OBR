@@ -20,7 +20,6 @@
     format 'links'), shown as a quick-link nav on the right of the title row
     at desktop and as one scrolling row below it on mobile
   - decorative_image: {String} optional theme asset URL for a background accent
-  - gift_art: {Boolean} optional alternate crop and spacing for the gift artwork
   - trail_collection: {Object} optional; the collection this hero heads.
     When given, the breadcrumb shows its main-menu ancestors (ob-menu-trail)
     between Home and the title. Deliberately not named `collection`, because
@@ -32,7 +31,7 @@
 {{ 'component-ob-collection-hero.css' | asset_url | stylesheet_tag }}
 
 <div
-  class="ob-collection-hero{% if decorative_image != blank %} ob-collection-hero--with-art{% endif %}{% if gift_art %} ob-collection-hero--gift-art{% endif %}"
+  class="ob-collection-hero{% if decorative_image != blank %} ob-collection-hero--with-art{% endif %}"
   {% if decorative_image != blank %}
     style="--ob-collection-hero-image: url('{{ decorative_image | escape }}');"
   {% endif %}

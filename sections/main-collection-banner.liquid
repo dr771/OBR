@@ -13,12 +13,13 @@
     assign ob_subheading = collection.description
   endif
 
-  if collection.handle == 'kerstcollectie'
+  assign ob_christmas_collections = 'kerstcollectie,cadeaus-onder-50,cadeaus-van-50-tot-100,cadeaus-van-100-tot-150' | split: ','
+  if ob_christmas_collections contains collection.handle
     assign ob_decorative_image = 'ob-christmas-gifts.webp' | asset_url
-  elsif collection.handle == 'cadeaus-onder-50'
-    assign ob_title = ob_title | remove_first: '🎁' | strip
-    assign ob_decorative_image = 'ob-christmas-gift-wrap.webp' | asset_url
-    assign ob_gift_art = true
+    assign ob_title_prefix = ob_title | slice: 0
+    if ob_title_prefix == '🎁' or ob_title_prefix == '✨' or ob_title_prefix == '💎'
+      assign ob_title = ob_title | remove_first: ob_title_prefix | strip
+    endif
   endif
 -%}
 
@@ -36,8 +37,7 @@
   subheading: ob_subheading,
   trail_collection: collection,
   links_content: ob_quick_links,
-  decorative_image: ob_decorative_image,
-  gift_art: ob_gift_art
+  decorative_image: ob_decorative_image
 -%}
 
 {% schema %}
