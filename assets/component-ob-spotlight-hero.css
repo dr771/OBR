@@ -333,6 +333,11 @@
   .ob-spotlight-hero--christmas .ob-spotlight-hero__heading {
     font-size: 7.2rem;
   }
+
+  .ob-spotlight-hero--christmas .ob-spotlight-hero__actions--gifts {
+    width: max-content;
+    max-width: 80rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -2,7 +2,7 @@
 
 Chronik der gebauten Capabilities und der gefundenen Fallen, ausgelagert aus CLAUDE.md. Die Hard Rules stehen in CLAUDE.md.
 
-- **Christmas homepage gift buttons (2026-12-09):** the Christmas layout links to Cadeaus onder EUR 50, Premium Cadeaus, and Exclusieve Cadeaus in that order. The button copy follows Shopify collection titles. The single configured CTA remains the fallback when the campaign collections are absent.
+- **Christmas homepage gift buttons (2026-12-09):** the Christmas layout uses Cindy's three price labels, Cadeaus onder €50, Premium Cadeaus (€50 - €100), and Exclusieve Cadeaus (> €150). Cindy will reconcile the collection products with those ranges. The single configured CTA remains the fallback when the campaign collections are absent.
 - **Christmas collection hero (2026-12-08):** `/collections/kerstcollectie` reuses the homepage gift photo as a decorative layer in the shared collection hero. The existing title, description, breadcrumb, and product filters remain the way to browse the collection.
 
 - **Christmas homepage hero (2026-12-08, OB live):** migrated the DEV Christmas layout and gift photo in `2719bd0`. The active live theme uses the new `OB Hero: kerstgifting` section, with the general hero hidden and the CTA linked to `/collections/kerstcollectie`. The link carries no campaign tags to preserve traffic attribution. Homepage section settings are managed in Shopify Admin.

@@ -20,11 +20,12 @@
 {%- capture gift_links -%}
   {%- if christmas -%}
     {%- assign gift_handles = 'cadeaus-onder-50,cadeaus-van-50-tot-100,cadeaus-van-100-tot-150' | split: ',' -%}
+    {%- assign gift_labels = '🎁 Cadeaus onder €50|✨ Premium Cadeaus (€50 - €100)|💎 Exclusieve Cadeaus (> €150)' | split: '|' -%}
     {%- for gift_handle in gift_handles -%}
       {%- assign gift_collection = collections[gift_handle] -%}
       {%- if gift_collection != blank -%}
         <a href="{{ gift_collection.url | escape }}" class="ob-spotlight-hero__button">
-          {{ gift_collection.title | escape }}
+          {{ gift_labels[forloop.index0] | escape }}
           <span class="ob-spotlight-hero__button-icon" aria-hidden="true">
             {%- render 'ob-icon', icon: 'arrow-right' -%}
           </span>
