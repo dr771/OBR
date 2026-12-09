@@ -232,3 +232,39 @@
     max-width: min(64rem, 50vw);
   }
 }
+
+.ob-collection-hero--gift-art .page-width {
+  padding-block: 2.8rem;
+}
+
+.ob-collection-hero--gift-art::before {
+  inset-inline-start: 25%;
+  height: 8rem;
+  background-position: 20% 50%;
+}
+
+.ob-collection-hero--gift-art .ob-collection-hero__title {
+  font-size: clamp(2.9rem, 8.2vw, 3.6rem);
+  line-height: 1.08;
+}
+
+@media screen and (min-width: 990px) {
+  .ob-collection-hero--gift-art .page-width {
+    padding-block: 4.2rem;
+  }
+
+  .ob-collection-hero--gift-art::before {
+    inset-inline-start: 43%;
+    height: auto;
+    background-position: 13% 50%;
+    mask-image: linear-gradient(to right, transparent 14%, #000 57%);
+  }
+
+  .ob-collection-hero--gift-art .ob-collection-hero__text {
+    max-width: min(64rem, 49vw);
+  }
+
+  .ob-collection-hero--gift-art .ob-collection-hero__title {
+    font-size: clamp(4.4rem, 4.2vw, 6rem);
+  }
+}

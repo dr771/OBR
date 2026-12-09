@@ -7,6 +7,7 @@
   this change), and the approved reusable hero has no image slot.
 {% endcomment %}
 {%- liquid
+  assign ob_title = collection.title
   assign ob_subheading = blank
   if section.settings.show_collection_description
     assign ob_subheading = collection.description
@@ -14,6 +15,10 @@
 
   if collection.handle == 'kerstcollectie'
     assign ob_decorative_image = 'ob-christmas-gifts.webp' | asset_url
+  elsif collection.handle == 'cadeaus-onder-50'
+    assign ob_title = ob_title | remove_first: '🎁' | strip
+    assign ob_decorative_image = 'ob-christmas-gift-wrap.webp' | asset_url
+    assign ob_gift_art = true
   endif
 -%}
 
@@ -27,11 +32,12 @@
 {%- assign ob_quick_links = ob_quick_links | strip -%}
 
 {%- render 'ob-collection-hero',
-  title: collection.title,
+  title: ob_title,
   subheading: ob_subheading,
   trail_collection: collection,
   links_content: ob_quick_links,
-  decorative_image: ob_decorative_image
+  decorative_image: ob_decorative_image,
+  gift_art: ob_gift_art
 -%}
 
 {% schema %}

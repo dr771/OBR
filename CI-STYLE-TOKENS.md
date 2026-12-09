@@ -70,6 +70,8 @@ provenance rule — same caveat applies to this file).
 
 **Christmas collection hero (2026-12-08).** The `kerstcollectie` hero uses the homepage gift photo as a decorative background layer faded into the standard `#f1f5f9` tint. At 990px and above it fills the right side. At narrower widths it fades into the top-right corner and keeps the filters close to the description.
 
+**Cadeaus onder €50 (2026-12-09).** A still from Cindy’s mailing GIF uses the same tint and fade, with a tighter crop on desktop and a smaller corner accent on mobile. The shorter hero brings the product filters closer to the heading.
+
 ## Buttons
 
 `assets/component-ob-buttons.css` — two layers, apply both together:

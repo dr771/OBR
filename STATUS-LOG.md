@@ -2,6 +2,7 @@
 
 Chronik der gebauten Capabilities und der gefundenen Fallen, ausgelagert aus CLAUDE.md. Die Hard Rules stehen in CLAUDE.md.
 
+- **Cadeaus onder €50 hero (2026-12-09):** the collection uses a still from Cindy’s Christmas mailing artwork in the shared collection hero. Its Shopify description contains only the introduction copy. The two other gift tiers await approval to adopt the layout.
 - **Christmas homepage gift buttons (2026-12-09):** the Christmas layout uses Cindy's three price labels, Cadeaus onder €50, Premium Cadeaus (€50 - €100), and Exclusieve Cadeaus (> €150). Cindy will reconcile the collection products with those ranges. The single configured CTA remains the fallback when the campaign collections are absent.
 - **Christmas collection hero (2026-12-08):** `/collections/kerstcollectie` reuses the homepage gift photo as a decorative layer in the shared collection hero. The existing title, description, breadcrumb, and product filters remain the way to browse the collection.
 
