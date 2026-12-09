@@ -9,6 +9,7 @@
 
   Accepts:
   - title: {String} required
+  - title_icon: {String} optional decorative emoji before the heading
   - subheading: {String} optional; rendered raw inside a `.rte` wrapper, so
     a collection's own rich-text `description` is safe to pass directly
   - meta: {String} optional trailing line (e.g. Merken's "11 merken");
@@ -52,7 +53,12 @@
 
     <div class="ob-collection-hero__row">
       <div class="ob-collection-hero__text">
-        <h1 class="ob-collection-hero__title">{{ title }}</h1>
+        <h1 class="ob-collection-hero__title">
+          {%- if title_icon != blank -%}
+            <span class="ob-collection-hero__title-icon" aria-hidden="true">{{ title_icon | escape }}</span>
+          {%- endif -%}
+          {{- title -}}
+        </h1>
         {%- if subheading != blank -%}
           <div class="ob-collection-hero__subheading rte">{{ subheading }}</div>
         {%- endif -%}

@@ -66,6 +66,13 @@
   color: #0f172a;
 }
 
+.ob-collection-hero__title-icon {
+  margin-inline-end: 0.28em;
+  font-size: 0.6em;
+  line-height: 1;
+  vertical-align: 0.1em;
+}
+
 .ob-collection-hero__subheading {
   margin: 1.2rem 0 0;
   font-size: 1.5rem;

@@ -18,6 +18,7 @@
     assign ob_decorative_image = 'ob-christmas-gifts.webp' | asset_url
     assign ob_title_prefix = ob_title | slice: 0
     if ob_title_prefix == '🎁' or ob_title_prefix == '✨' or ob_title_prefix == '💎'
+      assign ob_title_icon = ob_title_prefix
       assign ob_title = ob_title | remove_first: ob_title_prefix | strip
     endif
   endif
@@ -34,6 +35,7 @@
 
 {%- render 'ob-collection-hero',
   title: ob_title,
+  title_icon: ob_title_icon,
   subheading: ob_subheading,
   trail_collection: collection,
   links_content: ob_quick_links,
