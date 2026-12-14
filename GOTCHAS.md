@@ -49,6 +49,7 @@ Non-obvious traps and working techniques for this repo, shared by Claude Code an
   5. The display name is unreachable from Liquid.
 
   Debug with an entry whose handle, `code` and value all differ (`pink`/`roze`, never `beige`/`beige`). To settle whether a key is read at all, write a distinctive sentinel value via the Admin API and look for it in the render. GraphQL showing the value proves nothing about the storefront.
+- **A product photo's empty alt reads as the product title in Liquid** (`media.alt`, `image.alt`), while `/products/x.js` shows `null`. So `media.alt != blank` is always true; a real alt is one that differs from `product.title` (`ob-media-alt`). Dawn's main PDP image used `image_tag` without `alt:` and rendered `alt=""`, which the SEO audit read as "photos have no alt" although cards and thumbnails had the title (2026-12-14).
 - Verify a theme deploy with a temporary HTML comment read in the browser; `curl` can be served cached HTML.
 
 - **Inputs outside a `.js-filter` never update on a facet AJAX response.** `facets.js` only replaces `.js-filter` elements, so a hidden input in the mobile form elsewhere keeps its page-load state: a removed pill's input brings the value back on the next change. The mobile bar's pass-through inputs therefore sit in their own `.js-filter` span (a span, since the last-row spacing uses `.ob-mobile-bar__filter:last-of-type`).

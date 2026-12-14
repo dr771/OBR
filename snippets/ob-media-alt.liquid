@@ -1,0 +1,82 @@
+{% comment %}
+  Echoes the alt text for a product photo (unescaped; the caller escapes it).
+
+  Akeneo media arrive without alt, and the theme fills it in at render time
+  instead of writing it to the media: the connector replaces media on sync,
+  which would drop any alt written through the API.
+
+  Order:
+  1. The media's own alt, when Akeneo or the Admin set one. Liquid returns the
+     product title for an empty alt, so only a value that differs from the
+     title counts as a real alt.
+  2. "{product title} – {color}", the color being the option value of the
+     variant whose SKU color code matches the photo's filename
+     (ob-media-color-code). The selected variant is tried first, so a PDP
+     gallery filtered to one color never loops over the variants.
+  3. The product title (color-neutral photos, unmatched codes).
+
+  PLP cards deliberately keep plain `media.alt` (the title): ob-card-swatches.js
+  swaps the card photo to another color without touching alt.
+
+  Accepts:
+  - product: {ProductDrop}
+  - media: {MediaDrop}
+  - color: {String} optional, the selected variant's color code
+    (ob-variant-color-code), passed through to ob-media-color-code
+
+  Usage:
+    {%- capture ob_alt -%}{%- render 'ob-media-alt', product: product, media: media, color: ob_current_color -%}{%- endcapture -%}
+{% endcomment %}
+{%- liquid
+  assign ob_own_alt = media.alt | strip
+  if ob_own_alt != blank and ob_own_alt != product.title
+    echo ob_own_alt
+  else
+    assign ob_color_name = ''
+
+    capture ob_code
+      render 'ob-media-color-code', media: media, color: color
+    endcapture
+    assign ob_code = ob_code | strip | downcase
+
+    if ob_code != blank
+      assign ob_color_index = -1
+      for option in product.options_with_values
+        capture ob_kind
+          render 'ob-option-meta', option_name: option.name
+        endcapture
+        assign ob_kind = ob_kind | strip
+        if ob_kind == 'color'
+          assign ob_color_index = forloop.index0
+          break
+        endif
+      endfor
+
+      if ob_color_index >= 0
+        assign ob_selected = product.selected_or_first_available_variant
+        assign ob_sku_parts = ob_selected.sku | split: '__'
+        assign ob_sku_code = ob_sku_parts[1] | strip | replace: '-', '_' | downcase
+        if ob_sku_parts.size >= 3 and ob_sku_code == ob_code
+          assign ob_color_name = ob_selected.options[ob_color_index]
+        else
+          for ob_variant in product.variants
+            assign ob_sku_parts = ob_variant.sku | split: '__'
+            if ob_sku_parts.size >= 3
+              assign ob_sku_code = ob_sku_parts[1] | strip | replace: '-', '_' | downcase
+              if ob_sku_code == ob_code
+                assign ob_color_name = ob_variant.options[ob_color_index]
+                break
+              endif
+            endif
+          endfor
+        endif
+      endif
+    endif
+
+    if ob_color_name != blank
+      echo product.title | append: ' – ' | append: ob_color_name
+    else
+      echo product.title
+    endif
+  endif
+-%}

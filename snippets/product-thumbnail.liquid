@@ -15,6 +15,7 @@
   - media_fit: {String} Method ("contain" or "cover") to fit image into container
   - media_width: {Float} The width percentage that the media column occupies on desktop.
   - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
+  - ob_color: {String} the selected variant's color code, for the alt text (optional)
 
   Usage:
   {% render 'product-thumbnail',
@@ -43,6 +44,12 @@
   if media.media_type == 'image'
     assign image_class = 'image-magnify-' | append: section.settings.image_zoom
   endif
+
+  # OB: Akeneo media have no alt; ob-media-alt derives "title – color".
+  capture ob_alt
+    render 'ob-media-alt', product: product, media: media, color: ob_color
+  endcapture
+  assign ob_alt = ob_alt | strip
 -%}
 
 {%- capture sizes -%}
@@ -85,7 +92,8 @@
           class: image_class,
           loading: lazy,
           sizes: sizes,
-          widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
+          widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946',
+          alt: ob_alt
       }}
     </div>
     <button
@@ -126,7 +134,8 @@
         | image_tag:
           loading: lazy,
           sizes: sizes,
-          widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
+          widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946',
+          alt: ob_alt
       }}
     </button>
     <template>

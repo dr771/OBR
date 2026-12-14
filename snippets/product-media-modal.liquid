@@ -75,7 +75,7 @@
       {%- liquid
         if ob_featured_media != null
           assign media = ob_featured_media
-          render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: section.settings.hide_variants
+          render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: section.settings.hide_variants, ob_color: ob_current_color
         endif
       -%}
 
@@ -97,7 +97,7 @@
           endif
 
           unless media.id == ob_featured_media.id
-            render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: variant_image
+            render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: variant_image, ob_color: ob_current_color
           endunless
         -%}
       {%- endfor -%}
