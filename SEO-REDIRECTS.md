@@ -2,6 +2,14 @@
 
 Redirect map from the old `originalbrands.nl` (Drupal) to Shopify. **Live since 2026-11-24:** 3,180 redirects in the live shop (577 product-colour rows), DNS switched the same day. Full check after launch (2026-11-24): every row answers 301 with its target as `Location`, and all 637 distinct targets answer 200. Two fixes came out of it: `/nl` (the old homepage, 2,571 clicks, listed as `/` in `gsc-clicks.json` so the generator made no row) → `/`, added by hand; `/blog/slippers` pointed at an empty tag page (below). Check slowly: the storefront answers 429 beyond about one request per second. The Search Console 404 follow-up is in SHOP-SETUP.md under Open after launch.
 
+## Search Console 404 check (2026-12-14)
+
+The Pages report lists about 255k "Not found (404)" URLs. Almost all of them are filter and sort combinations of the old Drupal listings (`/valentijn-2025-alle-merken/briko.fubu.magnum.odlo?size[0]=…`), which Google keeps recrawling. They need no redirect, and the count drops on its own. What counts is traffic: the Performance report (pages, 2026-11-25 to 2026-12-13) had 594 URLs with impressions, 436 of them old paths. Checked one by one: 273 answer 301, 160 answer 404, and the 404s together had **3 clicks** in 20 days. The rest is impressions on dead filter URLs.
+
+Added 28 redirects for the 404 paths with impressions and an obvious target: single-brand listings `/<listing>/<brand>` (`/nl/fitflop-all/fitflop`, `/al-onze-merken/odlo`, `/merken/odlo/odlo`, …) → brand collection, `/outlet-all/…` and `/solden/…` → brand or `solden`, `/nl/cart` → `/cart`, `/nl/user/login|register` → `/account/…`. Not redirected: multi-brand listings (`/matt/briko.magnum.…`), retired brands (Sidi, Magnum, UYN, Karl Kani) and old `/nl/article/<id>` URLs, each with ≤ 3 impressions.
+
+To repeat: export Performance → Pages from Search Console, keep the URLs that aren't `/collections|products|pages|blogs/…`, and check them with curl at about 1 request per second.
+
 ## How Shopify redirects behave
 
 Measured, still true:
