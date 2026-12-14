@@ -57,3 +57,5 @@ The blog `inspiratie` got `global.title_tag` "Inspiratie: tips over comfortschoe
 | `cadeaus-onder-50` | Cadeaus onder €50 | *(collection text)* |
 | `cadeaus-van-50-tot-100` | Cadeaus van €50 tot €100 | *(collection text)* |
 | `cadeaus-van-100-tot-150` | Cadeaus van €100 tot €150 | *(collection text)* |
+
+`kerstcollectie` collection text, 2026-12-14: removed the `<meta http-equiv>` tag and the `<style>` block (`a { color: #464feb }`, table borders) pasted in from Outlook; the sentence itself is unchanged. Rollback: not needed, the theme's CSS already overrode those rules.
