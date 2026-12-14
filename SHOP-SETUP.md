@@ -73,7 +73,18 @@ Changed in the theme editor only; `config/settings_data.json` is protected (CLAU
 - [ ] **Trusted Shops app:** install, connect the existing account (TSID `XEF6A9A6375D0B95B950D0A48C758ABA3`), set its shop URL to `www.originalbrands.nl`, then remove `{% render 'ob-trustbadge' %}` from `layout/theme.liquid`. Keep the placement `floating-trust-and-scroll-top` specifies.
 - [ ] **Search Console 404 report** (`sc-domain:originalbrands.nl`): check around 2026-12-08 and 2026-12-22, add a redirect for every old URL with traffic.
 - [ ] **Remove connector apps** no longer needed (Shopify CLI Connector App, ChatGPT MCP App); keep the Claude connector while agents work on the shop.
-- [ ] **Only on request:** GA4 property + custom pixel for the wishlist events; the relaunch greeting mail to customers tagged `drupal-import` (neutral salutation, expect bounces).
+- [ ] **GA4:** asked Nick on 2026-12-14 who owns the property and for Editor access (Asana task "Google Analytics: who owns the GA4 property"). After that: connect it through the Google & YouTube app with consent, plus a custom pixel for the wishlist events.
+- [ ] **Only on request:** the relaunch greeting mail to customers tagged `drupal-import` (neutral salutation, expect bounces).
+- [ ] **Technical SEO, audit 2026-12-14** (browser crawl of the sitemap: all collections, pages and articles, plus 46 products). Products are fine: one H1, canonical without the collection path, ProductGroup + BreadcrumbList JSON-LD with brand and GTIN. Filter, sort and search URLs canonicalise correctly. Still open:
+  - Homepage `<title>` is only "Original Brands" (Admin → Preferences).
+  - Homepage has two H1s: Dawn's logo H1 (`header__heading`, no text) and the spotlight hero heading.
+  - Product photos have no alt text (about 5 per product), because Akeneo media come without alt. Needs a theme fallback.
+  - Collections without meta description: dames, heren, kinderen, werkkleding, streetwear, loungewear, comfort-footwear, bestsellers; also the blog `inspiratie` (its title is only "Blog").
+  - Category collection titles are generic ("Schoenen – Original Brands"); brand collections already have SEO titles.
+  - `/pages/favorieten` and the empty `/blogs/news` are indexable and in the sitemap: hide them with `seo.hidden`.
+  - About half of the products in the sitemap are fully sold out but stay indexable. This depends on Nick's "Disable old items" task.
+  - Article `fitflops-6-redenen-…`: the title says 6 reasons, the H1 says 5.
+  - Crawl the storefront from Chrome, not curl: curl gets 429 on collections after a couple of requests.
 
 ## Open with Nick
 
