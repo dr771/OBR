@@ -18,7 +18,9 @@ not in the proposal doc (owner decision 2026-12-05: the doc for Carita shows sco
 - **First-month report for Carita:** [Original Brands – First month live](https://claude.ai/artifact/YX7ZEYsGNrgsbSVoS3X4M2)
   (Claude Doc, English, 2026-12-21): sales, the August Google drop, indexing, plan to May, offer of a monthly search
   check (no price in the doc). Gmail draft "OB first month live report" waits; the owner sends it in early January
-  after refreshing the December figures and exporting the doc to Google Docs like the first report.
+  after refreshing the December figures and exporting the doc to Google Docs like the first report. Two
+  suggestions wait in the doc for the owner (2026-12-21): the feed also feeds Google Shopping and its AI shopping
+  answers, and a monthly AI-answer check in the search-check list (see "Search & AI direction" below).
 - Origin: the owner compared OB's needs with a job ad for a "web lead" role: roadmap, customer journeys and conversion
   through data and A/B tests, technical SEO, performance, GA4/GTM tracking, consent. For OB nobody owns these yet.
 
@@ -229,6 +231,27 @@ Numbers are since launch (24.11).
 - Leave the newsletter popup alone for now: Welcome27 is on 13 of 29 orders (45%). Change it only with a test.
 - Core Web Vitals numbers: read the Performance reports in Admin; the `web_performance` ShopifyQL metric
   names were not found on two tries.
+
+## Search & AI direction (2026-12-21)
+
+Input: SEJ "20 SEO & AI Search Experts' Advice For 2027" (Shelley Walsh, Dec 2026), read against OB's own data.
+
+- **AI referrals are small; baseline.** 24.11–21.12, Shopify sessions: `utm_source=chatgpt.com` 19, against
+  Google 531 and Facebook 601 (`referrer_name`) and Shopify Email 1,272 (`utm_source`). No Perplexity, Gemini or
+  Copilot rows. ChatGPT tags its links with `utm_source`, so it shows there, not under the referrer. Re-run monthly:
+  `FROM sessions SHOW sessions GROUP BY utm_source SINCE … UNTIL today`.
+- **Order of work stays foundations first:** indexing (1,912 product pages queued), the Channable → Merchant
+  Center feed, the sold-out cleanup. AI answers follow Google's trust in a site, and the feed is where Google
+  Shopping and its AI shopping answers read price and stock from.
+- **Facts check once the feed is visible:** price, sale price, availability and GTIN must match on the PDP, in the
+  `ob-product-structured-data` JSON-LD and in the feed. The 1,129 products sold out in every size are the likely
+  mismatch.
+- **Monthly AI check** (suggested in the first-month report): the same 5 buyer prompts in ChatGPT and Google's AI
+  answers; record named yes/no, linked yes/no, facts right. Report it next to orders and Google clicks, never as a
+  KPI of its own: being cited is not being recommended.
+- **Not doing:** llms.txt, WebMCP or other agent endpoints, paid AI-visibility trackers. Measured in the article:
+  agent files got under 1% of verified crawler requests, WebMCP 0 calls in ~3,500 page loads. If agentic checkout
+  comes up, check first what Shopify offers at platform level before building anything.
 
 ## Open questions
 
