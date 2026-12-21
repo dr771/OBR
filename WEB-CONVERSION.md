@@ -45,7 +45,7 @@ regular build work and Asana requests, cancellable monthly, decided after phase 
 ## Phases
 
 1. **Measurement package**, fixed scope. Starts when Nick has created the GA4 property.
-   - Consent: connect Shopify's cookie banner (NL/BE, enabled on pre-live, see MIGRATION-PLAN.md) to Google
+   - Consent: connect Shopify's cookie banner (NL/BE, enabled on the live shop) to Google
      Consent Mode v2.
    - GA4 e-commerce: view_item_list, select_item, view_item, add_to_cart, begin_checkout, purchase, plus search
      and filter use. Verify with test orders.
@@ -73,8 +73,8 @@ regular build work and Asana requests, cancellable monthly, decided after phase 
   `add_to_wishlist`, `remove_from_wishlist`, `wishlist_variant_change`, `wishlist_add_to_cart`,
   `wishlist_view`; fields in the `wishlist-integration` spec. Nothing stores them yet. Team browsers opt out
   with `?ob_notrack=1`. Cart lines from the wishlist carry `properties[_wishlist]`, visible in orders without GA4.
-- **Launch checklist items this covers:** MIGRATION-TO-LIVE.md "Store the wishlist analytics events" and
-  "Analytics / consent banner / newsletter wired up".
+- **Shop-side items this covers:** SHOP-SETUP.md "Open after launch" (GA4) and the wishlist events under
+  "Apps and tracking".
 - The event plan is a data contract that can break silently, so it gets an OpenSpec spec when phase 1 starts
   (altitude rule in CLAUDE.md). Dashboards and report layout are not specced.
 
@@ -212,7 +212,7 @@ Numbers are since launch (24.11).
       Shop Pay / PayPal / Google Pay express buttons). **iDEAL is missing:** checkout for Nederland offers
       only Creditcard and PayPal; Belgium shows Bancontact, Creditcard, PayPal. Shopify Payments has cards +
       Apple Pay, Bancontact, Google Pay, Maestro. Matches the data: NL 22 sessions reached checkout → 6 paid
-      (27%), BE 16 → 7 (44%). Nick enables iDEAL (payments are his; NICK-PRELIVE.md §2). Nick asked Cindy
+      (27%), BE 16 → 7 (44%). iDEAL is Nick's (payments are his; SHOP-SETUP.md "Open with Nick" says Shopify Payments marks it "not eligible" for the Belgian account). Nick asked Cindy
       on 24.11 in the Asana GO LIVE task what's left for iDEAL, no reply; a data-based comment is drafted
       there (2026-12-06, not sent, the owner sends it). The "large empty
       block" on the mobile cart page was a false alarm: a full-page screenshot without scrolling leaves the

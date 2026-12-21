@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the legacy-URL redirect map (MIGRATION-TO-LIVE.md §5) from:
+// Builds the legacy-URL redirect map (SEO-REDIRECTS.md) from:
 //   drupal_url_aliases.csv          the old site's alias export
 //   redirects/legacy-pages.json     scripts/legacy-crawl.js output (article id -> Akeneo item/colour code)
 //   redirects/gsc-clicks.json       Search Console clicks per old path, for the review order
@@ -49,14 +49,18 @@ const BRANDS = [
   ['sweaty-betty', 'sweaty-betty'],
   ['swetty-betty', 'sweaty-betty'],
   ['holster', 'holster'],
-  ['sneakerlab', 'sneaker-lab'],
   ['loewenweiss', 'loewenweiss'],
   ['lowenweiss', 'loewenweiss'],
   ['l-wenweiss', 'loewenweiss'],
   ['fitflop', 'fitflop'],
-  ['hi-tec', 'hi-tec'],
   ['odlo', 'odlo'],
+  ['rh', 'rh'],
+  ['mechanix', 'mechanix'],
+  ...(SHOP === 'live' ? [['briko', 'briko']] : []),
 ];
+// Retired brands (Sneaker Lab, Hi-Tec and Magnum) fall back to /pages/merken.
+// Briko has a live collection. DEV retains the original search fallback.
+const SEARCH_BRANDS = SHOP === 'live' ? [] : ['briko'];
 // Brand x type pages that got a real collection under the old slug. See COLLECTIONS.md.
 const SUB_COLLECTIONS = new Set([
   'fitflop-slippers',
@@ -118,6 +122,8 @@ function pageTarget(alias) {
     if (/outlet|solden/.test(slug) && SUB_COLLECTIONS.has(`${brand}-outlet`)) return [`/collections/${brand}-outlet`, 'brand-outlet'];
     return [`/collections/${brand}`, 'brand'];
   }
+  const searchBrand = SEARCH_BRANDS.find((prefix) => slug === prefix || slug.startsWith(`${prefix}-`));
+  if (searchBrand) return [`/search?q=${searchBrand}`, 'brand-search'];
   if (/outlet|solden|black-friday|cyber-week|sales-/.test(slug)) return ['/collections/solden', 'sale'];
   return ['/pages/merken', 'fallback'];
 }

@@ -4,7 +4,7 @@
   predecessor (sections/ob-home-brands.liquid), removed once this had shipped
   and been live-reviewed.
 
-  A bordered 6 + 5 card grid (flex, not a fixed column count, so the short
+  A bordered card grid (flex, not a fixed column count, so the short
   last row stretches instead of leaving a dead gap), where
   each card renders ob-brand-logotype.liquid's real-logo default. Every logo
   carries its own --ob-logo-scale (optical size from its ink box - see the
@@ -12,9 +12,8 @@
   Sweaty Betty wordmark read at the same weight, exactly as in the marquee.
   The logo sits in a fixed-height slot so descriptions line up per row.
 
-  Sneaker Lab has no sourced logo and falls back to the snippet's styled
-  wordmark, whose .ob-logotype / .ob-lt-* classes live in
-  component-ob-merken.css - loaded here for that reason only.
+  The snippet uses the collection title when a sourced logo is unavailable.
+  Its .ob-logotype styles come from component-ob-merken.css.
 
   The one-line tagline under each logo comes from the brand collection's
   custom.brand_tagline metafield via ob-brand-tagline.liquid - the same value

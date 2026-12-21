@@ -91,6 +91,29 @@ if [ "$STORE" = "original-brands-mtr6tuym.myshopify.com" ]; then
     echo "$DIRTY" >&2
     exit 1
   fi
+  # One line of work: the live shop only takes main, up to date with origin, with
+  # no other remote branch left unmerged. A push from a branch the other machine
+  # never saw reverts its work on live (2026-12, product-variant-picker.liquid).
+  BRANCH=$(git rev-parse --abbrev-ref HEAD)
+  if [ "$BRANCH" != "main" ]; then
+    echo "ABORTED: live pushes come from main only (current: $BRANCH). Merge into main first." >&2
+    exit 1
+  fi
+  if ! git fetch -q origin; then
+    echo "ABORTED: git fetch failed; can't check that main is current." >&2
+    exit 1
+  fi
+  if ! git merge-base --is-ancestor origin/main HEAD; then
+    echo "ABORTED: origin/main has commits this checkout lacks. git pull first." >&2
+    exit 1
+  fi
+  UNMERGED=$(git branch -r --no-merged HEAD | grep -v -e ' -> ' -e 'origin/HEAD' || true)
+  if [ -n "$UNMERGED" ]; then
+    echo "ABORTED: remote branches not merged into main (work the other machine can't see):" >&2
+    echo "$UNMERGED" >&2
+    echo "Merge them into main (or delete them if obsolete), then re-run." >&2
+    exit 1
+  fi
 fi
 
 PULL_ARGS=()

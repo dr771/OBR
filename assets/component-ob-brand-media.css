@@ -10,10 +10,10 @@
   Hook (snippets/card-product.liquid, every card surface — collection, search,
   related, featured, collage, complementary):
 
-      <product-component data-brand="Hi-Tec">
-        <div class="card-wrapper … ob-brand ob-brand--hi-tec">
+      <product-component data-brand="Holster">
+        <div class="card-wrapper … ob-brand ob-brand--holster">
 
-  The class is `vendor | handleize`, so "Hi-Tec" → `ob-brand--hi-tec`,
+  The class is `vendor | handleize`, so "Holster" → `ob-brand--holster`,
   "Sweaty Betty" → `ob-brand--sweaty-betty`. A product with no vendor gets
   neither class nor attribute and keeps Dawn's stock rendering.
 
@@ -93,14 +93,7 @@
 */
 
 @media screen and (min-width: 990px) {
-  /* Hi-Tec packshots run edge-to-edge; the shoe reads as cramped next to the
-     other brands without a uniform inset. 6% ≈ the approved 18px on a ~300px
-     desktop tile, and ≈3px on that card's colour chips. */
-  .ob-brand--hi-tec {
-    --ob-card-media-pad: 6%;
-  }
-
-  /* Holster needs the same correction as Hi-Tec, less of it (≈10px on the tile). */
+  /* Holster packshots need a small inset (about 10px on a desktop tile). */
   .ob-brand--holster {
     --ob-card-media-pad: 3.3%;
   }

@@ -92,14 +92,6 @@
             "description": "Hoogwaardige sportkleding en accessoires"
           }
         },
-        "sneaker_lab": {
-          "type": "brand",
-          "settings": {
-            "collection": "sneaker-lab",
-            "eyebrow": "Sneakerverzorging",
-            "description": "Afbreekbare reinigers uit Kaapstad."
-          }
-        },
         "sweaty_betty": {
           "type": "brand",
           "settings": {
@@ -129,7 +121,6 @@
         "odlo",
         "pas_de_monaco",
         "brand_q9cewb",
-        "sneaker_lab",
         "sweaty_betty"
       ],
       "settings": {

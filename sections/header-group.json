@@ -26,7 +26,7 @@
         "announcement_hiGFec": {
           "type": "announcement",
           "settings": {
-            "text": "Voor 12u besteld, morgen in huis",
+            "text": "Voor 12u besteld, vandaag verzonden",
             "link": "",
             "icon": "clock",
             "campaign": ""
@@ -93,6 +93,7 @@
         "announcement_winter_loewenweiss",
         "announcement_odlo_skiset"
       ],
+      "disabled": true,
       "name": "Acties Announcement bar",
       "settings": {
         "auto_rotate": false,
@@ -102,8 +103,7 @@
         "show_social": false,
         "enable_country_selector": false,
         "enable_language_selector": false
-      },
-      "disabled": true
+      }
     },
     "header": {
       "type": "header",

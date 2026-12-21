@@ -9,6 +9,23 @@
  */
 {
   "sections": {
+    "ob_spotlight_hero_CJzHnR": {
+      "type": "ob-spotlight-hero",
+      "name": "OB Hero: kerstgifting",
+      "settings": {
+        "layout": "christmas",
+        "eyebrow": "Kerstgifting",
+        "heading": "Cadeaus die elke dag",
+        "heading_accent": "goed doen.",
+        "text": "Van comfortabele slippers tot premium winteressentials. Ontdek cadeaus van topmerken die ook na de feestdagen een favoriet blijven.",
+        "button_label": "Shop kerstcadeaus",
+        "button_link": "https://www.originalbrands.nl/collections/kerstcollectie",
+        "image_position_x": 50,
+        "image_position_y": 50,
+        "overlay": 100,
+        "panel_color": "#0D80C4"
+      }
+    },
     "bf_hero": {
       "type": "ob-bf-hero",
       "disabled": true,
@@ -35,6 +52,7 @@
       "type": "ob-spotlight-hero",
       "disabled": true,
       "settings": {
+        "layout": "spotlight",
         "eyebrow": "Merk in de spotlight: FitFlop",
         "heading": "Comfort die de hele dag",
         "heading_accent": "meegaat.",
@@ -66,6 +84,7 @@
     },
     "hero": {
       "type": "ob-home-hero",
+      "disabled": true,
       "settings": {
         "eyebrow_badge": "Topmerken · slim gekozen",
         "heading_prefix": "Het juiste",
@@ -92,6 +111,13 @@
     "brand_marquee": {
       "type": "ob-home-brand-marquee",
       "blocks": {
+        "briko": {
+          "type": "brand",
+          "settings": {
+            "collection": "briko",
+            "brand_handle": ""
+          }
+        },
         "fitflop": {
           "type": "brand",
           "settings": {
@@ -166,13 +192,6 @@
           "type": "brand",
           "settings": {
             "collection": "sweaty-betty",
-            "brand_handle": ""
-          }
-        },
-        "briko": {
-          "type": "brand",
-          "settings": {
-            "collection": "briko",
             "brand_handle": ""
           }
         }
@@ -448,6 +467,7 @@
     }
   },
   "order": [
+    "ob_spotlight_hero_CJzHnR",
     "bf_hero",
     "spotlight_hero",
     "brand_hero",
