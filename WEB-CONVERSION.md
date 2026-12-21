@@ -13,7 +13,12 @@ not in the proposal doc (owner decision 2026-12-05: the doc for Carita shows sco
 - **Status (2026-12-05):** drafted, not yet sent to Carita. Update this line when it is sent, agreed or changed.
 - **Go-live report for Carita:** [Original Brands – Two weeks live](https://claude.ai/artifact/TTKugJ6HRRaJJtifRCjup8)
   (Claude Doc, English, 2026-12-06): results, work done, the two OB actions (iDEAL, abandoned-checkout email),
-  next steps. Not yet sent. The proposal itself waits (owner, 2026-12-06: much later, if at all).
+  next steps. Sent 2026-12-07 as a Google Docs export. The proposal itself waits (owner, 2026-12-06: much later, if
+  at all).
+- **First-month report for Carita:** [Original Brands – First month live](https://claude.ai/artifact/YX7ZEYsGNrgsbSVoS3X4M2)
+  (Claude Doc, English, 2026-12-21): sales, the August Google drop, indexing, plan to May, offer of a monthly search
+  check (no price in the doc). Gmail draft "OB first month live report" waits; the owner sends it in early January
+  after refreshing the December figures and exporting the doc to Google Docs like the first report.
 - Origin: the owner compared OB's needs with a job ad for a "web lead" role: roadmap, customer journeys and conversion
   through data and A/B tests, technical SEO, performance, GA4/GTM tracking, consent. For OB nobody owns these yet.
 
@@ -230,12 +235,13 @@ Numbers are since launch (24.11).
 - [ ] Any custom pixel on the live shop? The Google app is not installed (2026-12-05); check Settings →
       Customer events before building.
 - [ ] Who at OB is the marketing contact for monthly priorities and the report?
-- [ ] **Who runs Google for OB: Channable, Merchant Center, Ads?** Channable is installed on the live shop (it
-      reads through the API, no sales channel); the shop's channels are only Online Store, Shop and POS, and
-      Search Console has no associated services (2026-12-21). For Holster a third party runs Google. If nobody
-      feeds OB into Merchant Center, offer to connect it ourselves (Google & YouTube app on OB's own Google
-      account: free Shopping listings, product feed, GA4, Consent Mode v2). The feed is also the strongest lever
-      for the 1,912 product pages Google has found but not indexed. Paid campaigns stay with whoever runs Ads.
+- [ ] **Does Nick's Channable feed OB into Google Merchant Center, with the new URLs?** Channable is installed on
+      the live shop and run by Nick (owner, 2026-12-21); it reads through the API, no sales channel, and Search
+      Console has no associated services. So no Google & YouTube app in parallel (double feeds). Asked Nick
+      whether it feeds Merchant Center, whether the links are the new Shopify URLs, which products are
+      disapproved, and for read access (Gmail draft "OB: Channable feed to Google", 2026-12-21). The feed is the
+      strongest lever for the 1,912 product pages Google has found but not indexed. For Holster a third party
+      runs Google; paid campaigns stay with whoever runs Ads.
 - [x] Search Console access for the live domain: yes, domain property `sc-domain:originalbrands.nl` (2026-12-06).
 - [ ] Is traffic high enough for real A/B tests? Decide after the baseline phase.
 - [ ] Does Shopify Analytics drop sessions of visitors who decline the cookie banner? Half the orders are
