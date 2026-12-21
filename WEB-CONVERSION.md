@@ -111,12 +111,12 @@ Data traps found:
 
 Numbers are since launch (24.11).
 
-- [ ] **Abandoned-checkout email.** 30 abandoned checkouts vs 29 orders, and Shopify Messaging had no
-      "Recover abandoned checkout" automation (only abandoned cart: 13 sent, 0 orders; thank-you email
-      inactive). **Prepared 2026-12-06, inactive:** Messaging → Automations → "Afgebroken checkout herstellen"
-      (flow `84026655057`), email "Rond je bestelling af", Dutch, branded, 10 h after the abandoned checkout.
-      Marketing only reviews the text and clicks "Turn on automation". Asana task for Cindy + Melissa
-      (2026-12-06): `app.asana.com/1/1119997236281324/project/1216851099755483/task/1221223690660949`.
+- [x] **Abandoned-checkout email: live since 2026-12-07.** Built 2026-12-06 (flow `84026655057`, "Afgebroken
+      checkout herstellen", 10 h after the abandoned checkout); Cindy personalised subject and opening (first name,
+      cart emoji) and switched on both the checkout and the cart automation on 2026-12-07 (Asana task
+      `1221223690660949`). Both end in "Send marketing email", so they only reach shoppers who ticked marketing
+      consent (Holster GOTCHAS.md, same setup): low "sent" counts are expected. Next: compare sent and recovered
+      orders in the monthly report.
 - [x] **Search synonyms: not needed (2026-12-06).** Search & Discovery has retired synonyms ("Shopify Search
       now matches common synonyms on its own"; only product boosts remain). Tested on the storefront: fiflop
       266, fitflops 283, fit flop 273, laarsjes 27, fitflop pantoffel 276 (slippers first), sloffen 38 results.
