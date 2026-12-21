@@ -230,6 +230,12 @@ Numbers are since launch (24.11).
 - [ ] Any custom pixel on the live shop? The Google app is not installed (2026-12-05); check Settings →
       Customer events before building.
 - [ ] Who at OB is the marketing contact for monthly priorities and the report?
+- [ ] **Who runs Google for OB: Channable, Merchant Center, Ads?** Channable is installed on the live shop (it
+      reads through the API, no sales channel); the shop's channels are only Online Store, Shop and POS, and
+      Search Console has no associated services (2026-12-21). For Holster a third party runs Google. If nobody
+      feeds OB into Merchant Center, offer to connect it ourselves (Google & YouTube app on OB's own Google
+      account: free Shopping listings, product feed, GA4, Consent Mode v2). The feed is also the strongest lever
+      for the 1,912 product pages Google has found but not indexed. Paid campaigns stay with whoever runs Ads.
 - [x] Search Console access for the live domain: yes, domain property `sc-domain:originalbrands.nl` (2026-12-06).
 - [ ] Is traffic high enough for real A/B tests? Decide after the baseline phase.
 - [ ] Does Shopify Analytics drop sessions of visitors who decline the cookie banner? Half the orders are
