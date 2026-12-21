@@ -154,8 +154,39 @@ Numbers are since launch (24.11).
         Not sold (0 products) but searched: Hi-Tec 1.5k, Magnum 829, Sidi 711 impressions. The "Outdoor &
         Werk" collection named Hi-Tec and Magnum and linked `/collections/hi-tec`: rewritten 2026-12-06 for
         what it holds (58 Mechanix gloves), description + `bottom_description` + SEO. Briko: done, see below.
-      - Check in ~2 weeks: CTR of the 18 collections in GSC (baseline: Mechanix 1% at position 7.1).
-      - Follow-up: full GSC review once the indexing report reflects the new site (2–4 weeks).
+      - Check in ~2 weeks: CTR of the 18 collections in GSC. Done 2026-12-21, see the review below.
+      - Follow-up: full GSC review once the indexing report reflects the new site. Done 2026-12-21, below.
+- [x] **Search Console review (2026-12-21).** Data: performance 25.11–20.12, indexing report of 18.12, crawl
+      stats of 19.12.
+      - **The organic drop happened before the migration, most likely an algorithmic demotion.** Clicks per
+        day: May–Jul 2026 125–145, Aug 78, Sep 21, Oct 17, Nov 16, Dec 14. On the old Drupal site the decline
+        began on 17–18 Aug, and on **25 Aug** `/nl/fitflop-slippers` fell overnight from position ~6 to ~21
+        (impressions 750 → 109 a day; Aug 1–17 vs Sep 1–17: 23.3k → 1.4k). `/nl/fitflop-dames` went 8.1k → 12,
+        "fitflop slippers dames" 1,748 → 5. No other URL of ours took the queries over: the whole site moved
+        down. Seasonality explains only part (2025: Aug 83 → Sep 62 clicks/day). The timing matches Google's
+        **August 2026 spam update** (rolled out 18–21 Aug); Manual actions: none. The old site was built by
+        another agency, so Nick cannot say what changed; the likely trigger is the old site itself (millions of
+        thin facet URLs: 4.6M "crawled, not indexed"). Since launch the level is flat (415 clicks / 32.7k
+        impressions in 26 days; same window 2025: 1,340 / 95.9k). The migration did not cause the loss, but a
+        site-wide demotion can stay with the domain until Google re-evaluates it, which takes months.
+      - **Most of the new site is not indexed yet.** Sitemap: 227 indexed, 1,912 "Discovered – currently not
+        indexed" (in the 1,000-row export: 985 products, 12 collections), 3 crawled-not-indexed, 1 noindex
+        (`/collections/frontpage`, now a redirect). The queue shrinks slowly (1,959 on 7.12 → 1,912 on 15.12).
+        Crawl volume fell from 10–30k/day (old site) to ~1.1–2.5k/day after launch, and much of it goes to
+        `?variant=`, `section_id` and old Drupal facet URLs that now land on Shopify with their query strings
+        (`/collections/fitflop-dames?color%5B0%5D=goud&…`, 200 + canonical). Not indexed among collections:
+        `slippers`, `dames`, `laarzen`, `ballerinas`, `comfort-footwear`, `truien`, `fashion-lifestyle`,
+        `kerstcollectie`, the gift collections. `briko` is indexed. "Request indexing" for
+        `/collections/slippers` was tried from the UI on 2026-12-21; the dialog closed without confirmation.
+      - Collections since launch (clicks / impressions / CTR / position): fitflop 15 / 3,072 / 0.5% / 9.0,
+        fitflop-slippers 4 / 3,180 / 0.13% / 10.2, juicy-couture 8 / 2,009 / 0.4% / 13.8, fitflop-pantoffels
+        17 / 1,216 / 1.4% / 9.7, fitflop-outlet 10 / 1,029 / 1.0% / 9.9, mechanix 5 / 343 / 1.5% / 8.4 (query
+        "mechanix handschoenen" now position 4.9, baseline 7.1). Positions ~9–14 explain the low CTR: page two
+        of Google gets almost no clicks, titles are not the lever there.
+      - Old URLs still collect impressions and redirect: `/nl/mechanix` 1,203, `/nl/sweaty-betty-all` 942,
+        `/nl/sanita` 671, `/nl/cr7` 655. 404 recheck (470 old paths with impressions since launch): 327 answer
+        301, 140 answer 404 with 2 clicks and 192 impressions in total, all multi-brand facets, retired brands
+        and `/nl/article/<id>`. No new redirects needed.
 - [x] **Briko collection (2026-12-06).** Smart collection `briko` (`701265248593`): vendor Briko + in stock,
       29 products, SEO title/description, `breadcrumb_rank` 40, tagline "Sportbrillen & helmen", published to
       the Online Store. The 26 `/briko*` redirects (`/briko`, `/briko-fietshelmen`, `/merken/briko`,
@@ -169,8 +200,10 @@ Numbers are since launch (24.11).
       vendor Briko. Side find: the FAQ (`veelgestelde-vragen`, Betalen) lists iDEAL, which checkout lacks.
 - [ ] **Catch-all redirects:** review the 354 redirects to `/pages/merken` (likely soft 404s for Google). See
       SEO-REDIRECTS.md.
-- [ ] **Search Console API for reporting.** Not now: with the dashboard in phase 1. Create a service account
-      and add it as a user on the property `sc-domain:originalbrands.nl`. Then fetch performance data (pages,
+- [ ] **Search Console API for reporting.** Wanted now (owner, 2026-12-21): UI exports cost an agent many
+      steps per report. Create a service account and have **Nick** add it as a user on the property
+      `sc-domain:originalbrands.nl`: our account is not an owner and cannot add users. Read it with a small
+      script in this repo rather than a community MCP server, so no third-party code holds the key. Then fetch performance data (pages,
       queries, position) via `searchanalytics.query`, and read Sitemaps and URL Inspection read-only. This
       becomes the GSC source for the dashboard and the monthly report, as ShopifyQL is for Shopify. "Request
       indexing" stays manual in the GSC UI (~10 a day): the Google Indexing API is only allowed for job
