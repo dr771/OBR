@@ -239,7 +239,7 @@ Numbers are since launch (24.11).
       the live shop and run by Nick (owner, 2026-12-21); it reads through the API, no sales channel, and Search
       Console has no associated services. So no Google & YouTube app in parallel (double feeds). Asked Nick
       whether it feeds Merchant Center, whether the links are the new Shopify URLs, which products are
-      disapproved, and for read access (Gmail draft "OB: Channable feed to Google", 2026-12-21). The feed is the
+      disapproved, and for read access (Asana task 1221726021162515, 2026-12-21). The feed is the
       strongest lever for the 1,912 product pages Google has found but not indexed. For Holster a third party
       runs Google; paid campaigns stay with whoever runs Ads.
 - [x] Search Console access for the live domain: yes, domain property `sc-domain:originalbrands.nl` (2026-12-06).
