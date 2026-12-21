@@ -1,3 +1,8 @@
+=== 2027-01-04: send Carita the first-month report (calendar reminder set)
+Gmail draft "OB first month live report": refresh the December sales in the Claude Doc, export it to Google Docs,
+paste the link, send. Details: WEB-CONVERSION.md, "First-month report for Carita".
+============
+
 seems to work: click on search if scrolled! - saw in bravo tough
 
 
