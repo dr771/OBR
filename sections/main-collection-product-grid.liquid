@@ -220,16 +220,23 @@
                   {%- comment -%}
                     Crawlers follow only <a href>, so the plain listing links its next page; ob-plp.js still
                     appends in place. Filtered/sorted states keep a button so no facet URLs are offered to crawlers.
+                    The in-stock filter that theme.liquid forces on every collection (plp-hide-sold-out) is not
+                    a shopper's choice: it still gets the link, and the href leaves it out.
                   {%- endcomment -%}
+                  {%- capture ob_in_stock_only -%}{%- render 'ob-in-stock-only', results: collection -%}{%- endcapture -%}
                   {%- liquid
+                    assign chosen_state = paginate.next.url
+                    if ob_in_stock_only contains 'true'
+                      assign chosen_state = chosen_state | remove: 'filter.v.availability=1'
+                    endif
                     assign link_next_page = true
-                    if current_tags or paginate.next.url contains 'filter.' or paginate.next.url contains 'sort_by='
+                    if current_tags or chosen_state contains 'filter.' or chosen_state contains 'sort_by='
                       assign link_next_page = false
                     endif
                   -%}
                   {%- if link_next_page -%}
                     <a
-                      href="{{ paginate.next.url | escape }}"
+                      href="{{ collection.url }}?page={{ paginate.current_page | plus: 1 }}"
                       class="button button--secondary ob-load-more__button"
                       data-ob-load-more
                       data-ob-next-url="{{ paginate.next.url | escape }}"
