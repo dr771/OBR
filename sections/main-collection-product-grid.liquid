@@ -217,15 +217,37 @@
                   <p class="ob-load-more__count caption-large">
                     {{ products_shown }} van {{ paginate.items }} producten bekeken
                   </p>
-                  <button
-                    type="button"
-                    class="button button--secondary ob-load-more__button"
-                    data-ob-load-more
-                    data-ob-next-url="{{ paginate.next.url | escape }}"
-                    data-ob-section-id="{{ section.id }}"
-                  >
-                    Meer producten laden
-                  </button>
+                  {%- comment -%}
+                    Crawlers follow only <a href>, so the plain listing links its next page; ob-plp.js still
+                    appends in place. Filtered/sorted states keep a button so no facet URLs are offered to crawlers.
+                  {%- endcomment -%}
+                  {%- liquid
+                    assign link_next_page = true
+                    if current_tags or paginate.next.url contains 'filter.' or paginate.next.url contains 'sort_by='
+                      assign link_next_page = false
+                    endif
+                  -%}
+                  {%- if link_next_page -%}
+                    <a
+                      href="{{ paginate.next.url | escape }}"
+                      class="button button--secondary ob-load-more__button"
+                      data-ob-load-more
+                      data-ob-next-url="{{ paginate.next.url | escape }}"
+                      data-ob-section-id="{{ section.id }}"
+                    >
+                      Meer producten laden
+                    </a>
+                  {%- else -%}
+                    <button
+                      type="button"
+                      class="button button--secondary ob-load-more__button"
+                      data-ob-load-more
+                      data-ob-next-url="{{ paginate.next.url | escape }}"
+                      data-ob-section-id="{{ section.id }}"
+                    >
+                      Meer producten laden
+                    </button>
+                  {%- endif -%}
                 </div>
               {%- endif -%}
             </div>

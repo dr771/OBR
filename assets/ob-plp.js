@@ -103,13 +103,16 @@
     return null;
   };
 
+  // The control is a link or a button; `disabled` does nothing on a link, so both use ARIA state.
+  const isBusy = (control) => control.getAttribute('aria-busy') === 'true';
+
   const setBusy = (button) => {
     const originalLabel = button.textContent;
-    button.disabled = true;
+    button.setAttribute('aria-disabled', 'true');
     button.setAttribute('aria-busy', 'true');
     button.textContent = 'Laden…';
     return () => {
-      button.disabled = false;
+      button.removeAttribute('aria-disabled');
       button.removeAttribute('aria-busy');
       button.textContent = originalLabel;
     };
@@ -118,7 +121,7 @@
   const loadMore = async (button) => {
     const nextUrl = button.dataset.obNextUrl;
     const sectionId = button.dataset.obSectionId;
-    if (!nextUrl || !sectionId || button.disabled) return;
+    if (!nextUrl || !sectionId || isBusy(button)) return;
 
     const reset = setBusy(button);
     try {
@@ -159,6 +162,9 @@
   document.addEventListener('click', (event) => {
     const button = event.target.closest(SELECTOR);
     if (!button) return;
+    // Let the browser open the link in a new tab or window when asked to.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     loadMore(button);
   });
 
