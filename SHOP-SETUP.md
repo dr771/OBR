@@ -61,6 +61,10 @@ Changed in the theme editor only; `config/settings_data.json` is protected (CLAU
 - Checkout editor: accent `#0D80C4`, order summary `#F1F5F9` (the API needs Plus).
 - New customer accounts: imported Drupal customers sign in with an emailed code.
 - Domain at Combell: apex `A 23.227.38.65`, `www CNAME shops.myshopify.com`, **www is primary**. Mail stays Microsoft 365 (MX, SPF, DMARC `p=quarantine`); Shopify's DKIM CNAMEs are in place. Registration expires 06/01/2027.
+- **Withdrawal button** (NL law since June 2026): footer menu `footer-klantenservice` has "Koop ongedaan maken" → `/account/orders`; Return and Cancel are on in Customer accounts. The returns page (`verzending-en-retour`, Herroepingsrecht) and the refund policy describe it. Removing the link restarts the legal exposure (withdrawal period grows by 12 months).
+- **Return rules** (Settings → Policies → Default rules): 30 days, flat return shipping €5.95, weekends extension on, restocking 0%. Apply to orders placed after 2026-12-23. Keep in step with the returns page.
+- **EU legal guarantee notice** (required from 2026-09-27): page `wettelijke-garantie` (official Commission image, Files `ob-eu-wettelijke-garantie-nl.png`, never crop or recolour), linked from the "Bezorging & retour" tab in `templates/product.json`, and shown in the Order confirmation email.
+- **Customer emails:** logo `Logo_Original_Brands_-_mailings_1.jpg` (width 180) and accent `#0D80C4` (Settings → Notifications → Customize email templates). Two templates carry our code, so keep it when reverting or updating them: *Order confirmation* (guarantee line and notice image above the footer contact line) and *Request received* (`Ontvangen op {{ "now" | date: "%d-%m-%Y om %H:%M" }}.`: the law wants date and time of the withdrawal in the confirmation).
 
 ## Apps and tracking
 
