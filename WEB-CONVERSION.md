@@ -194,6 +194,15 @@ Numbers are since launch (24.11).
         `/nl/sanita` 671, `/nl/cr7` 655. 404 recheck (470 old paths with impressions since launch): 327 answer
         301, 140 answer 404 with 2 clicks and 192 impressions in total, all multi-brand facets, retired brands
         and `/nl/article/<id>`. No new redirects needed.
+- [x] **Load more is a crawlable link (2026-12-23).** The control was a `<button>`, so Google had no link path to
+      collection pages 2 and up. Unfiltered collections now link `?page=N`; filtered and sorted ones keep the
+      button so no facet URLs are offered (`plp-grid-config`). Effect to look for: fewer "Discovered – currently
+      not indexed" products in the next review.
+- [ ] **Check how Google handles the in-stock redirect.** `theme.liquid` sends every collection by JavaScript to
+      `?filter.v.availability=1` (`plp-hide-sold-out`), while that page's canonical points back to the plain URL.
+      Google follows JavaScript redirects, so these are conflicting signals. Collections such as `fitflop` rank
+      anyway, so harm is not shown. Inspect one indexed and one unindexed collection (`slippers`) in Search
+      Console (Google-selected canonical, live test) before changing anything.
 - [x] **Briko collection (2026-12-06).** Smart collection `briko` (`701265248593`): vendor Briko + in stock,
       29 products, SEO title/description, `breadcrumb_rank` 40, tagline "Sportbrillen & helmen", published to
       the Online Store. The 26 `/briko*` redirects (`/briko`, `/briko-fietshelmen`, `/merken/briko`,

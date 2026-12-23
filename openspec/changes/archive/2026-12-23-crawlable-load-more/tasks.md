@@ -7,4 +7,4 @@
 
 - [x] 2.1 Theme check on the touched section
 - [x] 2.2 DEV: markup in each state, append, repeat click, modified click, back restore, appearance
-- [ ] 2.3 Live: served HTML and click-through
+- [x] 2.3 Live: served HTML and click-through
