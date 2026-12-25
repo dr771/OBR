@@ -28,7 +28,9 @@ Non-obvious traps and working techniques for this repo, shared by Claude Code an
 - `hide_variants` can render the gallery count as `-Infinity` with duplicate `variant_images`; the per-colour media filter owns `media_count`, so keep that setting off.
 - Dawn's `swatch-input__input` isn't visually hidden globally; custom facet swatches must position the native input over the chip at zero opacity on every surface, including the mobile drawer fallback.
 - Dawn excludes the facet row that triggered an AJAX change from its `innerHTML` replacement; derive selected styling from the input's live `:checked`, not a server-rendered `.active`.
-- `enable_customer_avatar` only switches between avatar and generic icon; hiding account access needs a separate gated header setting.
+- `enable_customer_avatar` only switches the avatar in the mobile menu's account link; `show_account_icon` hides the header icon.
+- The header account popover is Shopify's `<shopify-account>`. Its link labels are the item titles of the Admin menu `customer-account-main-menu`, not theme translations. Injected into a page by script it shows English texts, because the served page then lacks its data. Signing in by email continues on shopify.com for the code.
+- `<shopify-account>` and the back/forward cache: an unopened popover does not block it (DEV, 2026-12-25). After opening it Chrome reloaded the listing on Back; `ob-plp.js` restores loaded pages and scroll then.
 - `CartDrawer.renderContents()` doesn't update the outer `cart-drawer.is-empty`; custom AJAX adds from an empty drawer must toggle it from `parsedState.item_count`.
 - The cart drawer's markup is in every page's DOM, including `/cart`, and shares class names with it (`cart__empty-text`, `cart__login-title`, `cart__login-paragraph`). Scope verification queries to `main …` or `.cart-drawer …`.
 - Touch keeps `:hover` on a tapped chip. Suppress hover-only tooltips and rings under `@media (hover: none)` and keep `:focus-visible` for keyboards.

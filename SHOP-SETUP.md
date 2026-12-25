@@ -60,6 +60,7 @@ Changed in the theme editor only; `config/settings_data.json` is protected (CLAU
 - The PDP/cart tax caption shows only for country DE (PAngV). Check it once when a DE market goes live.
 - Checkout editor: accent `#0D80C4`, order summary `#F1F5F9` (the API needs Plus).
 - New customer accounts: imported Drupal customers sign in with an emailed code.
+- **Account menu** `customer-account-main-menu`: Bestellingen, Profiel, Retourneren (→ page `verzending-en-retour`). It feeds the header account popover and the account pages; keep the handle, the theme refers to it.
 - Domain at Combell: apex `A 23.227.38.65`, `www CNAME shops.myshopify.com`, **www is primary**. Mail stays Microsoft 365 (MX, SPF, DMARC `p=quarantine`); Shopify's DKIM CNAMEs are in place. Registration expires 06/01/2027.
 - **Withdrawal button** (NL law since June 2026): footer menu `footer-klantenservice` has "Koop ongedaan maken" → `/account/orders`; Return and Cancel are on in Customer accounts. The returns page (`verzending-en-retour`, Herroepingsrecht) and the refund policy describe it. Removing the link restarts the legal exposure (withdrawal period grows by 12 months).
 - **Return rules** (Settings → Policies → Default rules): 30 days, flat return shipping €5.95, weekends extension on, restocking 0%. Apply to orders placed after 2026-12-23. Keep in step with the returns page.

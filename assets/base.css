@@ -2593,8 +2593,29 @@ input[type='checkbox'] {
   background: rgba(var(--color-foreground), 0.5);
 }
 
-.header__icon--account shop-user-avatar {
-  --shop-avatar-size: 2.8rem;
+/* OB: Shopify's account popover (sections/header.liquid). Inter for the heading too: dense UI. */
+shopify-account.header__icon {
+  --shopify-account-font-heading: var(--font-body-family);
+  --shopify-account-font-heading-weight: 600;
+  --shopify-account-font-body: var(--font-body-family);
+  --shopify-account-font-body-weight: var(--font-body-weight);
+  --shopify-account-radius-base: 0.8rem;
+  --shopify-account-radius-button: 0.8rem;
+  --shopify-account-radius-button-small: 0.8rem;
+  --shopify-account-radius-input: 0.8rem;
+  --shopify-account-color-background: rgb(var(--color-background));
+  --shopify-account-color-text: rgb(var(--color-foreground));
+  --shopify-account-color-accent: rgb(var(--color-button));
+  --shopify-account-color-accent-text: rgb(var(--color-button-text));
+  --shopify-account-signed-in-avatar-size: 2.8rem;
+  --shopify-account-dialog-position-top: var(--account-dialog-top, var(--header-height, 0px));
+}
+
+/* Keeps the icon's box until Shopify's script has defined the element. */
+shopify-account.header__icon:not(:defined) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 details .header__icon-close {
