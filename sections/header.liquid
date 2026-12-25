@@ -455,6 +455,9 @@
             <span class="header__icon" aria-hidden="true">
               <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
             </span>
+            <span class="ob-account__badge" aria-hidden="true">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 5.2 4.3 7.1 7.7 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
           {%- endif -%}
           <shopify-account
             menu="customer-account-main-menu"
@@ -828,7 +831,7 @@
       "id": "enable_customer_avatar",
       "default": true,
       "label": "Show customer avatar in the mobile menu",
-      "info": "The header icon stays the same for signed-in customers."
+      "info": "The header icon shows a small check mark for signed-in customers."
     },
     {
       "type": "header",
