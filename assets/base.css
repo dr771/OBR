@@ -2611,7 +2611,8 @@ shopify-account.header__icon {
 }
 
 /* Signed in: the theme's icon shows, the component above it is only the click target. Its popover is a modal
-   dialog in the top layer, so the opacity does not reach it. */
+   dialog in the top layer, so the opacity does not reach it. Not 0: the component closes its popover right away
+   when it finds itself at opacity 0. */
 .ob-account {
   position: relative;
   display: flex;
@@ -2621,10 +2622,10 @@ shopify-account.header__icon {
   position: absolute;
   inset: 0;
   width: 100%;
-  opacity: 0;
+  opacity: 0.01;
 }
 
-.ob-account--signed-in:has(> shopify-account:focus-visible) {
+.ob-account--signed-in.ob-account--focus-visible {
   outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
   outline-offset: -0.2rem;
 }

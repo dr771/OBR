@@ -633,6 +633,13 @@
     true
   );
 
+  // Signed in, the account button is transparent, and :focus-visible does not reach out of its shadow root.
+  const obAccount = document.querySelector('.ob-account--signed-in');
+  obAccount?.addEventListener('focusin', (event) => {
+    obAccount.classList.toggle('ob-account--focus-visible', event.composedPath()[0].matches(':focus-visible'));
+  });
+  obAccount?.addEventListener('focusout', () => obAccount.classList.remove('ob-account--focus-visible'));
+
   customElements.define('sticky-header', StickyHeader);
 {% endjavascript %}
 
