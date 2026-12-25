@@ -13,6 +13,7 @@
 - **Port only Dawn 16's account part.** The header is heavily customized, so taking over the whole section would cost more than it brings.
 - **Fixed menu handle, no theme setting.** The team edits the menu in the Admin; a second place to choose a menu adds nothing.
 - **`show_account_icon` stays** and keeps gating the icon.
+- **Signed in, the theme's own icon covers the component's avatar.** The filled circle and its Shop ring clash with the line icons, and the ring can't be restyled. The component stays the click target.
 - **The popover is anchored to the button** when it opens, because the announcement bar and the sticky header change the button's position.
 
 ## Risks / Trade-offs

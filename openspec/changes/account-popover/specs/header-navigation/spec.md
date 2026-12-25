@@ -17,7 +17,7 @@ The header SHALL provide a merchant setting that controls whether its inline cus
 
 #### Scenario: Signed-in customer activates the account icon
 - **WHEN** a signed-in customer activates the inline account icon
-- **THEN** the popover shows the account menu's links without sign-in options
+- **THEN** the popover shows the account menu's links without sign-in options, and the icon itself is the same as for a signed-out shopper
 
 #### Scenario: Drawer preserves account access
 - **WHEN** the customer-account icon setting is disabled at a viewport narrower than 990px

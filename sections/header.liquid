@@ -447,14 +447,23 @@
         {%- comment -%}
           Shopify's own account popover (as in Dawn 16): sign-in, orders and profile. Shopify renders and updates it.
           Its links are the menu "Customer account main menu" in the Admin.
+          Signed in, it would show a filled circle with the customer's initial that can't be restyled enough, so the
+          theme's own icon is drawn instead and the component lies over it, transparent (base.css, .ob-account).
         {%- endcomment -%}
-        <shopify-account
-          menu="customer-account-main-menu"
-          class="header__icon header__icon--account link focus-inset"
-        >
-          <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-          <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
-        </shopify-account>
+        <div class="ob-account{% if customer %} ob-account--signed-in{% endif %}">
+          {%- if customer -%}
+            <span class="header__icon" aria-hidden="true">
+              <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+            </span>
+          {%- endif -%}
+          <shopify-account
+            menu="customer-account-main-menu"
+            class="header__icon header__icon--account link focus-inset"
+          >
+            <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+            <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
+          </shopify-account>
+        </div>
       {%- endif -%}
 
       <a
@@ -812,7 +821,7 @@
       "id": "enable_customer_avatar",
       "default": true,
       "label": "Show customer avatar in the mobile menu",
-      "info": "The header icon always shows the initial of a signed-in customer."
+      "info": "The header icon stays the same for signed-in customers."
     },
     {
       "type": "header",

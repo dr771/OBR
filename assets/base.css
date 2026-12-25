@@ -2607,10 +2607,26 @@ shopify-account.header__icon {
   --shopify-account-color-text: rgb(var(--color-foreground));
   --shopify-account-color-accent: rgb(var(--color-button));
   --shopify-account-color-accent-text: rgb(var(--color-button-text));
-  --shopify-account-signed-in-avatar-size: 2.8rem;
-  --shopify-account-signed-in-avatar-color-background: var(--ob-accent);
-  --shopify-account-signed-in-avatar-color-text: #fff;
   --shopify-account-dialog-position-top: var(--account-dialog-top, var(--header-height, 0px));
+}
+
+/* Signed in: the theme's icon shows, the component above it is only the click target. Its popover is a modal
+   dialog in the top layer, so the opacity does not reach it. */
+.ob-account {
+  position: relative;
+  display: flex;
+}
+
+.ob-account--signed-in > shopify-account.header__icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+
+.ob-account--signed-in:has(> shopify-account:focus-visible) {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: -0.2rem;
 }
 
 /* Keeps the icon's box until Shopify's script has defined the element. */

@@ -6,7 +6,7 @@ The header account icon is a plain link: one click takes the shopper to Shopify'
 
 - The inline header account icon opens Shopify's account popover on the current page.
 - Its links come from the shop menu `customer-account-main-menu`, the same menu the account pages use.
-- The avatar setting only affects the account link in the mobile menu; in the header the component shows a signed-in customer's initial itself.
+- The header icon looks the same signed in and signed out. The avatar setting only affects the account link in the mobile menu.
 
 ## Capabilities
 
