@@ -2608,6 +2608,8 @@ shopify-account.header__icon {
   --shopify-account-color-accent: rgb(var(--color-button));
   --shopify-account-color-accent-text: rgb(var(--color-button-text));
   --shopify-account-signed-in-avatar-size: 2.8rem;
+  --shopify-account-signed-in-avatar-color-background: var(--ob-accent);
+  --shopify-account-signed-in-avatar-color-text: #fff;
   --shopify-account-dialog-position-top: var(--account-dialog-top, var(--header-height, 0px));
 }
 
