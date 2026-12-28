@@ -20,6 +20,8 @@ not in the proposal doc (owner decision 2026-12-05: the doc for Carita shows sco
   in-house, plan to May, the monthly search and AI check announced as something we do from January, not as a proposal (owner, 2026-12-28). Call it "report", not "first
   report" (owner, 2026-12-28). Gmail draft "Original Brands: report" waits; the owner exports the doc to Google Docs,
   pastes the link and sends it.
+- **"I" or "we" in reports and mails to Carita** (owner, 2026-12-28): "I" for what the owner does or plans, "we" only for
+  the team or the business as a whole.
 - **Message to Carita on SEO/GEO** (owner, 2026-12-28): we do this work ourselves, no outside agency needed. Access to
   GA4 and Merchant Center is mentioned as already requested from Nick, never as a complaint that it is missing.
 - Origin: the owner compared OB's needs with a job ad for a "web lead" role: roadmap, customer journeys and conversion
@@ -232,6 +234,8 @@ Numbers are since launch (24.11).
       - Topics come from Search Console queries. The heel-pain queries 14–27.12: "hielspoor slippers met goede steun dames"
         9.3, "pantoffels hielspoor dames" 6.2, "orthopedische slippers hielspoor" 9.5.
       - Way of working (owner, 2026-12-28): we choose the topic and write the draft, the OB team corrects facts and style.
+      - Publish date set to 2026-12-28: Shopify's article JSON-LD outputs the publish date as `dateModified`, so Google
+        read 2018 and 2020. After rewriting a post, set its publish date to the day of the rewrite.
       - Texts in `content/blog/`, old versions in `content/blog-archive/`.
 - [x] **Briko collection (2026-12-06).** Smart collection `briko` (`701265248593`): vendor Briko + in stock,
       29 products, SEO title/description, `breadcrumb_rank` 40, tagline "Sportbrillen & helmen", published to
