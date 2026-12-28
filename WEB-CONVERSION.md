@@ -15,12 +15,13 @@ not in the proposal doc (owner decision 2026-12-05: the doc for Carita shows sco
   (Claude Doc, English, 2026-12-06): results, work done, the two OB actions (iDEAL, abandoned-checkout email),
   next steps. Sent 2026-12-07 as a Google Docs export. The proposal itself waits (owner, 2026-12-06: much later, if
   at all).
-- **First-month report for Carita:** [Original Brands – First month live](https://claude.ai/artifact/YX7ZEYsGNrgsbSVoS3X4M2)
-  (Claude Doc, English, 2026-12-21): sales, the August Google drop, indexing, plan to May, offer of a monthly search
-  check (no price in the doc). Gmail draft "OB first month live report" waits; the owner sends it in early January
-  after refreshing the December figures and exporting the doc to Google Docs like the first report. Two
-  suggestions wait in the doc for the owner (2026-12-21): the feed also feeds Google Shopping and its AI shopping
-  answers, and a monthly AI-answer check in the search-check list (see "Search & AI direction" below).
+- **Report for Carita:** [Original Brands – Report](https://claude.ai/artifact/YX7ZEYsGNrgsbSVoS3X4M2)
+  (Claude Doc, English, figures to 2026-12-27): sales, the August Google drop, indexing, SEO and AI answers done
+  in-house, plan to May, offer of a monthly search and AI check (no price in the doc). Call it "report", not "first
+  report" (owner, 2026-12-28). Gmail draft "Original Brands: report" waits; the owner exports the doc to Google Docs,
+  pastes the link and sends it.
+- **Message to Carita on SEO/GEO** (owner, 2026-12-28): we do this work ourselves, no outside agency needed. Access to
+  GA4 and Merchant Center is mentioned as already requested from Nick, never as a complaint that it is missing.
 - Origin: the owner compared OB's needs with a job ad for a "web lead" role: roadmap, customer journeys and conversion
   through data and A/B tests, technical SEO, performance, GA4/GTM tracking, consent. For OB nobody owns these yet.
 
@@ -198,11 +199,28 @@ Numbers are since launch (24.11).
       collection pages 2 and up. Unfiltered collections now link `?page=N`; filtered and sorted ones keep the
       button so no facet URLs are offered (`plp-grid-config`). Effect to look for: fewer "Discovered – currently
       not indexed" products in the next review.
-- [ ] **Check how Google handles the in-stock redirect.** `theme.liquid` sends every collection by JavaScript to
-      `?filter.v.availability=1` (`plp-hide-sold-out`), while that page's canonical points back to the plain URL.
-      Google follows JavaScript redirects, so these are conflicting signals. Collections such as `fitflop` rank
-      anyway, so harm is not shown. Inspect one indexed and one unindexed collection (`slippers`) in Search
-      Console (Google-selected canonical, live test) before changing anything.
+- [x] **The in-stock redirect does no harm (checked 2026-12-28).** `theme.liquid` sends every collection by JavaScript to
+      `?filter.v.availability=1`, whose canonical is the plain URL. `/collections/fitflop` was crawled on 2026-12-27 and
+      Google selected that plain URL as canonical. `/collections/slippers` was "Discovered", so never crawled: the
+      redirect cannot be why it is missing. Its live test passed, with the plain canonical and the products rendered.
+      Leave the redirect as it is.
+- [x] **Search Console check (2026-12-28).** Indexing report of 25.12, performance 25.11–27.12.
+      - Google's mail of 27.12 ("Indexed, though blocked by robots.txt") concerns two old URLs, `/nl/user/login` and
+        `/nl/user/register`. They redirect to `/account/…`, which Shopify blocks for crawlers. Harmless, no action.
+      - Sitemap: 274 indexed (227 on 18.12), 1,812 discovered but not indexed (1,912). Indexing requested and confirmed for
+        `slippers`, `dames`, `laarzen`, `ballerinas`, `comfort-footwear`, `fashion-lifestyle`, `truien`. Still queued and
+        left out as seasonal or minor: the gift collections, `kerstcollectie`, `irasuto-studios`, `merken`. Check
+        mid-January.
+      - Traffic: 504 clicks / 40.3k impressions. Clicks flat (77 in 14–20.12, 89 in 21–27.12), average position 14 in the
+        first week → 10 in the last. 14–27.12: fitflop 7.4, fitflop-pantoffels 6.9, fitflop-dames 5.8, fitflop-slippers
+        9.4 (2,463 impressions, 3 clicks), juicy-couture 13.8, fitflop-sandalen 20.3.
+      - All known pages: indexed rose from about 90k at launch to 306k and has been flat since mid-December. The visible examples
+        mix new product pages with old `/nl/artikel/…` URLs; cause not established. Look again in January.
+- [x] **AI answers: first real figures (2026-12-28).** Search Console has a "Generative AI features" report (Performance →
+      Open report; AI Overviews + AI Mode, part of the Web totals). 25.11–26.12: 89 clicks, 1.62k impressions, CTR 5.5%, i.e.
+      18% of the 491 web clicks. About half the clicks go to two blog articles (`hielspoor`, `6-redenen`, old and new
+      URLs together), so advice articles are the lever for AI answers. Three months: 226 clicks / 4.36k impressions.
+      ChatGPT: 23 sessions 24.11–27.12. Read both monthly.
 - [x] **Briko collection (2026-12-06).** Smart collection `briko` (`701265248593`): vendor Briko + in stock,
       29 products, SEO title/description, `breadcrumb_rank` 40, tagline "Sportbrillen & helmen", published to
       the Online Store. The 26 `/briko*` redirects (`/briko`, `/briko-fietshelmen`, `/merken/briko`,
