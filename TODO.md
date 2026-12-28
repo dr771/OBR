@@ -4,6 +4,11 @@ export the doc to Google Docs, paste the link into the draft, send. If it goes o
 the sales table first. Details: WEB-CONVERSION.md, "Report for Carita".
 ============
 
+=== Early February 2027: did the two rewritten FitFlop articles gain clicks?
+Compare Search clicks, AI clicks and the heel-pain query positions with 25.11-27.12. Baseline: WEB-CONVERSION.md,
+"Two FitFlop articles rewritten". Open facts are asked from Cindy (owner sends it).
+============
+
 === Mid-January 2027: did Google take the 7 submitted collections?
 slippers, dames, laarzen, ballerinas, comfort-footwear, fashion-lifestyle, truien (indexing requested 2026-12-28).
 Details: WEB-CONVERSION.md, "Search Console check (2026-12-28)".

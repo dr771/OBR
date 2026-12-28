@@ -221,6 +221,17 @@ Numbers are since launch (24.11).
       18% of the 491 web clicks. About half the clicks go to two blog articles (`hielspoor`, `6-redenen`, old and new
       URLs together), so advice articles are the lever for AI answers. Three months: 226 clicks / 4.36k impressions.
       ChatGPT: 23 sessions 24.11–27.12. Read both monthly.
+- [x] **Two FitFlop articles rewritten from search data (2026-12-28).** `hielspoor` and `6-redenen` (about half of the AI
+      clicks). Handles unchanged; new title, text, summary, SEO title and description. Indexing requested and confirmed.
+      - Why: the old texts promised next-working-day delivery (the shop says 1–4 working days) and claimed relief of heel, back and knee
+        pain, faster recovery and slimmer legs. The Microwobbleboard infographic carried the same claims in the image,
+        so it is out too. The quoted customer reviews are out until OB confirms where they come from.
+      - Rules for health topics: what the sole does, with "kan" and "volgens FitFlop"; no cure or pain-relief promise, also not as
+        "voor veel mensen", which is a factual claim we cannot prove. Medical facts from Thuisarts.nl, with a link.
+      - Topics come from Search Console queries. The heel-pain queries 14–27.12: "hielspoor slippers met goede steun dames"
+        9.3, "pantoffels hielspoor dames" 6.2, "orthopedische slippers hielspoor" 9.5.
+      - Way of working (owner, 2026-12-28): we choose the topic and write the draft, the OB team corrects facts and style.
+      - Texts in `content/blog/`, old versions in `content/blog-archive/`.
 - [x] **Briko collection (2026-12-06).** Smart collection `briko` (`701265248593`): vendor Briko + in stock,
       29 products, SEO title/description, `breadcrumb_rank` 40, tagline "Sportbrillen & helmen", published to
       the Online Store. The 26 `/briko*` redirects (`/briko`, `/briko-fietshelmen`, `/merken/briko`,
