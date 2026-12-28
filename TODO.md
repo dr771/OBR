@@ -4,9 +4,14 @@ export the doc to Google Docs, paste the link into the draft, send. If it goes o
 the sales table first. Details: WEB-CONVERSION.md, "Report for Carita".
 ============
 
+=== Monthly from January 2027: search and AI check, short update to Carita
+Pages in Google, clicks and positions of the main brand pages, 404s, AI clicks, the same 5 prompts in ChatGPT and Google's AI.
+What it covers: the report, "Monthly search and AI check"; prompts: WEB-CONVERSION.md, "Monthly AI check".
+============
+
 === Early February 2027: did the two rewritten FitFlop articles gain clicks?
 Compare Search clicks, AI clicks and the heel-pain query positions with 25.11-27.12. Baseline: WEB-CONVERSION.md,
-"Two FitFlop articles rewritten". Open facts are asked from Cindy (owner sends it).
+"Two FitFlop articles rewritten".
 ============
 
 === Mid-January 2027: did Google take the 7 submitted collections?

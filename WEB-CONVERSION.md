@@ -17,7 +17,7 @@ not in the proposal doc (owner decision 2026-12-05: the doc for Carita shows sco
   at all).
 - **Report for Carita:** [Original Brands – Report](https://claude.ai/artifact/YX7ZEYsGNrgsbSVoS3X4M2)
   (Claude Doc, English, figures to 2026-12-27): sales, the August Google drop, indexing, SEO and AI answers done
-  in-house, plan to May, offer of a monthly search and AI check (no price in the doc). Call it "report", not "first
+  in-house, plan to May, the monthly search and AI check announced as something we do from January, not as a proposal (owner, 2026-12-28). Call it "report", not "first
   report" (owner, 2026-12-28). Gmail draft "Original Brands: report" waits; the owner exports the doc to Google Docs,
   pastes the link and sends it.
 - **Message to Carita on SEO/GEO** (owner, 2026-12-28): we do this work ourselves, no outside agency needed. Access to
@@ -225,7 +225,8 @@ Numbers are since launch (24.11).
       clicks). Handles unchanged; new title, text, summary, SEO title and description. Indexing requested and confirmed.
       - Why: the old texts promised next-working-day delivery (the shop says 1–4 working days) and claimed relief of heel, back and knee
         pain, faster recovery and slimmer legs. The Microwobbleboard infographic carried the same claims in the image,
-        so it is out too. The quoted customer reviews are out until OB confirms where they come from.
+        so it is out too. The quoted customer reviews are out for good: they
+        come from the old site and nobody can name a source.
       - Rules for health topics: what the sole does, with "kan" and "volgens FitFlop"; no cure or pain-relief promise, also not as
         "voor veel mensen", which is a factual claim we cannot prove. Medical facts from Thuisarts.nl, with a link.
       - Topics come from Search Console queries. The heel-pain queries 14–27.12: "hielspoor slippers met goede steun dames"
@@ -284,7 +285,7 @@ Input: SEJ "20 SEO & AI Search Experts' Advice For 2027" (Shelley Walsh, Dec 202
 - **Facts check once the feed is visible:** price, sale price, availability and GTIN must match on the PDP, in the
   `ob-product-structured-data` JSON-LD and in the feed. The 1,129 products sold out in every size are the likely
   mismatch.
-- **Monthly AI check** (suggested in the first-month report): the same 5 buyer prompts in ChatGPT and Google's AI
+- **Monthly AI check** (announced in the report, from January 2027): the same 5 buyer prompts in ChatGPT and Google's AI
   answers; record named yes/no, linked yes/no, facts right. Report it next to orders and Google clicks, never as a
   KPI of its own: being cited is not being recommended.
 - **Not doing:** llms.txt, WebMCP or other agent endpoints, paid AI-visibility trackers. Measured in the article:
