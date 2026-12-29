@@ -1,7 +1,7 @@
 {% assign recipient_name = '' %}{% if gift_card.recipient.nickname != blank %}{% assign recipient_name = gift_card.recipient.nickname %}{% elsif gift_card.recipient.name != blank %}{% assign recipient_name = gift_card.recipient.name %}{% endif %}
 {% if recipient_name == blank %}{% assign recipient_name = gift_card.recipient.email %}{% endif %}
-{% capture email_title %}{% if gift_card.send_on != blank %}Je cadeau staat klaar!{% else %}Je cadeau is verstuurd!{% endif %}{% endcapture %}
-{% capture email_intro %}{% if gift_card.send_on != blank %}Op {{ gift_card.send_on | date: '%d-%m-%Y' }} sturen we deze cadeaubon per e-mail naar {{ recipient_name }}.{% else %}We hebben deze cadeaubon per e-mail naar {{ recipient_name }} gestuurd.{% endif %}{% endcapture %}
+{% capture email_title %}{% if gift_card.send_on != blank %}Je cadeau staat klaar!{% else %}Gelukt, je cadeau is verstuurd!{% endif %}{% endcapture %}
+{% capture email_intro %}{% if gift_card.send_on != blank %}Op {{ gift_card.send_on | date: '%d-%m-%Y' }} verrassen we {{ recipient_name }} per e-mail met jouw cadeaubon. Tot die tijd verklappen we niets.{% else %}Er wacht een leuke verrassing in de mailbox van {{ recipient_name }}: jouw cadeaubon.{% endif %}{% endcapture %}
 <!DOCTYPE html>
 <html lang="nl">
   <head>
@@ -64,8 +64,8 @@
 <table role="presentation" width="100%" style="margin:0 0 8px;">
   <tr><td bgcolor="#f1f5f9" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f1f5f9;border-radius:16px;padding:22px 24px;font-size:15px;line-height:24px;color:#334155;text-align:left;">
     <div style="font-size:17px;line-height:26px;font-weight:700;color:#0f172a;padding:0 0 6px;">Goed om te weten</div>
-    <div>Dit is jouw kopie van de cadeaubon. De ontvanger krijgt dezelfde code, dus gebruik die niet zelf.</div>
-    <div style="padding:10px 0 0;">Wil je er ook iets tastbaars bij geven? Print dan deze e-mail.</div>
+    <div>Dit is jouw kopie van de cadeaubon. De ontvanger krijgt dezelfde code, dus niet stiekem zelf gebruiken 😉</div>
+    <div style="padding:10px 0 0;">Wil je ook iets in handen geven? Print deze e-mail en doe er een mooie strik om.</div>
   </td></tr>
 </table>
             </td>

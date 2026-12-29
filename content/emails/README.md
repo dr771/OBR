@@ -10,6 +10,6 @@ The photo is the product image `kadootjes.png` in Files; deleting that file brea
 Subjects:
 
 ```
-🎁 {% if gift_card.recipient %}Je hebt een cadeaubon van {{ gift_card.initial_value | money_without_trailing_zeros }} gekregen{% else %}Je cadeaubon van {{ gift_card.initial_value | money_without_trailing_zeros }} is er{% endif %}
+🎁 {% if gift_card.recipient %}Verrassing! Je krijgt een cadeaubon van {{ gift_card.initial_value | money_without_trailing_zeros }}{% else %}Hoera, je cadeaubon van {{ gift_card.initial_value | money_without_trailing_zeros }} is er!{% endif %}
 🎁 Je cadeaubon van {{ gift_card.initial_value | money_without_trailing_zeros }}{% if gift_card.recipient.nickname != blank %} voor {{ gift_card.recipient.nickname }}{% elsif gift_card.recipient.name != blank %} voor {{ gift_card.recipient.name }}{% endif %} {% if gift_card.send_on != blank %}staat klaar{% else %}is verstuurd{% endif %}
 ```

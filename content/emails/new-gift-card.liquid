@@ -1,7 +1,7 @@
 {% assign recipient_name = '' %}{% if gift_card.recipient.nickname != blank %}{% assign recipient_name = gift_card.recipient.nickname %}{% elsif gift_card.recipient.name != blank %}{% assign recipient_name = gift_card.recipient.name %}{% endif %}
 {% assign sender_name = 'Iemand' %}{% if gift_card.customer.name != blank %}{% assign sender_name = gift_card.customer.name %}{% elsif gift_card.customer.email != blank %}{% assign sender_name = gift_card.customer.email %}{% endif %}
-{% capture email_title %}{% if gift_card.recipient %}Een cadeautje voor jou{% if recipient_name != blank %}, {{ recipient_name }}{% endif %}!{% else %}Je cadeaubon is er!{% endif %}{% endcapture %}
-{% capture email_intro %}{% if gift_card.recipient %}{{ sender_name }} geeft je een cadeaubon van {{ shop.name }}. Zoek iets uit waar je blij van wordt.{% else %}Voor jezelf of om cadeau te geven: met deze code shop je op originalbrands.nl.{% endif %}{% endcapture %}
+{% capture email_title %}{% if gift_card.recipient %}Verrassing voor jou{% if recipient_name != blank %}, {{ recipient_name }}{% endif %}!{% else %}Hoera, je cadeaubon is er!{% endif %}{% endcapture %}
+{% capture email_intro %}{% if gift_card.recipient %}{{ sender_name }} trakteert! Met deze cadeaubon kies je zelf iets leuks uit bij {{ shop.name }}: nieuwe sneakers, een warme trui of dat ene item dat al lang op je lijstje staat.{% else %}Zelf shoppen of iemand verrassen? Het kan allebei. Je code staat hieronder klaar.{% endif %}{% endcapture %}
 <!DOCTYPE html>
 <html lang="nl">
   <head>
@@ -57,7 +57,7 @@
 <table role="presentation" align="center" style="margin:0 auto 28px;">
   <tr><td align="center">
     <table role="presentation" align="center" class="button">
-      <tr><td class="button__cell"><a href="{{ shop.url }}" class="button__text">Kies je cadeau</a></td></tr>
+      <tr><td class="button__cell"><a href="{{ shop.url }}" class="button__text">Zoek iets leuks uit</a></td></tr>
     </table>
   </td></tr>
   <tr><td align="center" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:22px;text-align:center;padding:14px 0 0;"><a href="{{ gift_card.url }}">Bekijk je saldo</a></td></tr>
@@ -69,11 +69,11 @@
 {% endif %}
 <table role="presentation" width="100%" style="margin:0 0 8px;">
   <tr><td bgcolor="#f1f5f9" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f1f5f9;border-radius:16px;padding:22px 24px;font-size:15px;line-height:24px;color:#334155;text-align:left;">
-    <div style="font-size:17px;line-height:26px;font-weight:700;color:#0f172a;padding:0 0 6px;">Zo gebruik je je cadeaubon</div>
-    <div>1. Kies je favorieten op originalbrands.nl.</div>
-    <div>2. Vul de code in bij het afrekenen.</div>
-    <div>3. Houd je saldo over? Dat blijft op je bon staan.</div>
-    <div style="padding:10px 0 0;">Liever een bon op papier? Print dan deze e-mail.</div>
+    <div style="font-size:17px;line-height:26px;font-weight:700;color:#0f172a;padding:0 0 6px;">Zo verzilver je je cadeaubon</div>
+    <div>1. Shop je favorieten op originalbrands.nl.</div>
+    <div>2. Vul je code in bij het afrekenen.</div>
+    <div>3. Nog saldo over? Dat bewaar je gewoon voor de volgende keer.</div>
+    <div style="padding:10px 0 0;">{% if gift_card.recipient %}Liever een bon op papier? Print dan gewoon deze e-mail.{% else %}Geef je de bon cadeau? Print deze e-mail en doe er een mooie strik om.{% endif %}</div>
   </td></tr>
 </table>
             </td>
