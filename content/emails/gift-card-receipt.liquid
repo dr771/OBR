@@ -42,10 +42,10 @@
 {% endif %}
 <table role="presentation" width="100%" style="border:1px solid #e2e8f0;border-radius:16px;border-collapse:separate;overflow:hidden;margin:0 0 28px;">
   <tr><td align="center" bgcolor="#ffffff" style="background:#ffffff;text-align:center;padding:20px 20px 12px;border-radius:16px 16px 0 0;"><img src="https://cdn.shopify.com/s/files/1/1095/7471/7777/files/kadootjes.png" alt="Cadeautjes met rode strikken" width="300" height="215" style="width:300px;max-width:100%;height:auto;"></td></tr>
-  <tr><td align="center" bgcolor="#0f172a" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#0f172a;color:#ffffff;text-align:center;padding:26px 20px 30px;border-radius:0 0 15px 15px;">
-    <div style="font-size:14px;line-height:20px;color:#cbd5e1;">Cadeaubon {{ shop.name }}</div>
+  <tr><td align="center" bgcolor="{{ shop.email_accent_color }}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:{{ shop.email_accent_color }};color:#ffffff;text-align:center;padding:26px 20px 30px;border-radius:0 0 15px 15px;">
+    <div style="font-size:16px;line-height:24px;font-weight:600;color:#ffffff;">Cadeaubon {{ shop.name }}</div>
     <div style="font-size:42px;line-height:54px;font-weight:700;color:#ffffff;">{{ gift_card.initial_value | money_without_trailing_zeros }}</div>
-    {% if gift_card.expires_on %}<div style="font-size:14px;line-height:20px;color:#cbd5e1;">Geldig tot {{ gift_card.expires_on | date: '%d-%m-%Y' }}</div>{% endif %}
+    {% if gift_card.expires_on %}<div style="font-size:16px;line-height:24px;font-weight:600;color:#ffffff;">Geldig tot {{ gift_card.expires_on | date: '%d-%m-%Y' }}</div>{% endif %}
     <table role="presentation" align="center" style="margin:16px auto 0;">
       <tr><td align="center" bgcolor="#ffffff" style="background:#ffffff;border-radius:10px;padding:12px 20px;text-align:center;">
         <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:18px;color:#64748b;">Code</div>
