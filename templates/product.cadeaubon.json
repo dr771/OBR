@@ -1,0 +1,137 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "how_it_works": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Zo werkt de e-cadeaubon",
+            "icon": "none",
+            "content": "<p>Na je bestelling komt de code per e-mail. Kies je ‘Ik wil dit als cadeau sturen’, dan gaat de code rechtstreeks naar de ontvanger en krijg jij een bevestiging. Kies je dat niet, dan komt de code naar jouw e-mailadres.</p><p>De code vul je in bij het afrekenen op originalbrands.nl. Je kunt de bon ook zelf printen.</p>",
+            "page": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "usp_email": {
+          "type": "usp",
+          "settings": {
+            "text": "Digitale bon: de code komt per e-mail",
+            "icon": "check"
+          }
+        },
+        "usp_no_post": {
+          "type": "usp",
+          "settings": {
+            "text": "Er wordt niets per post verstuurd",
+            "icon": "check"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "description",
+        "how_it_works",
+        "share",
+        "usp_email",
+        "usp_no_post"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Misschien ook iets voor jou",
+        "heading_size": "h1",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": false,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "recently-viewed": {
+      "type": "ob-recently-viewed",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "disclosures",
+    "related-products",
+    "recently-viewed"
+  ]
+}
