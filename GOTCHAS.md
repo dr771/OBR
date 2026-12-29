@@ -102,6 +102,7 @@ Non-obvious traps and working techniques for this repo, shared by Claude Code an
 - The Shopify connector caps the wrapper-level `first` argument at 50.
 - The claude.ai Shopify connector is one connection for whichever store it was last connected to. If `get-shop-info` errors with "re-authorization" or names another shop, reconnect it to the target store in claude.ai → Settings → Connectors; retrying doesn't help. The store-identity gate is in CLAUDE.md.
 - Akeneo field names are Nick's (playbook, Product-model decision). Treat any key not yet seen on synced data as tentative and correct docs and code to his naming.
+- **Customer emails in English although the shop is Dutch:** an untouched notification template goes out in the checkout's language, which can be English although only Dutch is published (order #1070 was `en-BE`; `Order.customerLocale` shows it). A template saved with our own code always goes out as written, so customise the template to pin it to Dutch. The admin preview shows Dutch either way.
 
 ## Wishlist (`ob-wishlist-store.js`, `ob-wishlist-items.js`)
 

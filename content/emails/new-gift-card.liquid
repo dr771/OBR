@@ -1,0 +1,106 @@
+{% assign recipient_name = '' %}{% if gift_card.recipient.nickname != blank %}{% assign recipient_name = gift_card.recipient.nickname %}{% elsif gift_card.recipient.name != blank %}{% assign recipient_name = gift_card.recipient.name %}{% endif %}
+{% assign sender_name = 'Iemand' %}{% if gift_card.customer.name != blank %}{% assign sender_name = gift_card.customer.name %}{% elsif gift_card.customer.email != blank %}{% assign sender_name = gift_card.customer.email %}{% endif %}
+{% capture email_title %}{% if gift_card.recipient %}Een cadeautje voor jou{% if recipient_name != blank %}, {{ recipient_name }}{% endif %}!{% else %}Je cadeaubon is er!{% endif %}{% endcapture %}
+{% capture email_intro %}{% if gift_card.recipient %}{{ sender_name }} geeft je een cadeaubon van {{ shop.name }}. Zoek iets uit waar je blij van wordt.{% else %}Voor jezelf of om cadeau te geven: met deze code shop je op originalbrands.nl.{% endif %}{% endcapture %}
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+  <title>{{ email_title | strip }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
+  <style>
+    .button__cell { background: {{ shop.email_accent_color }}; }
+    a, a:hover, a:active, a:visited { color: {{ shop.email_accent_color }}; }
+  </style>
+</head>
+  <body>
+    <table role="presentation" align="center" class="body giftcard__body">
+      <tr><td class="empty-line">&nbsp;</td></tr>
+      <tr>
+        <td>
+<table role="presentation" class="row content">
+  <tr>
+    <td class="content__cell">
+      <center>
+        <table role="presentation" class="container">
+          <tr>
+            <td>
+{% if shop.email_logo_url %}
+<table role="presentation" align="center" style="margin:0 auto;">
+  <tr><td style="padding:8px 0 28px;"><img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="{{ shop.email_logo_width }}"></td></tr>
+</table>
+{% endif %}
+<table role="presentation" width="100%">
+  <tr><td align="center" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:28px;line-height:36px;font-weight:700;color:#0f172a;text-align:center;padding:0 0 12px;">{{ email_title | strip }}</td></tr>
+  <tr><td align="center" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;color:#334155;text-align:center;padding:0 0 24px;">{{ email_intro | strip }}</td></tr>
+</table>
+{% if gift_card.recipient and gift_card.message != blank %}
+<table role="presentation" width="100%" style="margin:0 0 24px;">
+  <tr><td align="center" bgcolor="#f1f5f9" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:27px;font-style:italic;color:#0f172a;text-align:center;background:#f1f5f9;border-radius:16px;padding:20px 24px;">&ldquo;{{ gift_card.message }}&rdquo;</td></tr>
+</table>
+{% endif %}
+<table role="presentation" width="100%" style="border:1px solid #e2e8f0;border-radius:16px;border-collapse:separate;overflow:hidden;margin:0 0 28px;">
+  <tr><td align="center" bgcolor="#ffffff" style="background:#ffffff;text-align:center;padding:20px 20px 12px;border-radius:16px 16px 0 0;"><img src="https://cdn.shopify.com/s/files/1/1095/7471/7777/files/kadootjes.png" alt="Cadeautjes met rode strikken" width="300" height="215" style="width:300px;max-width:100%;height:auto;"></td></tr>
+  <tr><td align="center" bgcolor="#0f172a" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#0f172a;color:#ffffff;text-align:center;padding:26px 20px 30px;border-radius:0 0 15px 15px;">
+    <div style="font-size:14px;line-height:20px;color:#cbd5e1;">Cadeaubon {{ shop.name }}</div>
+    <div style="font-size:42px;line-height:54px;font-weight:700;color:#ffffff;">{{ gift_card.initial_value | money_without_trailing_zeros }}</div>
+    {% if gift_card.expires_on %}<div style="font-size:14px;line-height:20px;color:#cbd5e1;">Geldig tot {{ gift_card.expires_on | date: '%d-%m-%Y' }}</div>{% endif %}
+    <table role="presentation" align="center" style="margin:16px auto 0;">
+      <tr><td align="center" bgcolor="#ffffff" style="background:#ffffff;border-radius:10px;padding:12px 20px;text-align:center;">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:18px;color:#64748b;">Jouw code</div>
+        <div style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:20px;line-height:28px;font-weight:700;color:#0f172a;">{{ gift_card.code | format_code }}</div>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+<table role="presentation" align="center" style="margin:0 auto 28px;">
+  <tr><td align="center">
+    <table role="presentation" align="center" class="button">
+      <tr><td class="button__cell"><a href="{{ shop.url }}" class="button__text">Kies je cadeau</a></td></tr>
+    </table>
+  </td></tr>
+  <tr><td align="center" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:22px;text-align:center;padding:14px 0 0;"><a href="{{ gift_card.url }}">Bekijk je saldo</a></td></tr>
+</table>
+{% if gift_card.pass_url %}
+<table role="presentation" align="center" style="margin:0 auto 28px;">
+  <tr><td align="center"><a href="{{ gift_card.pass_url }}" class="apple-wallet-button"><img src="{{ 'gift-card/add-to-apple-wallet.png' | shopify_asset_url }}" alt="Zet in Apple Wallet" width="120" height="40"></a></td></tr>
+</table>
+{% endif %}
+<table role="presentation" width="100%" style="margin:0 0 8px;">
+  <tr><td bgcolor="#f1f5f9" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f1f5f9;border-radius:16px;padding:22px 24px;font-size:15px;line-height:24px;color:#334155;text-align:left;">
+    <div style="font-size:17px;line-height:26px;font-weight:700;color:#0f172a;padding:0 0 6px;">Zo gebruik je je cadeaubon</div>
+    <div>1. Kies je favorieten op originalbrands.nl.</div>
+    <div>2. Vul de code in bij het afrekenen.</div>
+    <div>3. Houd je saldo over? Dat blijft op je bon staan.</div>
+    <div style="padding:10px 0 0;">Liever een bon op papier? Print dan deze e-mail.</div>
+  </td></tr>
+</table>
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+<table role="presentation" class="row footer">
+  <tr>
+    <td class="footer__cell">
+      <center>
+        <table role="presentation" class="container">
+          <tr>
+            <td>
+              <p class="disclaimer__subtext">Als je vragen hebt, beantwoord dan deze e-mail of neem contact met ons op via <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>.<!-- shopify-managed-taxes-footer --></p>
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+<img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" class="spacer" height="1" alt="" />
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
