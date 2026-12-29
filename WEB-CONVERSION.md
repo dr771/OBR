@@ -236,6 +236,10 @@ Numbers are since launch (24.11).
       - Way of working (owner, 2026-12-28): we choose the topic and write the draft, the OB team corrects facts and style.
       - Publish date set to 2026-12-28: Shopify's article JSON-LD outputs the publish date as `dateModified`, so Google
         read 2018 and 2020. After rewriting a post, set its publish date to the day of the rewrite.
+      - OB team's review (Cindy, 2026-12-29): own text for "Thuis passen" in the heel-pain article, live. `6-redenen` unchanged.
+      - Customer service gets almost no FitFlop questions, so topics for the next articles come from Search Console only.
+        What customers do ask: when the parcel arrives, and returns. One likely cause is in SHOP-SETUP.md, "Open with Nick"
+        (one shipping email per item).
       - Texts in `content/blog/`, old versions in `content/blog-archive/`.
 - [x] **Briko collection (2026-12-06).** Smart collection `briko` (`701265248593`): vendor Briko + in stock,
       29 products, SEO title/description, `breadcrumb_rank` 40, tagline "Sportbrillen & helmen", published to
