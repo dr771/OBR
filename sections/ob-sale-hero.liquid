@@ -4,10 +4,29 @@
   its edges fade into the background, so a square studio shot on a pale wall works
   best. The snow can be switched off for a summer sale. It falls for a few seconds
   and then rests, so it needs no pause button.
+
+  Scheduled start: until starts_at the hero sits in an inert <template>, so nothing
+  of it loads or shows. Shopify caches the page, so the inline script checks the
+  shopper's clock and puts the hero in place once the time has come. A visible sale
+  hero hides the other heroes below it (component-ob-sale-hero.css).
 {% endcomment %}
 {{ 'component-ob-sale-hero.css' | asset_url | stylesheet_tag }}
 
-<div class="ob-sale-hero">
+{%- liquid
+  assign starts_at = 0
+  assign pending = false
+  if section.settings.starts_at != blank
+    assign starts_at = section.settings.starts_at | strip | date: '%s' | plus: 0
+    assign now = 'now' | date: '%s' | plus: 0
+    if starts_at > now
+      assign pending = true
+    endif
+  endif
+-%}
+{%- if pending and request.design_mode == false -%}
+  <template id="ObSaleHero-{{ section.id }}">
+{%- endif -%}
+<div class="ob-sale-hero{% if pending %} ob-sale-hero--pending{% endif %}">
   <div class="ob-sale-hero__media">
     {%- if section.settings.image != blank -%}
       <img
@@ -79,6 +98,17 @@
     </div>
   </div>
 </div>
+{%- if pending and request.design_mode == false -%}
+  </template>
+  <script>
+    (() => {
+      const template = document.getElementById('ObSaleHero-{{ section.id }}');
+      if (Date.now() < {{ starts_at }}000) return;
+      template.content.firstElementChild.classList.remove('ob-sale-hero--pending');
+      template.replaceWith(template.content);
+    })();
+  </script>
+{%- endif -%}
 
 {% schema %}
 {
@@ -87,7 +117,13 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Lichte hero voor de winter- of zomersale. Toon steeds maar één hero en verberg de andere. Controleer of de korting klopt met de hoogste korting in de shop."
+      "content": "Lichte hero voor de winter- of zomersale. Zet hem boven de andere hero's: zodra hij zichtbaar is, verdwijnen die vanzelf. Controleer of de korting klopt met de hoogste korting in de shop."
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "Start",
+      "info": "Bijvoorbeeld 2027-01-02T00:00:00+01:00. Tot dan blijft de hero eronder staan. Leeg = meteen zichtbaar."
     },
     {
       "type": "text",

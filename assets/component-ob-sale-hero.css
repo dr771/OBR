@@ -276,3 +276,10 @@
     transform: translateY(20rem);
   }
 }
+
+/* A visible sale hero replaces any other hero below it. A pending one only exists
+   in the theme editor, where both stay visible. */
+.shopify-section:has(> .ob-sale-hero:not(.ob-sale-hero--pending))
+  ~ .shopify-section:has(> :is(.ob-spotlight-hero, .ob-brand-hero, .ob-bf-hero, .ob-home-hero)) {
+  display: none;
+}
