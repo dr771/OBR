@@ -1,0 +1,168 @@
+{% comment %}
+  OB: alternative homepage hero for a seasonal sale, light and wintry. The copy is
+  live text on an icy gradient; the photo sits right (below the copy on mobile) and
+  its edges fade into the background, so a square studio shot on a pale wall works
+  best. The snow can be switched off for a summer sale. It falls for a few seconds
+  and then rests, so it needs no pause button.
+{% endcomment %}
+{{ 'component-ob-sale-hero.css' | asset_url | stylesheet_tag }}
+
+<div class="ob-sale-hero">
+  <div class="ob-sale-hero__media">
+    {%- if section.settings.image != blank -%}
+      <img
+        src="{{ section.settings.image | image_url: width: 1300 }}"
+        srcset="
+          {{ section.settings.image | image_url: width: 600 }} 600w,
+          {{ section.settings.image | image_url: width: 900 }} 900w,
+          {{ section.settings.image | image_url: width: 1300 }} 1300w,
+          {{ section.settings.image | image_url: width: 1600 }} 1600w
+        "
+        sizes="(min-width: 750px) 46vw, 100vw"
+        alt="{{ section.settings.image.alt | escape }}"
+        width="{{ section.settings.image.width }}"
+        height="{{ section.settings.image.height }}"
+        fetchpriority="high"
+        class="ob-sale-hero__image"
+      >
+    {%- else -%}
+      {% comment %}FitFlop campaign photo supplied by the OB team for the winter sale.{% endcomment %}
+      <img
+        src="{{ 'ob-winter-sale.webp' | asset_url }}"
+        alt="Vrouw in een olijfgroene broek met gevlekte FitFlop muiltjes"
+        width="1300"
+        height="1300"
+        fetchpriority="high"
+        class="ob-sale-hero__image"
+      >
+    {%- endif -%}
+    {%- if section.settings.discount != blank -%}
+      <p class="ob-sale-hero__badge">
+        {%- if section.settings.discount_prefix != blank -%}
+          <span class="ob-sale-hero__badge-prefix">{{ section.settings.discount_prefix }}</span>
+        {%- endif %}
+        <span class="ob-sale-hero__badge-value">{{ section.settings.discount }}</span>
+      </p>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_snow -%}
+    <span class="ob-sale-hero__snow" aria-hidden="true"></span>
+    <svg class="ob-sale-hero__drift" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="#e9f3fb" d="M0 46C180 6 380 8 610 48s470 52 830 14v58H0Z"/>
+      <path fill="#fff" d="M0 78c220-34 420-22 660 6s500 26 780-10v46H0Z"/>
+    </svg>
+  {%- endif -%}
+
+  <div class="ob-sale-hero__content page-width">
+    <div class="ob-sale-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ob-sale-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="ob-sale-hero__heading">
+        {{ section.settings.heading }}
+        {% if section.settings.heading_accent != blank -%}
+          <span class="ob-sale-hero__heading-accent">{{ section.settings.heading_accent }}</span>
+        {%- endif %}
+      </h1>
+      {%- if section.settings.text != blank -%}
+        <p class="ob-sale-hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '/collections/solden' }}" class="ob-sale-hero__button">
+          {{ section.settings.button_label }}
+          <span class="ob-sale-hero__button-icon" aria-hidden="true">
+            {%- render 'ob-icon', icon: 'arrow-right' -%}
+          </span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "OB Hero: seizoenssale",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Lichte hero voor de winter- of zomersale. Toon steeds maar één hero en verberg de andere. Controleer of de korting klopt met de hoogste korting in de shop."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Regel boven titel",
+      "default": "Alleen in januari"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titel",
+      "default": "Winter"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Titel accent (cursief, na de titel)",
+      "default": "Sale"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Tekst",
+      "default": "Topmerken voor sport, outdoor en elke dag, nu extra scherp geprijsd. Op = op."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Knop label",
+      "default": "Shop de sale"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Knop link",
+      "info": "Leeg = de collectie Solden."
+    },
+    {
+      "type": "header",
+      "content": "Korting (rond label op de foto)"
+    },
+    {
+      "type": "text",
+      "id": "discount_prefix",
+      "label": "Woord boven de korting",
+      "default": "tot"
+    },
+    {
+      "type": "text",
+      "id": "discount",
+      "label": "Korting",
+      "info": "Leeg = geen label.",
+      "default": "-50%"
+    },
+    {
+      "type": "header",
+      "content": "Beeld"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Foto",
+      "info": "Vierkant, minstens 1300 px, met een lichte achtergrond en links boven wat lege ruimte voor het label."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_snow",
+      "label": "Sneeuw tonen",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "OB Hero: seizoenssale"
+    }
+  ]
+}
+{% endschema %}

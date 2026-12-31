@@ -1,0 +1,271 @@
+/*
+  OB: seasonal sale hero. Below 750px the copy comes first and the photo follows, so
+  the button stays above the fold. From 750px up the photo fills the banner's height
+  on the right. Masks fade the photo's edges into the gradient behind it.
+*/
+.ob-sale-hero {
+  --ob-sale-ink: #0f172a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #b9d8ee 0%, #bfcedb 44%, #d9e3ee 100%);
+  color: var(--ob-sale-ink);
+}
+
+.ob-sale-hero__content {
+  order: -1;
+  width: 100%;
+  padding-block: 3.6rem 0;
+}
+
+.ob-sale-hero__eyebrow {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ob-sale-ink);
+}
+
+.ob-sale-hero__heading {
+  margin: 1.2rem 0 0;
+  font-family: var(--font-heading-family);
+  font-weight: 600;
+  font-size: clamp(5.2rem, 17vw, 8rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--ob-sale-ink);
+}
+
+.ob-sale-hero__heading-accent {
+  font-style: italic;
+  color: #0b6ba5;
+}
+
+.ob-sale-hero__text {
+  margin: 1.6rem 0 0;
+  max-width: 44rem;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--ob-sale-ink);
+}
+
+.ob-sale-hero__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.8rem;
+  margin-top: 2.2rem;
+  padding: 1.3rem 2.8rem;
+  border-radius: 999.9rem;
+  background: var(--ob-sale-ink);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.ob-sale-hero__button:is(:hover, :focus-visible) {
+  background: #0b6ba5;
+}
+
+.ob-sale-hero__button:focus-visible {
+  outline: 0.2rem solid var(--ob-sale-ink);
+  outline-offset: 0.3rem;
+}
+
+.ob-sale-hero__button-icon {
+  display: inline-flex;
+  transition: transform 0.18s ease;
+}
+
+.ob-sale-hero__button:is(:hover, :focus-visible) .ob-sale-hero__button-icon {
+  transform: translateX(0.4rem);
+}
+
+.ob-sale-hero__button svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.ob-sale-hero__media {
+  position: relative;
+  z-index: -2;
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.ob-sale-hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%);
+}
+
+.ob-sale-hero__badge {
+  position: absolute;
+  top: 10%;
+  left: 3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1.2rem 3rem -1rem rgb(15 23 42 / 35%);
+  color: var(--ob-sale-ink);
+  transform: rotate(-8deg);
+}
+
+.ob-sale-hero__badge-prefix {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.ob-sale-hero__badge-value {
+  font-family: var(--font-heading-family);
+  font-size: 3.2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.ob-sale-hero__drift {
+  position: absolute;
+  inset: auto 0 -1px;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 3.6rem;
+}
+
+/* Two tiled layers of flakes; the box is one tile taller than the hero, so the
+   fall never uncovers an empty strip. */
+.ob-sale-hero__snow {
+  position: absolute;
+  inset: -36rem 0 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff 0 0.3rem, transparent 0.36rem),
+    radial-gradient(circle at 68% 34%, #fff 0 0.2rem, transparent 0.26rem),
+    radial-gradient(circle at 38% 62%, rgb(255 255 255 / 85%) 0 0.4rem, transparent 0.52rem),
+    radial-gradient(circle at 86% 78%, #fff 0 0.25rem, transparent 0.3rem),
+    radial-gradient(circle at 22% 90%, rgb(255 255 255 / 80%) 0 0.2rem, transparent 0.26rem),
+    radial-gradient(circle at 54% 8%, rgb(255 255 255 / 55%) 0 0.7rem, transparent 1rem);
+  /* Unequal tile sizes, so the flakes never line up into a visible grid. */
+  background-size: 36rem 36rem, 29rem 33rem, 47rem 41rem, 23rem 37rem, 31rem 27rem, 59rem 43rem;
+  /* Keeps flakes off the model. The mask falls along with the snow, so it ends
+     20rem (the length of the fall) above the photo. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 34%, transparent 42%);
+  mask-image: linear-gradient(to bottom, #000 34%, transparent 42%);
+}
+
+@media screen and (min-width: 750px) {
+  .ob-sale-hero {
+    --ob-sale-hero-height: clamp(44rem, 42vw, 68rem);
+    flex-direction: row;
+    align-items: center;
+    min-height: var(--ob-sale-hero-height);
+    background: linear-gradient(90deg, #b9d8ee 0%, #c1d3e2 58%, #d8e2ec 100%);
+  }
+
+  .ob-sale-hero__content {
+    padding-block: 4rem 6rem;
+  }
+
+  .ob-sale-hero__copy {
+    max-width: calc(100% - var(--ob-sale-hero-height) * 0.8);
+  }
+
+  .ob-sale-hero__heading {
+    font-size: clamp(6.4rem, 9vw, 13.6rem);
+    line-height: 0.92;
+  }
+
+  .ob-sale-hero__heading-accent {
+    display: block;
+  }
+
+  .ob-sale-hero__text {
+    margin-top: 2.4rem;
+  }
+
+  .ob-sale-hero__button {
+    margin-top: 2.8rem;
+  }
+
+  .ob-sale-hero__media {
+    position: absolute;
+    top: 0;
+    right: max(0rem, (100vw - var(--page-width)) / 2);
+    width: auto;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    aspect-ratio: 1;
+  }
+
+  .ob-sale-hero__image {
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 35%) 10%, #000 26%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 35%) 10%, #000 26%, #000 88%, transparent);
+  }
+
+  .ob-sale-hero__badge {
+    top: 11%;
+    left: -8%;
+    width: clamp(12rem, 12vw, 18rem);
+  }
+
+  .ob-sale-hero__badge-prefix {
+    font-size: 1.8rem;
+  }
+
+  .ob-sale-hero__badge-value {
+    font-size: clamp(3.8rem, 4vw, 6rem);
+  }
+
+  .ob-sale-hero__drift {
+    height: clamp(5rem, 6vw, 10rem);
+  }
+
+  .ob-sale-hero__snow {
+    -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 62%);
+    mask-image: linear-gradient(to right, #000 45%, transparent 62%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ob-sale-hero__snow {
+    animation: ob-sale-hero-snow 4.8s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-sale-hero__button:is(:hover, :focus-visible) .ob-sale-hero__button-icon {
+    transform: none;
+  }
+}
+
+@keyframes ob-sale-hero-snow {
+  to {
+    transform: translateY(20rem);
+  }
+}
