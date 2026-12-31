@@ -9,6 +9,21 @@
  */
 {
   "sections": {
+    "sale_hero": {
+      "type": "ob-sale-hero",
+      "settings": {
+        "starts_at": "2027-01-02T00:00:00+01:00",
+        "eyebrow": "Alleen in januari",
+        "heading": "Winter",
+        "heading_accent": "Sale",
+        "text": "Topmerken voor sport, outdoor en elke dag, nu extra scherp geprijsd. Op = op.",
+        "button_label": "Shop de sale",
+        "button_link": "shopify://collections/solden",
+        "discount_prefix": "tot",
+        "discount": "-50%",
+        "show_snow": true
+      }
+    },
     "ob_spotlight_hero_CJzHnR": {
       "type": "ob-spotlight-hero",
       "name": "OB Hero: kerstgifting",
@@ -467,6 +482,7 @@
     }
   },
   "order": [
+    "sale_hero",
     "ob_spotlight_hero_CJzHnR",
     "bf_hero",
     "spotlight_hero",
